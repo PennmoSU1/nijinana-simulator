@@ -1,0 +1,576 @@
+:root {
+  --bg: #0f1117;
+  --surface: #181c26;
+  --surface-2: #222836;
+  --border: #2e3649;
+  --text: #f3f5f9;
+  --text-muted: #9aa4b8;
+  --accent: #6c8cff;
+  --rainbow: linear-gradient(90deg, #ff5e7e, #ff9f43, #feca57, #1dd1a1, #48dbfb, #5f27cd, #ff6b81);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.site-header {
+  background: rgba(24, 28, 38, 0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.rainbow-text {
+  background: var(--rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.tab-btn.is-active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* ===== Main ===== */
+.main-container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  flex: 1;
+}
+
+.view-section {
+  display: none;
+}
+
+.view-section.is-active {
+  display: block;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5c7cfa, #845ef7);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+/* ===== Pack Control & Standby ===== */
+.pack-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.pack-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pack-badge {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.open-progress {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pack-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pack-standby {
+  display: flex;
+  justify-content: center;
+  padding: 36px 0;
+}
+
+.pack-visual {
+  width: 240px;
+  height: 360px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #1f2638 0%, #121622 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.pack-visual:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.pack-foil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(130, 180, 255, 0.18) 55%,
+    transparent 80%
+  );
+  animation: shimmer 3.2s infinite linear;
+}
+
+.pack-visual-inner {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.pack-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.pack-main {
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin: 10px 0 18px;
+  background: var(--rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pack-hint {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+}
+
+/* ===== 9枚グリッド（PC: 5 + 4 の2段 / スマホ: 3×3） ===== */
+/* PCでは10列グリッドを使い、上段5枚(各2列)・下段4枚(2列目〜9列目に各2列)で中央揃えの5+4配置を実現 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 16px;
+}
+
+.pack-slot {
+  grid-column: span 2;
+}
+
+.pack-slot:nth-child(6) {
+  grid-column: 2 / span 2;
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .pack-slot,
+  .pack-slot:nth-child(6) {
+    grid-column: auto;
+  }
+}
+
+/* ===== カード本体・裏表フリップ ===== */
+.card-slot-inner {
+  aspect-ratio: 63 / 88;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+}
+
+.card-back,
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.28s ease, opacity 0.22s ease;
+}
+
+/* 裏面 */
+.card-back {
+  background: radial-gradient(circle at 30% 25%, #2b3550, #141824);
+  border: 1px solid #3c486b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.card-back::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-back-logo {
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: var(--rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-back-tap {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* めくり済み状態 */
+.pack-slot.is-flipped .card-back {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.pack-slot:not(.is-flipped) .card-face {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+/* 表面 */
+.card-face {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-meta-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 7px 6px;
+  background: linear-gradient(to top, rgba(8, 10, 16, 0.92) 45%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  z-index: 3;
+}
+
+.card-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rarity-pill {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+/* ===== レアリティ別 CSS グラデーション & 光沢アニメーション ===== */
+.card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* R / CH（控えめな光彩） */
+.rarity-R,
+.rarity-CH {
+  border-color: rgba(116, 185, 255, 0.65);
+  box-shadow: 0 0 12px rgba(116, 185, 255, 0.22);
+}
+
+/* SR / SDR（斜めシマー光沢） */
+.rarity-SR,
+.rarity-SDR {
+  border: 1.5px solid #ffd43b;
+  box-shadow: 0 0 16px rgba(255, 212, 59, 0.35);
+}
+
+.rarity-SR::after,
+.rarity-SDR::after {
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 243, 176, 0.36) 48%,
+    rgba(255, 255, 255, 0.55) 52%,
+    transparent 75%
+  );
+  background-size: 220% 220%;
+  animation: foilSweep 2.6s infinite ease-in-out;
+  mix-blend-mode: screen;
+}
+
+/* ★ / ★★ パラレル系（ホログラム風グラデーションオーバーレイ） */
+.is-parallel {
+  border: 1.5px solid #ff85c0;
+  box-shadow: 0 0 18px rgba(255, 105, 180, 0.42);
+}
+
+.is-parallel::after {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 94, 126, 0.26),
+    rgba(254, 202, 87, 0.26),
+    rgba(29, 209, 161, 0.26),
+    rgba(72, 219, 251, 0.28),
+    rgba(155, 89, 182, 0.28)
+  );
+  background-size: 250% 250%;
+  animation: holoShift 3.5s infinite alternate ease-in-out;
+  mix-blend-mode: color-dodge;
+}
+
+/* IO / IO★（IRIS ONE：7色虹枠＋強めのキラ光沢） */
+.rarity-IO,
+.rarity-IO★ {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--surface-2), var(--surface-2)), var(--rainbow);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 22px rgba(130, 170, 255, 0.55);
+}
+
+.rarity-IO::after,
+.rarity-IO★::after {
+  background: linear-gradient(
+    120deg,
+    transparent 15%,
+    rgba(255, 110, 150, 0.35) 35%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(90, 210, 255, 0.35) 65%,
+    transparent 85%
+  );
+  background-size: 240% 240%;
+  animation: foilSweep 2.1s infinite linear;
+  mix-blend-mode: screen;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes foilSweep {
+  0% { background-position: 130% 130%; }
+  100% { background-position: -30% -30%; }
+}
+
+@keyframes holoShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ===== カード一覧画面 ===== */
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 840px) {
+  .filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-search {
+    grid-column: 1 / -1;
+  }
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.filter-item input,
+.filter-item select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.filter-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+.catalog-card .card-face {
+  position: relative;
+  aspect-ratio: 63 / 88;
+}
+
+.catalog-sub {
+  margin-top: 5px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}

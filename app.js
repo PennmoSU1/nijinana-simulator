@@ -1,0 +1,223 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // タブ切り替え
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const views = document.querySelectorAll(".view-section");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.tab;
+      tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      views.forEach((v) => v.classList.toggle("is-active", v.id === targetId));
+    });
+  });
+
+  // パック開封要素
+  const packStandby = document.getElementById("packStandby");
+  const packVisualBtn = document.getElementById("packVisualBtn");
+  const drawPackBtn = document.getElementById("drawPackBtn");
+  const openAllBtn = document.getElementById("openAllBtn");
+  const cardGrid = document.getElementById("cardGrid");
+  const openProgress = document.getElementById("openProgress");
+
+  let currentPack = [];
+  let flippedCount = 0;
+
+  // 色に応じた仮カード画像（SVG Data URI）を生成（PNG未配置時のフォールバック用）
+  const COLOR_MAP = {
+    "赤": "#e03131",
+    "橙": "#f76707",
+    "黄": "#f59f00",
+    "緑": "#2f9e44",
+    "青": "#1971c2",
+    "藍": "#364fc7",
+    "紫": "#7048e8",
+    "無": "#495057"
+  };
+
+  function createFallbackImage(card) {
+    const bg = COLOR_MAP[card.color] || "#343a40";
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="315" height="440" viewBox="0 0 315 440">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg}"/>
+            <stop offset="100%" stop-color="#141824"/>
+          </linearGradient>
+        </defs>
+        <rect width="315" height="440" fill="url(#g)"/>
+        <rect x="14" y="14" width="287" height="412" rx="14" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <text x="28" y="48" fill="#fff" font-family="sans-serif" font-size="18" font-weight="bold">${card.rarity}</text>
+        <text x="287" y="48" text-anchor="end" fill="rgba(255,255,255,0.8)" font-family="sans-serif" font-size="14">${card.id}</text>
+        <text x="157" y="215" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="22" font-weight="bold">${card.name}</text>
+        <text x="157" y="248" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="14">${card.type} / ${card.color}</text>
+      </svg>
+    `.trim();
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function getCardFaceClasses(card) {
+    const classes = ["card-face", `rarity-${card.rarity}`];
+    if (card.rarity.includes("★")) {
+      classes.push("is-parallel");
+    }
+    return classes.join(" ");
+  }
+
+  function updateProgress() {
+    openProgress.textContent = `${flippedCount} / 9 枚開封済み`;
+    openAllBtn.disabled = currentPack.length === 0 || flippedCount >= 9;
+  }
+
+  function startNewPack() {
+    currentPack = drawOnePack(CARD_DATA);
+    flippedCount = 0;
+    packStandby.classList.add("is-hidden");
+    cardGrid.classList.remove("is-hidden");
+    cardGrid.innerHTML = "";
+
+    currentPack.forEach((card, index) => {
+      const slot = document.createElement("div");
+      slot.className = "pack-slot";
+      slot.dataset.index = index;
+
+      const fallbackSrc = createFallbackImage(card);
+
+      slot.innerHTML = `
+        <div class="card-slot-inner" role="button" tabindex="0" aria-label="${index + 1}枚目のカードをめくる">
+          <div class="card-back">
+            <span class="card-back-logo">7 COLORS</span>
+            <span class="card-back-tap">TAP</span>
+          </div>
+          <div class="${getCardFaceClasses(card)}">
+            <img src="${card.image}" alt="${card.name}" loading="lazy" />
+            <div class="card-meta-bar">
+              <span class="card-name">${card.name}</span>
+              <span class="rarity-pill">${card.rarity}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const img = slot.querySelector("img");
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSrc;
+      };
+
+      const flipCard = () => {
+        if (slot.classList.contains("is-flipped")) return;
+        slot.classList.add("is-flipped");
+        flippedCount += 1;
+        updateProgress();
+      };
+
+      slot.addEventListener("click", flipCard);
+      slot.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+
+      cardGrid.appendChild(slot);
+    });
+
+    updateProgress();
+  }
+
+  drawPackBtn.addEventListener("click", startNewPack);
+  packVisualBtn.addEventListener("click", startNewPack);
+  packVisualBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      startNewPack();
+    }
+  });
+
+  openAllBtn.addEventListener("click", () => {
+    document.querySelectorAll(".pack-slot:not(.is-flipped)").forEach((slot) => {
+      slot.classList.add("is-flipped");
+    });
+    flippedCount = 9;
+    updateProgress();
+  });
+
+  // ==================== カード一覧＆フィルター ====================
+  const filterKeyword = document.getElementById("filterKeyword");
+  const filterSet = document.getElementById("filterSet");
+  const filterColor = document.getElementById("filterColor");
+  const filterRarity = document.getElementById("filterRarity");
+  const filterType = document.getElementById("filterType");
+  const resetFilterBtn = document.getElementById("resetFilterBtn");
+  const listCount = document.getElementById("listCount");
+  const catalogGrid = document.getElementById("catalogGrid");
+
+  function renderCatalog() {
+    const kw = filterKeyword.value.trim().toLowerCase();
+    const setVal = filterSet.value;
+    const colorVal = filterColor.value;
+    const rarityVal = filterRarity.value;
+    const typeVal = filterType.value;
+
+    const filtered = CARD_DATA.filter((card) => {
+      if (setVal && card.set !== setVal) return false;
+      if (colorVal && card.color !== colorVal) return false;
+      if (rarityVal && card.rarity !== rarityVal) return false;
+      if (typeVal && card.type !== typeVal) return false;
+      if (kw) {
+        const target = `${card.name} ${card.id} ${card.number}`.toLowerCase();
+        if (!target.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    listCount.textContent = `表示中：${filtered.length} 件 / 全 ${CARD_DATA.length} 件`;
+    catalogGrid.innerHTML = "";
+
+    filtered.forEach((card) => {
+      const item = document.createElement("article");
+      item.className = "catalog-card";
+
+      const fallbackSrc = createFallbackImage(card);
+
+      item.innerHTML = `
+        <div class="${getCardFaceClasses(card)}">
+          <img src="${card.image}" alt="${card.name}" loading="lazy" />
+          <div class="card-meta-bar">
+            <span class="card-name">${card.name}</span>
+            <span class="rarity-pill">${card.rarity}</span>
+          </div>
+        </div>
+        <div class="catalog-sub">
+          <span>${card.id}</span>
+          <span>${card.color} / ${card.type}</span>
+        </div>
+      `;
+
+      const img = item.querySelector("img");
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSrc;
+      };
+
+      catalogGrid.appendChild(item);
+    });
+  }
+
+  [filterKeyword, filterSet, filterColor, filterRarity, filterType].forEach((el) => {
+    el.addEventListener("input", renderCatalog);
+    el.addEventListener("change", renderCatalog);
+  });
+
+  resetFilterBtn.addEventListener("click", () => {
+    filterKeyword.value = "";
+    filterSet.value = "";
+    filterColor.value = "";
+    filterRarity.value = "";
+    filterType.value = "";
+    renderCatalog();
+  });
+
+  // 初期描画
+  renderCatalog();
+});

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIJISANJI 7 Colors Card Game パック開封シミュレーター</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">
+        <span class="rainbow-text">NIJISANJI 7 Colors</span> パック開封体験
+      </h1>
+      <nav class="tab-nav" aria-label="メインメニュー">
+        <button id="tabPackBtn" class="tab-btn is-active" data-tab="packView">パック開封</button>
+        <button id="tabListBtn" class="tab-btn" data-tab="listView">カード一覧</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== パック開封画面 ==================== -->
+    <section id="packView" class="view-section is-active">
+      <div class="pack-control-bar">
+        <div class="pack-info">
+          <span class="pack-badge">1パック 9枚入り</span>
+          <span id="openProgress" class="open-progress">0 / 9 枚開封済み</span>
+        </div>
+        <div class="pack-actions">
+          <button id="openAllBtn" class="btn btn-secondary" disabled>すべてめくる</button>
+          <button id="drawPackBtn" class="btn btn-primary">新しいパックを剥く</button>
+        </div>
+      </div>
+
+      <!-- 初期パック待機状態 -->
+      <div id="packStandby" class="pack-standby">
+        <div class="pack-visual" id="packVisualBtn" role="button" tabindex="0" aria-label="パックを開封する">
+          <div class="pack-foil"></div>
+          <div class="pack-visual-inner">
+            <p class="pack-sub">NIJISANJI 7 Colors Card Game</p>
+            <p class="pack-main">BOOSTER PACK</p>
+            <p class="pack-hint">タップしてパックを剥く（9枚）</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9枚カードグリッド（PC: 5+4 / スマホ: 3×3） -->
+      <div id="cardGrid" class="card-grid is-hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== カード一覧画面 ==================== -->
+    <section id="listView" class="view-section">
+      <div class="filter-panel">
+        <div class="filter-row">
+          <label class="filter-item filter-search">
+            <span>キーワード・番号検索</span>
+            <input
+              type="search"
+              id="filterKeyword"
+              placeholder="カード名・ライバー名・番号（例: 001）"
+            />
+          </label>
+
+          <label class="filter-item">
+            <span>収録弾</span>
+            <select id="filterSet">
+              <option value="">すべて</option>
+              <option value="NJ-BP01">NJ-BP01 虹の幕開け</option>
+            </select>
+          </label>
+
+          <label class="filter-item">
+            <span>色</span>
+            <select id="filterColor">
+              <option value="">すべて</option>
+              <option value="赤">赤</option>
+              <option value="橙">橙</option>
+              <option value="黄">黄</option>
+              <option value="緑">緑</option>
+              <option value="青">青</option>
+              <option value="藍">藍</option>
+              <option value="紫">紫</option>
+              <option value="無">無色・その他</option>
+            </select>
+          </label>
+
+          <label class="filter-item">
+            <span>レアリティ</span>
+            <select id="filterRarity">
+              <option value="">すべて</option>
+              <option value="N">N</option>
+              <option value="N★">N★</option>
+              <option value="R">R</option>
+              <option value="R★">R★</option>
+              <option value="SR">SR</option>
+              <option value="SR★">SR★</option>
+              <option value="SR★★">SR★★</option>
+              <option value="SDR">SDR</option>
+              <option value="IO">IO (IRIS ONE)</option>
+              <option value="IO★">IO★</option>
+              <option value="CH">CH (チャンネル)</option>
+              <option value="CH★">CH★</option>
+              <option value="CH★★">CH★★</option>
+            </select>
+          </label>
+
+          <label class="filter-item">
+            <span>種類</span>
+            <select id="filterType">
+              <option value="">すべて</option>
+              <option value="ライバー">ライバー</option>
+              <option value="チャンネル">チャンネル</option>
+              <option value="イベント">イベント</option>
+              <option value="ステージ">ステージ</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-footer">
+          <p id="listCount" class="list-count">全 0 件</p>
+          <button id="resetFilterBtn" class="btn btn-ghost">条件をクリア</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>※非公式ファンメイドシミュレーターです。実際の封入率・仕様と異なる場合があります。</p>
+  </footer>
+
+  <script src="cards.js"></script>
+  <script src="gacha.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
