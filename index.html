@@ -33,18 +33,30 @@
         </div>
       </div>
 
-      <!-- 初期パック待機状態 -->
+<!-- 初期パック待機状態（封切り演出対応） -->
       <div id="packStandby" class="pack-standby">
-        <div class="pack-visual" id="packVisualBtn" role="button" tabindex="0" aria-label="パックを開封する">
-          <div class="pack-foil"></div>
-          <div class="pack-visual-inner">
-            <p class="pack-sub">NIJISANJI 7 Colors Card Game</p>
-            <p class="pack-main">BOOSTER PACK</p>
-            <p class="pack-hint">タップしてパックを剥く（9枚）</p>
+        <div class="pack-visual" id="packVisualBtn" role="button" tabindex="0" aria-label="パックをなぞるかタップして開封する">
+          <!-- パック上部（切り離されるパーツ） -->
+          <div class="pack-top">
+            <div class="pack-foil"></div>
+            <span class="pack-tear-label">✂ SLIDE OR TAP TO OPEN</span>
           </div>
+          <!-- 切り取り線の光 -->
+          <div class="pack-tear-line"></div>
+          <!-- パック下部（本体） -->
+          <div class="pack-body">
+            <div class="pack-foil"></div>
+            <div class="pack-visual-inner">
+              <p class="pack-sub">NIJISANJI 7 Colors Card Game</p>
+              <p class="pack-main">BOOSTER PACK</p>
+              <p class="pack-hint">上部をなぞる / タップして開封</p>
+            </div>
+          </div>
+          <!-- 開封時の閃光オーバーレイ -->
+          <div class="pack-flash"></div>
         </div>
       </div>
-
+      
       <!-- 9枚カードグリッド（PC: 5+4 / スマホ: 3×3） -->
       <div id="cardGrid" class="card-grid is-hidden" aria-live="polite"></div>
     </section>
