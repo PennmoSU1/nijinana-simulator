@@ -68,10 +68,14 @@ document.addEventListener("DOMContentLoaded", () => {
     openAllBtn.disabled = currentPack.length === 0 || flippedCount >= 9;
   }
 
-  function startNewPack() {
+  let isOpening = false;
+
+  // 実際の9枚生成・描画処理（演出完了後に呼ばれる）
+  function renderNewPackCards() {
     currentPack = drawOnePack(CARD_DATA);
     flippedCount = 0;
     packStandby.classList.add("is-hidden");
+    packVisualBtn.classList.remove("is-opening");
     cardGrid.classList.remove("is-hidden");
     cardGrid.innerHTML = "";
 
@@ -79,6 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const slot = document.createElement("div");
       slot.className = "pack-slot";
       slot.dataset.index = index;
+      // 1枚ずつわずかに遅らせて出現させる
+      slot.style.animationDelay = `${index * 0.04}s`;
 
       const fallbackSrc = createFallbackImage(card);
 
@@ -123,7 +129,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     updateProgress();
+    isOpening = false;
   }
+
+  // パック封切り演出を挟んで開封する関数
+  function startNewPack() {
+    if (isOpening) return;
+    isOpening = true;
+
+    // すでにカードが表示されている状態（「新しいパックを剥く」押下時）は一度パック画面に戻す
+    cardGrid.classList.add("is-hidden");
+    packStandby.classList.remove("is-hidden");
+    openAllBtn.disabled = true;
+    openProgress.textContent = "開封中...";
+
+    // アニメーションを確実に最初から再生させる
+    packVisualBtn.classList.remove("is-opening");
+    void packVisualBtn.offsetWidth;
+    packVisualBtn.classList.add("is-opening");
+
+    // 演出時間（約0.85秒）後にカード9枚を表示
+    setTimeout(() => {
+      renderNewPackCards();
+    }, 850);
+  }
+
+  // パックのスワイプ（横なぞり）でも開封できるようにする
+  let pointerStartX = null;
+  packVisualBtn.addEventListener("pointerdown", (e) => {
+    pointerStartX = e.clientX;
+  });
+  packVisualBtn.addEventListener("pointermove", (e) => {
+    if (pointerStartX === null) return;
+    if (Math.abs(e.clientX - pointerStartX) > 35) {
+      pointerStartX = null;
+      startNewPack();
+    }
+  });
+  packVisualBtn.addEventListener("pointerup", () => {
+    pointerStartX = null;
+  });
 
   drawPackBtn.addEventListener("click", startNewPack);
   packVisualBtn.addEventListener("click", startNewPack);
@@ -133,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
       startNewPack();
     }
   });
-
+  
   openAllBtn.addEventListener("click", () => {
     document.querySelectorAll(".pack-slot:not(.is-flipped)").forEach((slot) => {
       slot.classList.add("is-flipped");
