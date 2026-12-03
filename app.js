@@ -200,6 +200,8 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = fallbackSrc;
       };
 
+      item.style.cursor = "pointer";
+      item.addEventListener("click", () => openCardModal(card));
       catalogGrid.appendChild(item);
     });
   }
