@@ -188,22 +188,77 @@ body {
 .pack-visual {
   width: 240px;
   height: 360px;
-  border-radius: 16px;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+  transition: transform 0.2s ease;
+}
+
+.pack-visual:hover:not(.is-opening) {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* パック上部（切り取り部分） */
+.pack-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  border-radius: 16px 16px 4px 4px;
+  background: linear-gradient(135deg, #2a334d, #181e2e);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 3;
+  transform-origin: right bottom;
+}
+
+.pack-tear-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 切り取り線の光 */
+.pack-tear-line {
+  position: absolute;
+  top: 53px;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  background: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 24px #74c0fc;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 4;
+}
+
+/* パック下部（本体） */
+.pack-body {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 4px 4px 16px 16px;
   background: linear-gradient(155deg, #1f2638 0%, #121622 100%);
   border: 2px solid rgba(255, 255, 255, 0.2);
-  position: relative;
+  border-top: none;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  cursor: pointer;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  transition: transform 0.2s ease;
-}
-
-.pack-visual:hover {
-  transform: translateY(-4px) scale(1.02);
 }
 
 .pack-foil {
@@ -247,6 +302,74 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   font-size: 0.78rem;
+}
+
+/* 閃光オーバーレイ */
+.pack-flash {
+  position: absolute;
+  inset: -12px;
+  border-radius: 20px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(130, 190, 255, 0.6) 60%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ===== 開封アニメーション発火時 ===== */
+.pack-visual.is-opening .pack-tear-line {
+  animation: tearLineFlash 0.35s ease-out forwards;
+}
+
+.pack-visual.is-opening .pack-top {
+  animation: tearTopOff 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.pack-visual.is-opening .pack-body {
+  animation: packBodyPop 0.55s ease-in 0.3s forwards;
+}
+
+.pack-visual.is-opening .pack-flash {
+  animation: packFlashBurst 0.55s ease-out 0.32s forwards;
+}
+
+@keyframes tearLineFlash {
+  0% { opacity: 1; transform: scaleX(0); }
+  70% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes tearTopOff {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(90px, -45px) rotate(22deg); opacity: 0; }
+}
+
+@keyframes packBodyPop {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0; }
+}
+
+@keyframes packFlashBurst {
+  0% { opacity: 0; transform: scale(0.8); }
+  45% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+/* カード9枚が順番にふわっと出現する演出 */
+.pack-slot {
+  grid-column: span 2;
+  animation: cardDealIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes cardDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* ===== 9枚グリッド（PC: 5 + 4 の2段 / スマホ: 3×3） ===== */
