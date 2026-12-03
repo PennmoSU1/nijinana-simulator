@@ -220,4 +220,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 初期描画
   renderCatalog();
+
+  // ==================== カード詳細拡大モーダル ====================
+  const cardModal = document.getElementById("cardModal");
+  const cardModalBackdrop = document.getElementById("cardModalBackdrop");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const modalCardPreview = document.getElementById("modalCardPreview");
+  const modalCardId = document.getElementById("modalCardId");
+  const modalCardName = document.getElementById("modalCardName");
+  const modalCardMeta = document.getElementById("modalCardMeta");
+
+  function openCardModal(card) {
+    if (!card || !cardModal) return;
+    const fallbackSrc = createFallbackImage(card);
+
+    modalCardPreview.innerHTML = `
+      <div class="${getCardFaceClasses(card)}">
+        <img src="${card.image}" alt="${card.name}" />
+        <div class="card-meta-bar">
+          <span class="card-name">${card.name}</span>
+          <span class="rarity-pill">${card.rarity}</span>
+        </div>
+      </div>
+    `;
+
+    const img = modalCardPreview.querySelector("img");
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = fallbackSrc;
+    };
+
+    modalCardId.textContent = `${card.set} / ${card.id}`;
+    modalCardName.textContent = card.name;
+    modalCardMeta.textContent = `レアリティ: ${card.rarity} ／ 色: ${card.color} ／ 種類: ${card.type}`;
+
+    cardModal.classList.remove("is-hidden");
+  }
+
+  function closeCardModal() {
+    if (!cardModal) return;
+    cardModal.classList.add("is-hidden");
+  }
+
+  if (cardModalBackdrop) cardModalBackdrop.addEventListener("click", closeCardModal);
+  if (closeModalBtn) closeModalBtn.addEventListener("click", closeCardModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cardModal && !cardModal.classList.contains("is-hidden")) {
+      closeCardModal();
+    }
+  });
+
+  // 開封済みカードをクリックしたら拡大表示（1回目のクリックはめくる処理）
+  cardGrid.addEventListener("click", (e) => {
+    const slot = e.target.closest(".pack-slot");
+    if (!slot || !slot.classList.contains("is-flipped")) return;
+    const idx = Number(slot.dataset.index);
+    if (!Number.isNaN(idx) && currentPack[idx]) {
+      openCardModal(currentPack[idx]);
+    }
+    
+  });
+  
 });
