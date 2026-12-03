@@ -110,8 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = fallbackSrc;
       };
 
-      const flipCard = () => {
+      const flipCard = (e) => {
         if (slot.classList.contains("is-flipped")) return;
+        e.stopPropagation(); // めくった瞬間のクリックでモーダルが開かないようにする
         slot.classList.add("is-flipped");
         flippedCount += 1;
         updateProgress();
@@ -121,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       slot.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          flipCard();
+          flipCard(e);
         }
       });
 
