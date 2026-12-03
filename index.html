@@ -130,7 +130,20 @@
   <footer class="site-footer">
     <p>※非公式ファンメイドシミュレーターです。実際の封入率・仕様と異なる場合があります。</p>
   </footer>
-
+  
+<div id="cardModal" class="card-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalCardName">
+    <div id="cardModalBackdrop" class="card-modal-backdrop"></div>
+    <div class="card-modal-dialog">
+      <button id="closeModalBtn" class="card-modal-close" type="button" aria-label="閉じる">✕</button>
+      <div id="modalCardPreview" class="card-modal-preview"></div>
+      <div class="card-modal-info">
+        <p id="modalCardId" class="modal-card-id"></p>
+        <h2 id="modalCardName" class="modal-card-name"></h2>
+        <p id="modalCardMeta" class="modal-card-meta"></p>
+      </div>
+    </div>
+  </div>
+  
   <script src="cards.js"></script>
   <script src="gacha.js"></script>
   <script src="app.js"></script>
