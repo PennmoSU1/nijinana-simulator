@@ -248,7 +248,7 @@ body {
   top: 54px;
   left: 0;
   right: 0;
-  bottom: 0;
+  aspect-ratio: 500 / 765;
   border-radius: 4px 4px 16px 16px;
   background: url("images/pack-body.png") center / cover no-repeat;
   border: 2px solid rgba(255, 255, 255, 0.2);
