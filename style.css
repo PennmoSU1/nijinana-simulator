@@ -681,6 +681,27 @@ body {
   }
 }
 
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .site-title {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .tab-nav {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}
+
 .catalog-card .card-face {
   position: relative;
   aspect-ratio: 63 / 88;
