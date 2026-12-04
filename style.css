@@ -28,33 +28,40 @@ body {
 .site-header {
   background: #ffffff;
   border-bottom: 1px solid #d9e2ec;
-  padding: 20px 16px;
-  text-align: center;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-/* タイトル「NIJISANJI 7 Colors パック開封シミュレーター」 */
+/* タイトル「NIJISANJI 7 Colors パック開封体験」 */
 .site-header h1 {
   color: #2b4a70;
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  margin: 0 0 14px;
+  margin: 0;
+  white-space: nowrap;
 }
 
-/* サブタイトルがある場合の文字色 */
-.site-header p {
-  color: #5c7089;
+/* タブの並び */
+.tab-nav,
+.header-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* タブボタン（1行固定・元のサイズ感に調整） */
+/* タブボタン（通常時） */
 .tab-btn {
   background: #eef3f8;
   color: #2b4a70;
   border: 1px solid #cbd7e6;
   border-radius: 999px;
-  padding: 6px 12px; /* 左右の余白を少し抑える */
-  font-size: 0.8rem; /* 文字サイズを控えめに */
+  padding: 6px 14px;
+  font-size: 0.85rem;
   font-weight: 700;
-  white-space: nowrap; /* 文字が折り返して2行になるのを防ぐ */
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -63,7 +70,7 @@ body {
   background: #dfe8f2;
 }
 
-/* タブボタン（選択中：タイトルと同じ#2b4a70塗り） */
+/* タブボタン（選択中） */
 .tab-btn.is-active {
   background: #2b4a70;
   color: #ffffff;
