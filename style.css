@@ -51,8 +51,8 @@ body {
   color: #2b4a70;
   border: 1px solid #cbd7e6;
   border-radius: 999px;
-  padding: 6px 14px; /* 左右の余白を少し抑える */
-  font-size: 0.85rem; /* 文字サイズを控えめに */
+  padding: 6px 12px; /* 左右の余白を少し抑える */
+  font-size: 0.8rem; /* 文字サイズを控えめに */
   font-weight: 700;
   white-space: nowrap; /* 文字が折り返して2行になるのを防ぐ */
   cursor: pointer;
