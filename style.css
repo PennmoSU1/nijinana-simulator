@@ -207,7 +207,7 @@ body {
   right: 0;
   height: 54px;
   border-radius: 16px 16px 4px 4px;
-  background: linear-gradient(135deg, #2a334d, #181e2e);
+  background: #3c5ca9;
   border: 2px solid rgba(255, 255, 255, 0.25);
   border-bottom: 1px dashed rgba(255, 255, 255, 0.45);
   display: flex;
