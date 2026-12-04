@@ -250,7 +250,7 @@ body {
   right: 0;
   bottom: 0;
   border-radius: 4px 4px 16px 16px;
-  background: linear-gradient(155deg, #1f2638 0%, #121622 100%);
+  background: url("images/pack-body.png") center / cover no-repeat;
   border: 2px solid rgba(255, 255, 255, 0.2);
   border-top: none;
   overflow: hidden;
