@@ -1,13 +1,33 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // タブ切り替え
+ // タブ切り替え
   const tabBtns = document.querySelectorAll(".tab-btn");
   const views = document.querySelectorAll(".view-section");
+
+  function resetToPackStandby() {
+    isOpening = false;
+    currentPack = [];
+    flippedCount = 0;
+
+    cardGrid.classList.add("is-hidden");
+    cardGrid.innerHTML = "";
+
+    packVisualBtn.classList.remove("is-opening");
+    packStandby.classList.remove("is-hidden");
+
+    openProgress.textContent = "0 / 9 枚開封済み";
+    openAllBtn.disabled = true;
+  }
 
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetId = btn.dataset.tab;
       tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       views.forEach((v) => v.classList.toggle("is-active", v.id === targetId));
+
+      // ① 「パック開封」タブを押したときは未剥きのパック画面に戻す
+      if (targetId === "packView") {
+        resetToPackStandby();
+      }
     });
   });
 
@@ -171,7 +191,10 @@ document.addEventListener("DOMContentLoaded", () => {
     pointerStartX = null;
   });
 
-  drawPackBtn.addEventListener("click", startNewPack);
+// ② 「新しいパックを剥く」を押したときは自動開封せず、待機パック画面に戻してタップ待ちにする
+  drawPackBtn.addEventListener("click", resetToPackStandby);
+
+  // パック本体（タップ / キー操作 / スワイプ）で剥く
   packVisualBtn.addEventListener("click", startNewPack);
   packVisualBtn.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
