@@ -5,13 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function resetToPackStandby() {
     isOpening = false;
+    pendingPack = null;
     currentPack = [];
     flippedCount = 0;
 
     cardGrid.classList.add("is-hidden");
     cardGrid.innerHTML = "";
 
-    packVisualBtn.classList.remove("is-opening");
+    packVisualBtn.classList.remove("is-opening", "flash-sdr", "flash-sr", "flash-io");
     packStandby.classList.remove("is-hidden");
 
     openProgress.textContent = "0 / 9 枚開封済み";
@@ -75,9 +76,47 @@ document.addEventListener("DOMContentLoaded", () => {
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
+const TIER_RANK = {
+    none: 0,
+    sdr: 1,
+    sr: 2,
+    io: 3,
+  };
+
+  function getRarityTierInfo(rarity = "") {
+    const isParallel = rarity.includes("★");
+    let tier = "none";
+
+    if (rarity.startsWith("IO")) {
+      tier = "io";
+    } else if (rarity.startsWith("SR")) {
+      tier = "sr";
+    } else if (rarity.startsWith("SDR")) {
+      tier = "sdr";
+    }
+
+    return { tier, isParallel };
+  }
+
+  function getPackHighlightTier(cards = []) {
+    let highestTier = "none";
+    for (const card of cards) {
+      const { tier } = getRarityTierInfo(card.rarity || "");
+      if (TIER_RANK[tier] > TIER_RANK[highestTier]) {
+        highestTier = tier;
+      }
+    }
+    return highestTier;
+  }
+
   function getCardFaceClasses(card) {
     const classes = ["card-face", `rarity-${card.rarity}`];
-    if (card.rarity.includes("★")) {
+    const { tier, isParallel } = getRarityTierInfo(card.rarity || "");
+
+    if (tier !== "none") {
+      classes.push(`tier-${tier}`);
+    }
+    if (isParallel) {
       classes.push("is-parallel");
     }
     return classes.join(" ");
@@ -88,14 +127,21 @@ document.addEventListener("DOMContentLoaded", () => {
     openAllBtn.disabled = currentPack.length === 0 || flippedCount >= 9;
   }
 
-  let isOpening = false;
+  let pendingPack = null;
+
+  function clearFlashClasses() {
+    packVisualBtn.classList.remove("flash-sdr", "flash-sr", "flash-io");
+  }
 
   // 実際の9枚生成・描画処理（演出完了後に呼ばれる）
-  function renderNewPackCards() {
-    currentPack = drawOnePack(CARD_DATA);
+  function renderNewPackCards(preDrawnPack = null) {
+    currentPack = preDrawnPack || drawOnePack(CARD_DATA);
+    pendingPack = null;
     flippedCount = 0;
+
     packStandby.classList.add("is-hidden");
     packVisualBtn.classList.remove("is-opening");
+    clearFlashClasses();
     cardGrid.classList.remove("is-hidden");
     cardGrid.innerHTML = "";
 
@@ -103,7 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const slot = document.createElement("div");
       slot.className = "pack-slot";
       slot.dataset.index = index;
-      // 1枚ずつわずかに遅らせて出現させる
       slot.style.animationDelay = `${index * 0.04}s`;
 
       const fallbackSrc = createFallbackImage(card);
@@ -132,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const flipCard = (e) => {
         if (slot.classList.contains("is-flipped")) return;
-        e.stopPropagation(); // めくった瞬間のクリックでモーダルが開かないようにする
+        e.stopPropagation();
         slot.classList.add("is-flipped");
         flippedCount += 1;
         updateProgress();
@@ -158,20 +203,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isOpening) return;
     isOpening = true;
 
-    // すでにカードが表示されている状態（「新しいパックを剥く」押下時）は一度パック画面に戻す
+    pendingPack = drawOnePack(CARD_DATA);
+    const highlightTier = getPackHighlightTier(pendingPack);
+
     cardGrid.classList.add("is-hidden");
     packStandby.classList.remove("is-hidden");
     openAllBtn.disabled = true;
     openProgress.textContent = "開封中...";
 
-    // アニメーションを確実に最初から再生させる
+    // 封切り閃光の色をパック内の最高レア（IO > SR > SDR）に連動
     packVisualBtn.classList.remove("is-opening");
+    clearFlashClasses();
+    if (highlightTier !== "none") {
+      packVisualBtn.classList.add(`flash-${highlightTier}`);
+    }
     void packVisualBtn.offsetWidth;
     packVisualBtn.classList.add("is-opening");
 
-    // 演出時間（約0.85秒）後にカード9枚を表示
+    const packToShow = pendingPack;
     setTimeout(() => {
-      renderNewPackCards();
+      renderNewPackCards(packToShow);
     }, 850);
   }
 
