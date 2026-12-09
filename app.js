@@ -228,12 +228,16 @@ const TIER_RANK = {
 
   // パックのスワイプ（横なぞり）でも開封できるようにする
   let pointerStartX = null;
+  let swipeTriggered = false;
+
   packVisualBtn.addEventListener("pointerdown", (e) => {
     pointerStartX = e.clientX;
+    swipeTriggered = false;
   });
   packVisualBtn.addEventListener("pointermove", (e) => {
-    if (pointerStartX === null) return;
+    if (pointerStartX === null || swipeTriggered) return;
     if (Math.abs(e.clientX - pointerStartX) > 35) {
+      swipeTriggered = true;
       pointerStartX = null;
       startNewPack();
     }
@@ -241,12 +245,22 @@ const TIER_RANK = {
   packVisualBtn.addEventListener("pointerup", () => {
     pointerStartX = null;
   });
+  packVisualBtn.addEventListener("pointercancel", () => {
+    pointerStartX = null;
+  });
 
-// ② 「新しいパックを剥く」を押したときは自動開封せず、待機パック画面に戻してタップ待ちにする
+  // 「新しいパックを剥く」を押したときは自動開封せず、待機パック画面に戻してタップ待ちにする
   drawPackBtn.addEventListener("click", resetToPackStandby);
 
-  // パック本体（タップ / キー操作 / スワイプ）で剥く
-  packVisualBtn.addEventListener("click", startNewPack);
+  // パック本体（タップ / キー操作）で剥く
+  packVisualBtn.addEventListener("click", () => {
+    if (swipeTriggered) {
+      swipeTriggered = false;
+      return;
+    }
+    startNewPack();
+  });
+
   packVisualBtn.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
