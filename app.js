@@ -402,5 +402,8 @@ const TIER_RANK = {
     }
     
   });
+
+ // 初期表示時のパック待機状態を確実に整える
+  resetToPackStandby();
   
 });
