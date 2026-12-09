@@ -415,11 +415,7 @@ const TIER_RANK = {
   // 初期描画
   renderCatalog({ resetCount: true });
 
- .catalog-more-wrap {
-  margin-top: 24px;
-  display: flex;
-  justify-content: center;
-}
+ 
 
   // ==================== カード詳細拡大モーダル ====================
   const cardModal = document.getElementById("cardModal");
@@ -488,3 +484,4 @@ const TIER_RANK = {
   resetToPackStandby();
   
 });
+
