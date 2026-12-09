@@ -302,7 +302,6 @@ const TIER_RANK = {
       if (setVal && card.set !== setVal) return false;
       if (filterClass && filterClass.value && card.class !== filterClass.value) return false;
       if (colorVal && !(card.colors || []).includes(colorVal)) return false;
-      if (colorVal && card.color !== colorVal) return false;
       if (rarityVal && card.rarity !== rarityVal) return false;
       if (typeVal && card.type !== typeVal) return false;
       if (kw) {
@@ -350,7 +349,8 @@ const TIER_RANK = {
     });
   }
 
-  [filterKeyword, filterSet, filterColor, filterRarity, filterType].forEach((el) => {
+[filterKeyword, filterSet, filterClass, filterColor, filterRarity, filterType].forEach((el) => {
+    if (!el) return;
     el.addEventListener("input", renderCatalog);
     el.addEventListener("change", renderCatalog);
   });
@@ -358,6 +358,7 @@ const TIER_RANK = {
   resetFilterBtn.addEventListener("click", () => {
     filterKeyword.value = "";
     filterSet.value = "";
+    if (filterClass) filterClass.value = "";
     filterColor.value = "";
     filterRarity.value = "";
     filterType.value = "";
