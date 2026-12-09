@@ -44,19 +44,23 @@ document.addEventListener("DOMContentLoaded", () => {
   let flippedCount = 0;
 
   // 色に応じた仮カード画像（SVG Data URI）を生成（PNG未配置時のフォールバック用）
-  const COLOR_MAP = {
-    "赤": "#e03131",
-    "橙": "#f76707",
-    "黄": "#f59f00",
-    "緑": "#2f9e44",
-    "青": "#1971c2",
-    "藍": "#364fc7",
-    "紫": "#7048e8",
+const COLOR_MAP = {
+    "R": "#e03131",
+    "O": "#f76707",
+    "Y": "#f59f00",
+    "G": "#2f9e44",
+    "B": "#1971c2",
+    "I": "#364fc7",
+    "V": "#7048e8",
     "無": "#495057"
   };
 
   function createFallbackImage(card) {
-    const bg = COLOR_MAP[card.color] || "#343a40";
+    const mainColor = (card.colors && card.colors[0]) || "無";
+    const colorLabel = (card.colors && card.colors.length) ? card.colors.join("・") : "無";
+    const classLabel = card.class ? ` / ${card.class}` : "";
+    const bg = COLOR_MAP[mainColor] || "#343a40";
+
     const svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="315" height="440" viewBox="0 0 315 440">
         <defs>
@@ -70,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <text x="28" y="48" fill="#fff" font-family="sans-serif" font-size="18" font-weight="bold">${card.rarity}</text>
         <text x="287" y="48" text-anchor="end" fill="rgba(255,255,255,0.8)" font-family="sans-serif" font-size="14">${card.id}</text>
         <text x="157" y="215" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="22" font-weight="bold">${card.name}</text>
-        <text x="157" y="248" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="14">${card.type} / ${card.color}</text>
+        <text x="157" y="248" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="14">${card.type}${classLabel} / ${colorLabel}</text>
       </svg>
     `.trim();
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
@@ -279,6 +283,7 @@ const TIER_RANK = {
   // ==================== カード一覧＆フィルター ====================
   const filterKeyword = document.getElementById("filterKeyword");
   const filterSet = document.getElementById("filterSet");
+  const filterClass = document.getElementById("filterClass");
   const filterColor = document.getElementById("filterColor");
   const filterRarity = document.getElementById("filterRarity");
   const filterType = document.getElementById("filterType");
@@ -295,6 +300,8 @@ const TIER_RANK = {
 
     const filtered = CARD_DATA.filter((card) => {
       if (setVal && card.set !== setVal) return false;
+      if (filterClass && filterClass.value && card.class !== filterClass.value) return false;
+      if (colorVal && !(card.colors || []).includes(colorVal)) return false;
       if (colorVal && card.color !== colorVal) return false;
       if (rarityVal && card.rarity !== rarityVal) return false;
       if (typeVal && card.type !== typeVal) return false;
@@ -314,6 +321,9 @@ const TIER_RANK = {
 
       const fallbackSrc = createFallbackImage(card);
 
+     const colorText = (card.colors || []).join("/") || "無";
+      const classText = card.class ? `${card.class} / ` : "";
+
       item.innerHTML = `
         <div class="${getCardFaceClasses(card)}">
           <img src="${card.image}" alt="${card.name}" loading="lazy" />
@@ -324,7 +334,7 @@ const TIER_RANK = {
         </div>
         <div class="catalog-sub">
           <span>${card.id}</span>
-          <span>${card.color} / ${card.type}</span>
+          <span>${classText}${colorText} / ${card.type}</span>
         </div>
       `;
 
@@ -386,9 +396,12 @@ const TIER_RANK = {
       img.src = fallbackSrc;
     };
 
+    const colorText = (card.colors || []).join("・") || "無";
+    const classText = card.class || "なし";
+
     modalCardId.textContent = `${card.set} / ${card.id}`;
     modalCardName.textContent = card.name;
-    modalCardMeta.textContent = `レアリティ: ${card.rarity} ／ 色: ${card.color} ／ 種類: ${card.type}`;
+    modalCardMeta.textContent = `レアリティ: ${card.rarity} ／ クラス: ${classText} ／ 色: ${colorText} ／ 種類: ${card.type}`;
 
     cardModal.classList.remove("is-hidden");
   }
