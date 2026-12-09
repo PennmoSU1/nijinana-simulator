@@ -587,36 +587,10 @@ body {
   box-shadow: 0 0 15px rgba(99, 179, 237, 0.35), 0 0 24px rgba(139, 92, 246, 0.22);
 }
 
-.tier-sdr::after {
-  background: linear-gradient(
-    120deg,
-    transparent 20%,
-    rgba(103, 232, 249, 0.28) 45%,
-    rgba(167, 139, 250, 0.34) 55%,
-    transparent 80%
-  );
-  background-size: 220% 220%;
-  animation: foilSweep 2.8s infinite ease-in-out;
-  mix-blend-mode: screen;
-}
-
 /* SR（ゴールド系） */
 .tier-sr {
   border: 1.5px solid #ffd43b;
   box-shadow: 0 0 17px rgba(255, 212, 59, 0.42);
-}
-
-.tier-sr::after {
-  background: linear-gradient(
-    115deg,
-    transparent 25%,
-    rgba(255, 243, 176, 0.38) 48%,
-    rgba(255, 255, 255, 0.58) 52%,
-    transparent 75%
-  );
-  background-size: 220% 220%;
-  animation: foilSweep 2.4s infinite ease-in-out;
-  mix-blend-mode: screen;
 }
 
 /* IO（7色虹枠＋強い光沢） */
@@ -628,33 +602,67 @@ body {
   box-shadow: 0 0 22px rgba(130, 170, 255, 0.55), 0 0 32px rgba(255, 110, 180, 0.28);
 }
 
-.tier-io::after {
-  background: linear-gradient(
-    120deg,
-    transparent 15%,
-    rgba(255, 110, 150, 0.38) 35%,
-    rgba(255, 255, 255, 0.68) 50%,
-    rgba(90, 210, 255, 0.38) 65%,
-    transparent 85%
-  );
-  background-size: 240% 240%;
-  animation: foilSweep 2.0s infinite linear;
+/* 光沢レイヤー（::after を統一して二重上書き・四角い区切りを防止） */
+.tier-sdr::after,
+.tier-sr::after,
+.tier-io::after,
+.is-parallel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-size: 260% 260%;
+  background-repeat: no-repeat;
   mix-blend-mode: screen;
+  will-change: background-position, opacity;
 }
 
-/* パラレル共通（★ / ★★ 問わず「★」があれば付与）：ホログラム光沢を追加 */
-.is-parallel::after {
-  background: linear-gradient(
+.tier-sdr::after {
+  background-image: linear-gradient(
     120deg,
-    transparent 20%,
-    rgba(255, 110, 180, 0.28) 42%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(90, 210, 255, 0.28) 58%,
-    transparent 80%
+    transparent 35%,
+    rgba(103, 232, 249, 0.26) 46%,
+    rgba(167, 139, 250, 0.32) 54%,
+    transparent 65%
   );
-  background-size: 200% 200%;
-  animation: foilSweep 2.6s infinite linear;
-  mix-blend-mode: screen;
+  animation: foilSweep 3.6s infinite ease-in-out;
+}
+
+.tier-sr::after {
+  background-image: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 243, 176, 0.36) 48%,
+    rgba(255, 255, 255, 0.52) 52%,
+    transparent 65%
+  );
+  animation: foilSweep 3.4s infinite ease-in-out;
+}
+
+.tier-io::after {
+  background-image: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 110, 150, 0.35) 42%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(90, 210, 255, 0.35) 58%,
+    transparent 70%
+  );
+  animation: foilSweep 3.0s infinite ease-in-out;
+}
+
+/* パラレル（★ / ★★）：通常レアより少し強めのホロ光沢に上書き */
+.is-parallel::after {
+  background-image: linear-gradient(
+    120deg,
+    transparent 32%,
+    rgba(255, 110, 180, 0.28) 44%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(90, 210, 255, 0.28) 56%,
+    transparent 68%
+  );
+  animation: foilSweep 3.2s infinite ease-in-out;
 }
 
 /* パラレル時の格別強調 */
@@ -670,15 +678,28 @@ body {
   box-shadow: 0 0 26px rgba(255, 110, 180, 0.62), 0 0 38px rgba(90, 210, 255, 0.48);
 }
 
-
 @keyframes shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
 }
 
 @keyframes foilSweep {
-  0% { background-position: 130% 130%; }
-  100% { background-position: -30% -30%; }
+  0% {
+    background-position: 120% 120%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    background-position: -20% -20%;
+    opacity: 1;
+  }
+  75%,
+  100% {
+    background-position: -20% -20%;
+    opacity: 0;
+  }
 }
 
 @keyframes holoShift {
