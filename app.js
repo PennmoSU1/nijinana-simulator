@@ -123,6 +123,9 @@ const TIER_RANK = {
     if (isParallel) {
       classes.push("is-parallel");
     }
+    if (card.type === "チャンネル") {
+      classes.push("is-horizontal");
+    }
     return classes.join(" ");
   }
 
