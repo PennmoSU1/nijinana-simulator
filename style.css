@@ -523,6 +523,17 @@ body {
   display: block;
 }
 
+/* 横型（CH / チャンネル）カード専用 */
+.card-face.is-horizontal {
+  background: #0b0e14; /* 上下余白の背景色（必要なら調整） */
+}
+
+.card-face.is-horizontal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .card-meta-bar {
   position: absolute;
   left: 0;
