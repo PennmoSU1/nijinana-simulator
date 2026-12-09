@@ -37,17 +37,22 @@ function pickWeightedCard(pool) {
  * 1パック9枚を生成する
  * 将来的に「8枚目はR以上確定」「9枚目はSR/CH/IO枠」のようにスロット別制御へ拡張しやすい構造
  */
-function drawOnePack(allCards) {
+function drawOnePack(allCards, targetSet = "NJ-BP01") {
+  // 指定されたセット（デフォルトは「虹の幕開け(NJ-BP01)」）のカードだけを抽出
+  const filteredCards = allCards.filter((card) => card.set === targetSet);
+  // 万が一対象カードが0件だった場合の保険として元の配列を使う
+  const pool = filteredCards.length > 0 ? filteredCards : allCards;
+
   const pack = [];
 
   for (let slot = 0; slot < 9; slot++) {
     // 例：9枚目（slot === 8）をレア枠にしたい場合は以下のように分岐可能
     // if (slot === 8) {
-    //   const rarePool = allCards.filter(c => c.rarity !== "N");
+    //   const rarePool = pool.filter(c => c.rarity !== "N");
     //   pack.push(pickWeightedCard(rarePool));
     //   continue;
     // }
-    pack.push(pickWeightedCard(allCards));
+    pack.push(pickWeightedCard(pool));
   }
 
   return pack;
