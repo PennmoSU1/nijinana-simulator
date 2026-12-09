@@ -283,7 +283,7 @@ const TIER_RANK = {
     updateProgress();
   });
 
-  // ==================== カード一覧＆フィルター ====================
+// ==================== カード一覧＆フィルター ====================
   const filterKeyword = document.getElementById("filterKeyword");
   const filterSet = document.getElementById("filterSet");
   const filterClass = document.getElementById("filterClass");
@@ -293,37 +293,21 @@ const TIER_RANK = {
   const resetFilterBtn = document.getElementById("resetFilterBtn");
   const listCount = document.getElementById("listCount");
   const catalogGrid = document.getElementById("catalogGrid");
+  const loadMoreCatalogBtn = document.getElementById("loadMoreCatalogBtn");
 
-  function renderCatalog() {
-    const kw = filterKeyword.value.trim().toLowerCase();
-    const setVal = filterSet.value;
-    const colorVal = filterColor.value;
-    const rarityVal = filterRarity.value;
-    const typeVal = filterType.value;
+  const CATALOG_PAGE_SIZE = 36; // 1回に表示・追加する件数
+  let visibleCatalogCount = CATALOG_PAGE_SIZE;
+  let currentFilteredCards = [];
 
-    const filtered = CARD_DATA.filter((card) => {
-      if (setVal && card.set !== setVal) return false;
-      if (filterClass && filterClass.value && card.class !== filterClass.value) return false;
-      if (colorVal && !(card.colors || []).includes(colorVal)) return false;
-      if (rarityVal && card.rarity !== rarityVal) return false;
-      if (typeVal && card.type !== typeVal) return false;
-      if (kw) {
-        const target = `${card.name} ${card.id} ${card.number}`.toLowerCase();
-        if (!target.includes(kw)) return false;
-      }
-      return true;
-    });
+  function appendCatalogCards(cardsToAdd) {
+    const fragment = document.createDocumentFragment();
 
-    listCount.textContent = `表示中：${filtered.length} 件 / 全 ${CARD_DATA.length} 件`;
-    catalogGrid.innerHTML = "";
-
-    filtered.forEach((card) => {
+    cardsToAdd.forEach((card) => {
       const item = document.createElement("article");
       item.className = "catalog-card";
 
       const fallbackSrc = createFallbackImage(card);
-
-     const colorText = (card.colors || []).join("/") || "無";
+      const colorText = (card.colors || []).join("/") || "無";
       const classText = card.class ? `${card.class} / ` : "";
 
       item.innerHTML = `
@@ -348,14 +332,74 @@ const TIER_RANK = {
 
       item.style.cursor = "pointer";
       item.addEventListener("click", () => openCardModal(card));
-      catalogGrid.appendChild(item);
+      fragment.appendChild(item);
+    });
+
+    catalogGrid.appendChild(fragment);
+  }
+
+  function updateCatalogControls() {
+    const totalFiltered = currentFilteredCards.length;
+    const shownCount = Math.min(visibleCatalogCount, totalFiltered);
+
+    listCount.textContent = `表示中：${shownCount} / ${totalFiltered} 件（全 ${CARD_DATA.length} 件）`;
+
+    if (loadMoreCatalogBtn) {
+      if (shownCount < totalFiltered) {
+        loadMoreCatalogBtn.classList.remove("is-hidden");
+        const remaining = totalFiltered - shownCount;
+        loadMoreCatalogBtn.textContent = `もっと見る（残り ${remaining} 件）`;
+      } else {
+        loadMoreCatalogBtn.classList.add("is-hidden");
+      }
+    }
+  }
+
+  function renderCatalog({ resetCount = true } = {}) {
+    const kw = filterKeyword.value.trim().toLowerCase();
+    const setVal = filterSet.value;
+    const colorVal = filterColor.value;
+    const rarityVal = filterRarity.value;
+    const typeVal = filterType.value;
+
+    currentFilteredCards = CARD_DATA.filter((card) => {
+      if (setVal && card.set !== setVal) return false;
+      if (filterClass && filterClass.value && card.class !== filterClass.value) return false;
+      if (colorVal && !(card.colors || []).includes(colorVal)) return false;
+      if (rarityVal && card.rarity !== rarityVal) return false;
+      if (typeVal && card.type !== typeVal) return false;
+      if (kw) {
+        const target = `${card.name} ${card.id} ${card.number}`.toLowerCase();
+        if (!target.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    if (resetCount) {
+      visibleCatalogCount = CATALOG_PAGE_SIZE;
+    }
+
+    catalogGrid.innerHTML = "";
+    appendCatalogCards(currentFilteredCards.slice(0, visibleCatalogCount));
+    updateCatalogControls();
+  }
+
+  if (loadMoreCatalogBtn) {
+    loadMoreCatalogBtn.addEventListener("click", () => {
+      visibleCatalogCount += CATALOG_PAGE_SIZE;
+      const nextSlice = currentFilteredCards.slice(
+        catalogGrid.children.length,
+        visibleCatalogCount
+      );
+      appendCatalogCards(nextSlice);
+      updateCatalogControls();
     });
   }
 
-[filterKeyword, filterSet, filterClass, filterColor, filterRarity, filterType].forEach((el) => {
+  [filterKeyword, filterSet, filterClass, filterColor, filterRarity, filterType].forEach((el) => {
     if (!el) return;
-    el.addEventListener("input", renderCatalog);
-    el.addEventListener("change", renderCatalog);
+    el.addEventListener("input", () => renderCatalog({ resetCount: true }));
+    el.addEventListener("change", () => renderCatalog({ resetCount: true }));
   });
 
   resetFilterBtn.addEventListener("click", () => {
@@ -365,11 +409,17 @@ const TIER_RANK = {
     filterColor.value = "";
     filterRarity.value = "";
     filterType.value = "";
-    renderCatalog();
+    renderCatalog({ resetCount: true });
   });
 
   // 初期描画
-  renderCatalog();
+  renderCatalog({ resetCount: true });
+
+ .catalog-more-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
 
   // ==================== カード詳細拡大モーダル ====================
   const cardModal = document.getElementById("cardModal");
