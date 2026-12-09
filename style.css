@@ -868,3 +868,9 @@ body {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+.catalog-more-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
