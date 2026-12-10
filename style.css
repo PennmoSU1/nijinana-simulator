@@ -723,10 +723,10 @@ body {
 
 @media (max-width: 840px) {
   .filter-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .filter-search {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 }
 
@@ -736,10 +736,15 @@ body {
   gap: 6px;
   font-size: 0.78rem;
   color: var(--text-muted);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .filter-item input,
 .filter-item select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
