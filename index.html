@@ -27,11 +27,11 @@
           <span class="pack-badge">1パック 9枚入り</span>
           <span id="openProgress" class="open-progress">0 / 9 枚開封済み</span>
         </div>
-        <div class="pack-actions">
-          <button id="openAllBtn" class="btn btn-secondary" disabled>すべてめくる</button>
-          <button id="shareTweetBtn" class="btn btn-secondary" disabled>結果をXでポスト</button>
-          <button id="drawPackBtn" class="btn btn-primary">新しいパックを剥く</button>
-        </div>
+       <!-- 上部コントロールバー -->
+<div class="pack-actions">
+  <button id="openAllBtn" class="btn btn-secondary" disabled>すべてめくる</button>
+  <button id="drawPackBtn" class="btn btn-primary">新しいパックを剥く</button>
+</div>
       </div>
 
 <!-- 初期パック待機状態（封切り演出対応） -->
@@ -55,6 +55,13 @@
       
       <!-- 9枚カードグリッド（PC: 5+4 / スマホ: 3×3） -->
       <div id="cardGrid" class="card-grid is-hidden" aria-live="polite"></div>
+     
+<div id="packShareWrap" class="pack-share-wrap is-hidden">
+  <button id="shareTweetBtn" class="x-share-btn" type="button" disabled>
+    <span class="x-share-icon" aria-hidden="true">𝕏</span>
+    <span>でシェア</span>
+  </button>
+</div>
     </section>
 
     <!-- ==================== カード一覧画面 ==================== -->
