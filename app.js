@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     openProgress.textContent = "0 / 9 枚開封済み";
     openAllBtn.disabled = true;
+    if (shareTweetBtn) shareTweetBtn.disabled = true;
   }
 
   tabBtns.forEach((btn) => {
@@ -37,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const packVisualBtn = document.getElementById("packVisualBtn");
   const drawPackBtn = document.getElementById("drawPackBtn");
   const openAllBtn = document.getElementById("openAllBtn");
+  const shareTweetBtn = document.getElementById("shareTweetBtn");
   const cardGrid = document.getElementById("cardGrid");
   const openProgress = document.getElementById("openProgress");
 
@@ -132,6 +134,9 @@ const TIER_RANK = {
   function updateProgress() {
     openProgress.textContent = `${flippedCount} / 9 枚開封済み`;
     openAllBtn.disabled = currentPack.length === 0 || flippedCount >= 9;
+    if (shareTweetBtn) {
+      shareTweetBtn.disabled = !(currentPack.length === 9 && flippedCount >= 9);
+    }
   }
 
   let pendingPack = null;
@@ -216,6 +221,7 @@ const TIER_RANK = {
     cardGrid.classList.add("is-hidden");
     packStandby.classList.remove("is-hidden");
     openAllBtn.disabled = true;
+    if (shareTweetBtn) shareTweetBtn.disabled = true;
     openProgress.textContent = "開封中...";
 
     // 封切り閃光の色をパック内の最高レア（IO > SR > SDR）に連動
@@ -282,6 +288,51 @@ const TIER_RANK = {
     flippedCount = 9;
     updateProgress();
   });
+
+  // レア度ランク（N / C < R < CH < SDR < SR < IO、★付きはベースと同ランク扱い）
+  function getRarityRank(rarity = "") {
+    const base = rarity.replace(/★+$/, "");
+    const rankMap = {
+      "N": 1,
+      "C": 1,
+      "R": 2,
+      "CH": 3,
+      "SDR": 4,
+      "SR": 5,
+      "IO": 6,
+    };
+    return rankMap[base] || 0;
+  }
+
+  function buildTweetText(cards = []) {
+    if (!cards.length) return "";
+
+    let maxRank = -1;
+    for (const card of cards) {
+      const r = getRarityRank(card.rarity || "");
+      if (r > maxRank) maxRank = r;
+    }
+
+    const topCards = cards.filter((card) => getRarityRank(card.rarity || "") === maxRank);
+    const topSummary = `${topCards.map((card) => `[${card.rarity}] ${card.name}`).join(" / ")} …`;
+    const pageUrl = window.location.href;
+
+    return [
+      "NIJISANJI 7 Colors パック開封結果",
+      topSummary,
+      "▼もう一度シミュレーション",
+      pageUrl,
+    ].join("\n");
+  }
+
+  if (shareTweetBtn) {
+    shareTweetBtn.addEventListener("click", () => {
+      if (currentPack.length !== 9 || flippedCount < 9) return;
+      const text = buildTweetText(currentPack);
+      const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(intentUrl, "_blank", "noopener,noreferrer");
+    });
+  }
 
 // ==================== カード一覧＆フィルター ====================
   const filterKeyword = document.getElementById("filterKeyword");
@@ -415,8 +466,6 @@ const TIER_RANK = {
   // 初期描画
   renderCatalog({ resetCount: true });
 
- 
-
   // ==================== カード詳細拡大モーダル ====================
   const cardModal = document.getElementById("cardModal");
   const cardModalBackdrop = document.getElementById("cardModalBackdrop");
@@ -484,4 +533,3 @@ const TIER_RANK = {
   resetToPackStandby();
   
 });
-
