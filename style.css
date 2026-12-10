@@ -499,10 +499,7 @@ body {
   font-size: 0.85rem;
   font-weight: 900;
   letter-spacing: 0.08em;
-  background: var(--rainbow);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #e6eaf2;
 }
 
 .card-back-tap {
