@@ -203,23 +203,38 @@ body {
   transform: translateY(-4px) scale(1.02);
 }
 
-/* パック上部（切り取り部分） */
+/* パック上部（切り取り部分：ギザギザ加工） */
 .pack-top {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 54px;
-  border-radius: 16px 16px 4px 4px;
-  background: #3c5ca9;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #4b6ec4 0%, #3c5ca9 100%);
   border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top: none;
   border-bottom: 1px dashed rgba(255, 255, 255, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-top: 6px; /* ギザギザの谷と文字が被らないように少し下へ */
   overflow: hidden;
   z-index: 3;
   transform-origin: right bottom;
+  
+  /* 上端を24山（10px間隔・深さ7px）のギザギザに切り抜く */
+  clip-path: polygon(
+    0% 7px, 2.08% 0%, 4.17% 7px, 6.25% 0%, 8.33% 7px, 10.42% 0%,
+    12.5% 7px, 14.58% 0%, 16.67% 7px, 18.75% 0%, 20.83% 7px, 22.92% 0%,
+    25% 7px, 27.08% 0%, 29.17% 7px, 31.25% 0%, 33.33% 7px, 35.42% 0%,
+    37.5% 7px, 39.58% 0%, 41.67% 7px, 43.75% 0%, 45.83% 7px, 47.92% 0%,
+    50% 7px, 52.08% 0%, 54.17% 7px, 56.25% 0%, 58.33% 7px, 60.42% 0%,
+    62.5% 7px, 64.58% 0%, 66.67% 7px, 68.75% 0%, 70.83% 7px, 72.92% 0%,
+    75% 7px, 77.08% 0%, 79.17% 7px, 81.25% 0%, 83.33% 7px, 85.42% 0%,
+    87.5% 7px, 89.58% 0%, 91.67% 7px, 93.75% 0%, 95.83% 7px, 97.92% 0%,
+    100% 7px, 100% 100%, 0% 100%
+  );
 }
 
 .pack-tear-label {
