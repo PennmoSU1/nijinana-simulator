@@ -911,3 +911,48 @@ body {
 #shareTweetBtn {
   white-space: nowrap;
 }
+
+/* カード一覧下のシェアボタンエリア */
+.pack-share-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.x-share-btn {
+  width: 100%;
+  max-width: 420px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: #090b0f;
+  border: 1.5px solid #6c727f;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.x-share-btn:hover:not(:disabled) {
+  border-color: #aeb6c4;
+}
+
+.x-share-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.x-share-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.x-share-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
