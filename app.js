@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     flippedCount = 0;
 
     cardGrid.classList.add("is-hidden");
+   if (packShareWrap) packShareWrap.classList.add("is-hidden");
     cardGrid.innerHTML = "";
 
     packVisualBtn.classList.remove("is-opening", "flash-sdr", "flash-sr", "flash-io");
@@ -39,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const drawPackBtn = document.getElementById("drawPackBtn");
   const openAllBtn = document.getElementById("openAllBtn");
   const shareTweetBtn = document.getElementById("shareTweetBtn");
+  const packShareWrap = document.getElementById("packShareWrap");
   const cardGrid = document.getElementById("cardGrid");
   const openProgress = document.getElementById("openProgress");
 
@@ -155,6 +157,7 @@ const TIER_RANK = {
     packVisualBtn.classList.remove("is-opening");
     clearFlashClasses();
     cardGrid.classList.remove("is-hidden");
+   if (packShareWrap) packShareWrap.classList.remove("is-hidden");
     cardGrid.innerHTML = "";
 
     currentPack.forEach((card, index) => {
@@ -219,6 +222,7 @@ const TIER_RANK = {
     const highlightTier = getPackHighlightTier(pendingPack);
 
     cardGrid.classList.add("is-hidden");
+   if (packShareWrap) packShareWrap.classList.add("is-hidden");
     packStandby.classList.remove("is-hidden");
     openAllBtn.disabled = true;
     if (shareTweetBtn) shareTweetBtn.disabled = true;
