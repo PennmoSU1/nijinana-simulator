@@ -907,3 +907,7 @@ body {
   display: flex;
   justify-content: center;
 }
+
+#shareTweetBtn {
+  white-space: nowrap;
+}
