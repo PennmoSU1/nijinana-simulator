@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
    if (packShareWrap) packShareWrap.classList.add("is-hidden");
     cardGrid.innerHTML = "";
 
-    packVisualBtn.classList.remove("is-opening", "flash-sdr", "flash-sr", "flash-io");
+    packVisualBtn.classList.remove("is-opening", "flash-sdr", "flash-sr", "flash-io", "flash-alt-art");
     packStandby.classList.remove("is-hidden");
 
     openProgress.textContent = "0 / 9 枚開封済み";
@@ -84,6 +84,16 @@ const COLOR_MAP = {
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
+ const ALT_ART_RARITIES = new Set(["CH★★", "SR★★", "IO", "IO★"]);
+
+function isAltArtRarity(rarity = "") {
+  return ALT_ART_RARITIES.has(rarity);
+}
+
+function hasAltArtCard(cards = []) {
+  return cards.some((card) => isAltArtRarity(card.rarity || ""));
+}
+
 const TIER_RANK = {
     none: 0,
     sdr: 1,
@@ -127,6 +137,9 @@ const TIER_RANK = {
     if (isParallel) {
       classes.push("is-parallel");
     }
+    if (isAltArtRarity(card.rarity || "")) {
+      classes.push("is-alt-art");
+    }
     if (card.type === "チャンネル") {
       classes.push("is-horizontal");
     }
@@ -144,7 +157,7 @@ const TIER_RANK = {
   let pendingPack = null;
 
   function clearFlashClasses() {
-    packVisualBtn.classList.remove("flash-sdr", "flash-sr", "flash-io");
+    packVisualBtn.classList.remove("flash-sdr", "flash-sr", "flash-io", "flash-alt-art");
   }
 
   // 実際の9枚生成・描画処理（演出完了後に呼ばれる）
@@ -162,10 +175,12 @@ const TIER_RANK = {
 
     currentPack.forEach((card, index) => {
       const slot = document.createElement("div");
-      slot.className = "pack-slot";
+      slot.className = isAltArtRarity(card.rarity || "")
+        ? "pack-slot is-alt-art"
+        : "pack-slot";
       slot.dataset.index = index;
       slot.style.animationDelay = `${index * 0.04}s`;
-
+     
       const fallbackSrc = createFallbackImage(card);
 
       slot.innerHTML = `
@@ -220,6 +235,7 @@ const TIER_RANK = {
 
     pendingPack = drawOnePack(CARD_DATA);
     const highlightTier = getPackHighlightTier(pendingPack);
+    const hasAltArt = hasAltArtCard(pendingPack);
 
     cardGrid.classList.add("is-hidden");
    if (packShareWrap) packShareWrap.classList.add("is-hidden");
@@ -228,11 +244,14 @@ const TIER_RANK = {
     if (shareTweetBtn) shareTweetBtn.disabled = true;
     openProgress.textContent = "開封中...";
 
-    // 封切り閃光の色をパック内の最高レア（IO > SR > SDR）に連動
+// 封切り閃光の色をパック内の最高レア（IO > SR > SDR）＋絵柄違い有無に連動
     packVisualBtn.classList.remove("is-opening");
     clearFlashClasses();
     if (highlightTier !== "none") {
       packVisualBtn.classList.add(`flash-${highlightTier}`);
+    }
+    if (hasAltArt) {
+      packVisualBtn.classList.add("flash-alt-art");
     }
     void packVisualBtn.offsetWidth;
     packVisualBtn.classList.add("is-opening");
