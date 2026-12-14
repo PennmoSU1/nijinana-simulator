@@ -958,3 +958,149 @@ body {
     width: min(185px, 50vw);
   }
 }
+
+/* ===== ① 封切り時：絵柄違い（CH★★ / SR★★ / IO / IO★）入り予告 ===== */
+.pack-visual.flash-alt-art .pack-flash {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 190, 0.72) 38%, transparent 72%),
+    conic-gradient(
+      from 0deg,
+      rgba(255, 94, 126, 0.85),
+      rgba(255, 159, 67, 0.85),
+      rgba(254, 202, 87, 0.85),
+      rgba(29, 209, 161, 0.85),
+      rgba(72, 219, 251, 0.85),
+      rgba(95, 39, 205, 0.85),
+      rgba(255, 94, 126, 0.85)
+    );
+  filter: blur(6px);
+}
+
+.pack-visual.is-opening.flash-alt-art {
+  animation: altArtPackShake 0.28s ease-in-out 0.08s;
+}
+
+@keyframes altArtPackShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-4px) rotate(-1deg); }
+  50% { transform: translateX(4px) rotate(1deg); }
+  75% { transform: translateX(-3px) rotate(-0.6deg); }
+}
+
+/* ===== ② めくり前：裏面（.card-back）のオーロラ予兆 ===== */
+.pack-slot.is-alt-art:not(.is-flipped) .card-back {
+  border-color: rgba(255, 235, 160, 0.85);
+  box-shadow:
+    0 0 14px rgba(120, 210, 255, 0.45),
+    0 0 24px rgba(255, 120, 190, 0.35);
+  animation: altBackPulse 2s ease-in-out infinite;
+}
+
+.pack-slot.is-alt-art:not(.is-flipped) .card-back::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 160, 220, 0.22) 52%,
+    transparent 58%
+  );
+  transform: translateX(-35%) rotate(12deg);
+  animation: altBackSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes altBackPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(120, 210, 255, 0.4),
+      0 0 20px rgba(255, 120, 190, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(120, 230, 255, 0.72),
+      0 0 32px rgba(255, 140, 210, 0.55);
+  }
+}
+
+@keyframes altBackSweep {
+  0%, 70% { transform: translateX(-45%) rotate(12deg); opacity: 0; }
+  82% { opacity: 1; }
+  100% { transform: translateX(45%) rotate(12deg); opacity: 0; }
+}
+
+/* めくり瞬間のタメ＆スパークル */
+.pack-slot.is-alt-art.is-flipped .card-slot-inner {
+  animation: altFlipPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes altFlipPop {
+  0% { transform: scale(0.96); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ===== ③ めくり後：表面（.card-face）＆バッジの別格演出 ===== */
+.card-face.is-alt-art {
+  border-width: 2px;
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--surface-2), var(--surface-2)),
+    var(--rainbow);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 0 20px rgba(255, 225, 120, 0.55),
+    0 0 32px rgba(120, 200, 255, 0.42),
+    0 0 42px rgba(255, 110, 180, 0.32);
+}
+
+/* プリズム透かし＋強い光沢スイープ */
+.card-face.is-alt-art::after {
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 120, 180, 0.38) 42%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(100, 225, 255, 0.38) 58%,
+      transparent 72%
+    );
+  background-size: auto, 260% 260%;
+  background-repeat: repeat, no-repeat;
+  mix-blend-mode: screen;
+  opacity: 1;
+  animation: altFoilSweep 2.6s ease-in-out infinite;
+}
+
+@keyframes altFoilSweep {
+  0% { background-position: 0 0, 130% 130%; }
+  55% { background-position: 0 0, -30% -30%; }
+  100% { background-position: 0 0, -30% -30%; }
+}
+
+/* 横型（CH★★）の余白にもオーロラ感を少し乗せる */
+.card-face.is-horizontal.is-alt-art {
+  background-image:
+    linear-gradient(180deg, rgba(80, 140, 255, 0.22), #0b0e14 22%, #0b0e14 78%, rgba(255, 120, 190, 0.22)),
+    var(--rainbow);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* 絵柄違いカードのレアリティバッジを特別装飾 */
+.card-face.is-alt-art .rarity-pill {
+  background: var(--rainbow);
+  color: #0b0e14;
+  font-weight: 900;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
