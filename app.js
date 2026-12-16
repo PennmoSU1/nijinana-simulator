@@ -18,7 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (packShareWrap) packShareWrap.classList.add("is-hidden");
     cardGrid.innerHTML = "";
 
-    packVisualBtn.classList.remove("is-opening", "flash-sdr", "flash-sr", "flash-io", "flash-alt-art");
+packVisualBtn.classList.remove("is-opening", "flash-sdr", "flash-sr", "flash-io", "flash-alt-art");
+    packVisualBtn.style.setProperty("--tilt-x", "0deg");
+    packVisualBtn.style.setProperty("--tilt-y", "0deg");
     packStandby.classList.remove("is-hidden");
 
     openProgress.textContent = "0 / 9 枚開封済み";
