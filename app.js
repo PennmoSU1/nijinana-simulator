@@ -179,39 +179,54 @@ const TIER_RANK = {
     updateProgress();
   }
 
-  function updateStackVisuals() {
+ function updateStackVisuals(dragProgress = 0) {
     if (!stackDeck) return;
     const cards = stackDeck.querySelectorAll(".stack-card");
-    cards.forEach((el, idx) => {
+    const clampedProgress = Math.min(1, Math.max(0, dragProgress));
+
+    cards.forEach((el) => {
+      if (el.classList.contains("is-dismissed-left") || el.classList.contains("is-dismissed-right")) {
+        return;
+      }
+      const idx = Number(el.dataset.index);
       const offset = idx - currentStackIndex;
       if (offset < 0) return;
 
       el.classList.toggle("is-under", offset > 0);
+
       if (offset === 0) {
-        el.style.zIndex = 20;
-        el.style.transform = "translate3d(0, 0, 0) scale(1)";
+        el.style.zIndex = 30;
         el.style.opacity = "1";
+        if (!el.classList.contains("is-dragging")) {
+          el.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+        }
       } else {
-        const depth = Math.min(offset, 3);
-        const yOffset = depth * 7;
-        const scale = 1 - depth * 0.035;
-        el.style.zIndex = 20 - offset;
-        el.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
+        // ドラッグ中は次のカードが少しずつ手前・中央へ繰り上がってくる
+        const effectiveDepth = Math.max(0, Math.min(offset, 3) - clampedProgress);
+        const yOffset = effectiveDepth * 8;
+        const scale = 1 - effectiveDepth * 0.035;
+        const brightness = 0.76 + clampedProgress * (offset === 1 ? 0.24 : 0.08);
+        el.style.zIndex = 30 - offset;
+        el.style.filter = `brightness(${Math.min(1, brightness).toFixed(2)})`;
+        el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = offset <= 3 ? "1" : "0";
       }
     });
   }
 
-  function advanceStackCard() {
+  function advanceStackCard(direction = -1) {
     if (isStackAnimating || !stackDeck) return;
     const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
     if (!activeCard) return;
 
     isStackAnimating = true;
-    activeCard.classList.add("is-dismissed");
+    activeCard.classList.remove("is-dragging");
+    activeCard.classList.add(direction >= 0 ? "is-dismissed-right" : "is-dismissed-left");
+
     flippedCount = Math.min(9, currentStackIndex + 1);
     currentStackIndex += 1;
     updateProgress();
+    updateStackVisuals(1);
 
     setTimeout(() => {
       activeCard.remove();
@@ -220,9 +235,9 @@ const TIER_RANK = {
       if (currentStackIndex >= currentPack.length) {
         showResultGrid();
       } else {
-        updateStackVisuals();
+        updateStackVisuals(0);
       }
-    }, 240);
+    }, 320);
   }
 
   function buildResultGridCards(packCards) {
@@ -400,41 +415,83 @@ const TIER_RANK = {
     showResultGrid();
   });
 
-  // 束のタップ＆横スワイプで1枚ずつ送る
+// 束の指追従ドラッグ＆タップで1枚ずつ送る
   let stackStartX = null;
-  let stackSwiped = false;
+  let stackStartY = null;
+  let stackDeltaX = 0;
+  let isDraggingStackCard = false;
 
   if (stackDeck) {
     stackDeck.addEventListener("pointerdown", (e) => {
+      if (isStackAnimating) return;
+      const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
+      if (!activeCard) return;
+
       stackStartX = e.clientX;
-      stackSwiped = false;
+      stackStartY = e.clientY;
+      stackDeltaX = 0;
+      isDraggingStackCard = false;
+      activeCard.classList.add("is-dragging");
+      stackDeck.setPointerCapture?.(e.pointerId);
     });
 
     stackDeck.addEventListener("pointermove", (e) => {
-      if (stackStartX === null || stackSwiped || isStackAnimating) return;
-      const diffX = e.clientX - stackStartX;
-      if (Math.abs(diffX) > 35) {
-        stackSwiped = true;
-        stackStartX = null;
-        advanceStackCard();
+      if (stackStartX === null || isStackAnimating) return;
+      const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
+      if (!activeCard) return;
+
+      const dx = e.clientX - stackStartX;
+      const dy = (e.clientY - stackStartY) * 0.25;
+      stackDeltaX = dx;
+
+      if (Math.abs(dx) > 6) {
+        isDraggingStackCard = true;
       }
+
+      const rotateDeg = Math.max(-16, Math.min(16, dx * 0.08));
+      activeCard.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${rotateDeg.toFixed(1)}deg)`;
+
+      const progress = Math.min(1, Math.abs(dx) / 90);
+      updateStackVisuals(progress);
     });
 
-    stackDeck.addEventListener("pointerup", () => {
+    const finishStackPointer = (e) => {
+      if (stackStartX === null) return;
+      const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
+      if (stackDeck.hasPointerCapture?.(e.pointerId)) {
+        stackDeck.releasePointerCapture(e.pointerId);
+      }
+
+      const dx = stackDeltaX;
+      const wasDragging = isDraggingStackCard;
+
       stackStartX = null;
-    });
+      stackStartY = null;
+      stackDeltaX = 0;
+      isDraggingStackCard = false;
 
-    stackDeck.addEventListener("pointercancel", () => {
-      stackStartX = null;
-    });
+      if (!activeCard || isStackAnimating) return;
+      activeCard.classList.remove("is-dragging");
 
-    stackDeck.addEventListener("click", () => {
-      if (stackSwiped) {
-        stackSwiped = false;
+      // 75px以上動かしたらその方向へ送り出す
+      if (Math.abs(dx) >= 75) {
+        advanceStackCard(dx >= 0 ? 1 : -1);
         return;
       }
-      advanceStackCard();
-    });
+
+      // ほとんど動かしていないタップの場合は左へ送る（少し溜めを作って見やすくする）
+      if (!wasDragging || Math.abs(dx) < 12) {
+        advanceStackCard(-1);
+        return;
+      }
+
+      // 少し動かしたけどしきい値に届かなかった場合は元の位置へ戻す
+      activeCard.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      updateStackVisuals(0);
+    };
+
+    stackDeck.addEventListener("pointerup", finishStackPointer);
+    stackDeck.addEventListener("pointercancel", finishStackPointer);
   }
 
   // 3D風パックのポインター傾き演出
