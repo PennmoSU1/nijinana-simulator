@@ -311,7 +311,7 @@ const TIER_RANK = {
 
     if (packStackStage && stackDeck) {
       stackDeck.innerHTML = "";
-      currentPack.forEach((card, index) => {
+     currentPack.forEach((card, index) => {
         const cardEl = document.createElement("div");
         const baseStackClasses = isAltArtRarity(card.rarity || "")
           ? ["stack-card", "is-alt-art"]
