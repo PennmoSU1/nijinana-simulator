@@ -129,6 +129,25 @@ const TIER_RANK = {
     return { tier, isParallel };
   }
 
+ function getStageEffectClasses(card, baseClasses = []) {
+    const classes = [...baseClasses];
+    const rarity = card.rarity || "";
+    const { tier, isParallel } = getRarityTierInfo(rarity);
+    const isFullEquip = tier === "io" || isAltArtRarity(rarity);
+
+    if (isFullEquip) {
+      classes.push("is-io-tier");
+    } else if (tier === "sr") {
+      classes.push("is-sr-tier");
+    }
+
+    if (isParallel) {
+      classes.push("is-parallel");
+    }
+
+    return classes.join(" ");
+  }
+
   function getPackHighlightTier(cards = []) {
     let highestTier = "none";
     for (const card of cards) {
@@ -244,9 +263,10 @@ const TIER_RANK = {
     cardGrid.innerHTML = "";
     packCards.forEach((card, index) => {
       const slot = document.createElement("div");
-      slot.className = isAltArtRarity(card.rarity || "")
-        ? "pack-slot is-alt-art is-flipped"
-        : "pack-slot is-flipped";
+      const baseSlotClasses = isAltArtRarity(card.rarity || "")
+        ? ["pack-slot", "is-alt-art", "is-flipped"]
+        : ["pack-slot", "is-flipped"];
+      slot.className = getStageEffectClasses(card, baseSlotClasses);
       slot.dataset.index = index;
 
       const fallbackSrc = createFallbackImage(card);
@@ -294,9 +314,10 @@ const TIER_RANK = {
       stackDeck.innerHTML = "";
       currentPack.forEach((card, index) => {
         const cardEl = document.createElement("div");
-        cardEl.className = isAltArtRarity(card.rarity || "")
-          ? "stack-card is-alt-art"
-          : "stack-card";
+        const baseStackClasses = isAltArtRarity(card.rarity || "")
+          ? ["stack-card", "is-alt-art"]
+          : ["stack-card"];
+        cardEl.className = getStageEffectClasses(card, baseStackClasses);
         cardEl.dataset.index = index;
 
         const fallbackSrc = createFallbackImage(card);
