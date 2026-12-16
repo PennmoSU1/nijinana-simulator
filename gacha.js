@@ -11,7 +11,7 @@ const RARITY_WEIGHTS = {
   "SR★": 1.5,
   "SR★★": 0.5,
   "SDR": 1.2,
-  "IO": 0.9,
+  "IO": 1.9,
   "IO★": 0.3
 };
 
