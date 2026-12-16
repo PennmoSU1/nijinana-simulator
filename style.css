@@ -1224,7 +1224,18 @@ body {
 
 /* ===== 3段階レアリティ演出（SDR / SR・SR★ / IO・IO★・CH★★） ===== */
 
-/* --- 1. SDR系：控えめな光沢＋さりげない光線（上品に） --- */
+/* 後ろに重なるカードに影をかけない */
+.stack-card.is-under {
+  pointer-events: none;
+  filter: none !important;
+}
+
+.stack-card.is-under::before,
+.stack-card.is-under::after {
+  opacity: 0.25 !important;
+}
+
+/* --- 1. SDR系：控えめな光沢＋さりげない光線 --- */
 .card-face.tier-sdr:not(.is-alt-art)::after {
   background-image: linear-gradient(
     118deg,
@@ -1244,7 +1255,7 @@ body {
   75%, 100% { background-position: -35% -35%; opacity: 0; }
 }
 
-/* --- 2. SR / SR★系：固定エアブラシ光暈（じわっとした光）＋金光粒 --- */
+/* --- 2. SR / SR★系：固定エアブラシ光暈＋金光粒＋プリズム光線 --- */
 .stack-card.is-sr-tier::before,
 .pack-slot.is-sr-tier.is-flipped .card-slot-inner::before,
 .card-modal-preview .card-face.tier-sr:not(.is-alt-art)::before {
@@ -1265,7 +1276,6 @@ body {
   animation: goldAuraPulse 3.5s ease-in-out infinite alternate;
 }
 
-/* SR★（パラレル）は光暈を少し強めに */
 .stack-card.is-sr-tier.is-parallel::before,
 .pack-slot.is-sr-tier.is-parallel.is-flipped .card-slot-inner::before {
   background: radial-gradient(
@@ -1278,7 +1288,6 @@ body {
   filter: blur(12px);
 }
 
-/* SR系の浮遊するゴールド光粒 */
 .stack-card.is-sr-tier .card-face::before,
 .pack-slot.is-sr-tier.is-flipped .card-face::before {
   content: "";
@@ -1325,8 +1334,8 @@ body {
   80%, 100% { background-position: -40% -40%; opacity: 0; }
 }
 
-/* --- 3. IO / IO★ / CH★★系：衝撃波・リングフラッシュ＋浮遊する光粒 --- */
-.::before,
+/* --- 3. IO / IO★ / CH★★系：衝撃波＋最初の光粒 --- */
+.stack-card.is-io-tier::before,
 .pack-slot.is-io-tier.is-flipped .card-slot-inner::before {
   content: "";
   position: absolute;
@@ -1379,7 +1388,7 @@ body {
   }
 }
 
-/* 浮遊する光粒レイヤー（カード表面・周囲をゆらゆら漂う光点） */
+/* 浮遊する光粒レイヤー（最初の状態そのまま） */
 .stack-card.is-io-tier .card-face::before,
 .pack-slot.is-io-tier.is-flipped .card-face::before {
   content: "";
@@ -1409,18 +1418,6 @@ body {
     background-position: 100% 0%;
     opacity: 0.72;
   }
-}
-
-/* 後ろに重なるカードは操作を邪魔せず、影もかけない */
-.stack-card.is-under {
-  pointer-events: none;
-  filter: none !important;
-}
-
-/* 後ろに重なるカードの背面エフェクトは控えめにする */
-.stack-card.is-under::before,
-.stack-card.is-under::after {
-  opacity: 0.25 !important;
 }
 
 @media (max-width: 768px) {
