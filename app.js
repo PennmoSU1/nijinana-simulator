@@ -165,7 +165,6 @@ const TIER_RANK = {
     }
   }
 
-  let pendingPack = null;
 
   function clearFlashClasses() {
     packVisualBtn.classList.remove("flash-sdr", "flash-sr", "flash-io", "flash-alt-art");
