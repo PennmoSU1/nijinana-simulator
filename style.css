@@ -1104,3 +1104,104 @@ body {
   font-weight: 900;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
 }
+
+/* ===== 3D風パック傾き（ポインター／タッチ追従） ===== */
+.pack-standby {
+  perspective: 1100px;
+}
+
+.pack-visual:not(.is-opening) {
+  transform:
+    perspective(1100px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.16s ease-out;
+}
+
+.pack-visual:hover:not(.is-opening) {
+  transform:
+    perspective(1100px)
+    rotateX(var(--tilt-x, -3deg))
+    rotateY(var(--tilt-y, 4deg))
+    translateY(-4px)
+    scale(1.02);
+}
+
+/* ===== 1枚ずつめくるカード束ステージ（A案） ===== */
+.pack-stack-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0 28px;
+  gap: 16px;
+}
+
+.stack-deck {
+  position: relative;
+  width: min(290px, 74vw);
+  aspect-ratio: 63 / 88;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stack-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  transform-origin: center 85%;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+  will-change: transform, opacity;
+}
+
+/* 後ろに重なるカード（下へ少しズラして束の厚みを表現） */
+.stack-card.is-under {
+  pointer-events: none;
+  filter: brightness(0.78);
+}
+
+/* 絵柄違い（CH★★ / SR★★ / IO / IO★）のカードは束の中でも縁がわずかに光る */
+.stack-card.is-alt-art .card-face {
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(255, 225, 120, 0.65),
+    0 0 38px rgba(255, 110, 180, 0.42);
+}
+
+.stack-card .card-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.stack-card .card-name {
+  font-size: 0.85rem;
+}
+
+.stack-card .rarity-pill {
+  font-size: 0.76rem;
+  padding: 3px 8px;
+}
+
+/* 左へスワイプ／タップで送り出すアニメーション */
+.stack-card.is-dismissed {
+  transform: translate3d(-135%, -10%, 0) rotate(-18deg) scale(0.94) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stack-guide {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .stack-deck {
+    width: min(245px, 68vw);
+  }
+}
