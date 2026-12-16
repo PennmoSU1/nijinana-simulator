@@ -129,25 +129,6 @@ const TIER_RANK = {
     return { tier, isParallel };
   }
 
- function getStageEffectClasses(card, baseClasses = []) {
-    const classes = [...baseClasses];
-    const rarity = card.rarity || "";
-    const { tier, isParallel } = getRarityTierInfo(rarity);
-    const isFullEquip = tier === "io" || isAltArtRarity(rarity);
-
-    if (isFullEquip) {
-      classes.push("is-io-tier");
-    } else if (tier === "sr") {
-      classes.push("is-sr-tier");
-    }
-
-    if (isParallel) {
-      classes.push("is-parallel");
-    }
-
-    return classes.join(" ");
-  }
-
   function getPackHighlightTier(cards = []) {
     let highestTier = "none";
     for (const card of cards) {
@@ -219,13 +200,14 @@ const TIER_RANK = {
         if (!el.classList.contains("is-dragging")) {
           el.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
         }
-    } else {
+      } else {
         // ドラッグ中は次のカードが少しずつ手前・中央へ繰り上がってくる
         const effectiveDepth = Math.max(0, Math.min(offset, 3) - clampedProgress);
         const yOffset = effectiveDepth * 8;
         const scale = 1 - effectiveDepth * 0.035;
+        const brightness = 0.76 + clampedProgress * (offset === 1 ? 0.24 : 0.08);
         el.style.zIndex = 30 - offset;
-        el.style.filter = "none";
+        el.style.filter = `brightness(${Math.min(1, brightness).toFixed(2)})`;
         el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = offset <= 3 ? "1" : "0";
       }
@@ -262,10 +244,9 @@ const TIER_RANK = {
     cardGrid.innerHTML = "";
     packCards.forEach((card, index) => {
       const slot = document.createElement("div");
-      const baseSlotClasses = isAltArtRarity(card.rarity || "")
-        ? ["pack-slot", "is-alt-art", "is-flipped"]
-        : ["pack-slot", "is-flipped"];
-      slot.className = getStageEffectClasses(card, baseSlotClasses);
+      slot.className = isAltArtRarity(card.rarity || "")
+        ? "pack-slot is-alt-art is-flipped"
+        : "pack-slot is-flipped";
       slot.dataset.index = index;
 
       const fallbackSrc = createFallbackImage(card);
@@ -311,12 +292,11 @@ const TIER_RANK = {
 
     if (packStackStage && stackDeck) {
       stackDeck.innerHTML = "";
-     currentPack.forEach((card, index) => {
+      currentPack.forEach((card, index) => {
         const cardEl = document.createElement("div");
-        const baseStackClasses = isAltArtRarity(card.rarity || "")
-          ? ["stack-card", "is-alt-art"]
-          : ["stack-card"];
-        cardEl.className = getStageEffectClasses(card, baseStackClasses);
+        cardEl.className = isAltArtRarity(card.rarity || "")
+          ? "stack-card is-alt-art"
+          : "stack-card";
         cardEl.dataset.index = index;
 
         const fallbackSrc = createFallbackImage(card);
