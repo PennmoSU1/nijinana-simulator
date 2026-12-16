@@ -219,14 +219,13 @@ const TIER_RANK = {
         if (!el.classList.contains("is-dragging")) {
           el.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
         }
-      } else {
+    } else {
         // ドラッグ中は次のカードが少しずつ手前・中央へ繰り上がってくる
         const effectiveDepth = Math.max(0, Math.min(offset, 3) - clampedProgress);
         const yOffset = effectiveDepth * 8;
         const scale = 1 - effectiveDepth * 0.035;
-        const brightness = 0.76 + clampedProgress * (offset === 1 ? 0.24 : 0.08);
         el.style.zIndex = 30 - offset;
-        el.style.filter = `brightness(${Math.min(1, brightness).toFixed(2)})`;
+        el.style.filter = "none";
         el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = offset <= 3 ? "1" : "0";
       }
