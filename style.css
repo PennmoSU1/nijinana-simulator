@@ -1127,7 +1127,7 @@ body {
     scale(1.02);
 }
 
-/* ===== 1枚ずつめくるカード束ステージ（A案） ===== */
+/* ===== 1枚ずつめくるカード束ステージ（指追従ドラッグ対応） ===== */
 .pack-stack-stage {
   display: flex;
   flex-direction: column;
@@ -1141,7 +1141,7 @@ body {
   position: relative;
   width: min(290px, 74vw);
   aspect-ratio: 63 / 88;
-  touch-action: pan-y;
+  touch-action: none;
   user-select: none;
 }
 
@@ -1149,21 +1149,30 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 14px;
-  cursor: pointer;
-  transform-origin: center 85%;
+  cursor: grab;
+  transform-origin: center 80%;
   transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s ease;
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease,
+    filter 0.25s ease;
   will-change: transform, opacity;
 }
 
-/* 後ろに重なるカード（下へ少しズラして束の厚みを表現） */
-.stack-card.is-under {
-  pointer-events: none;
-  filter: brightness(0.78);
+.stack-card:active {
+  cursor: grabbing;
 }
 
-/* 絵柄違い（CH★★ / SR★★ / IO / IO★）のカードは束の中でも縁がわずかに光る */
+.stack-card.is-dragging {
+  transition: none !important;
+}
+
+/* 後ろに重なるカード */
+.stack-card.is-under {
+  pointer-events: none;
+  filter: brightness(0.76);
+}
+
+/* 絵柄違い（CH★★ / SR★★ / IO / IO★）は束の中でも縁が光る */
 .stack-card.is-alt-art .card-face {
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.55),
@@ -1187,10 +1196,17 @@ body {
   padding: 3px 8px;
 }
 
-/* 左へスワイプ／タップで送り出すアニメーション */
-.stack-card.is-dismissed {
-  transform: translate3d(-135%, -10%, 0) rotate(-18deg) scale(0.94) !important;
-  opacity: 0;
+/* 左へ送り出すアニメーション */
+.stack-card.is-dismissed-left {
+  transform: translate3d(-140%, -6%, 0) rotate(-16deg) scale(0.95) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* 右へ送り出すアニメーション */
+.stack-card.is-dismissed-right {
+  transform: translate3d(140%, -6%, 0) rotate(16deg) scale(0.95) !important;
+  opacity: 0 !important;
   pointer-events: none;
 }
 
