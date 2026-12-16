@@ -1379,7 +1379,7 @@ body {
   }
 }
 
-/* 浮遊する虹色光粒レイヤー（前の状態に戻す） */
+/* 浮遊する光粒レイヤー（カード表面・周囲をゆらゆら漂う光点） */
 .stack-card.is-io-tier .card-face::before,
 .pack-slot.is-io-tier.is-flipped .card-face::before {
   content: "";
