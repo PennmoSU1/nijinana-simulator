@@ -35,27 +35,33 @@
       </div>
 
 <!-- 初期パック待機状態（封切り演出対応） -->
-      <div id="packStandby" class="pack-standby">
-        <div class="pack-visual" id="packVisualBtn" role="button" tabindex="0" aria-label="パックをなぞるかタップして開封する">
-          <!-- パック上部（切り離されるパーツ） -->
-          <div class="pack-top">
-            <div class="pack-foil"></div>
-            <span class="pack-tear-label"> ≫ SLIDE OR TAP TO OPEN</span>
-          </div>
-          <!-- 切り取り線の光 -->
-          <div class="pack-tear-line"></div>
-          <!-- パック下部（本体） -->
-          <div class="pack-body">
-            <div class="pack-foil"></div>
-          </div>
-          <!-- 開封時の閃光オーバーレイ -->
-          <div class="pack-flash"></div>
-        </div>
-      </div>
-      
-      <!-- 9枚カードグリッド（PC: 5+4 / スマホ: 3×3） -->
-      <div id="cardGrid" class="card-grid is-hidden" aria-live="polite"></div>
-     
+<div id="packStandby" class="pack-standby">
+  <div class="pack-visual" id="packVisualBtn" role="button" tabindex="0" aria-label="パックをなぞるかタップして開封する">
+    <!-- パック上部（切り離されるパーツ） -->
+    <div class="pack-top">
+      <div class="pack-foil"></div>
+      <span class="pack-tear-label"> ≫ SLIDE OR TAP TO OPEN</span>
+    </div>
+    <!-- 切り取り線の光 -->
+    <div class="pack-tear-line"></div>
+    <!-- パック下部（本体） -->
+    <div class="pack-body">
+      <div class="pack-foil"></div>
+    </div>
+    <!-- 開封時の閃光オーバーレイ -->
+    <div class="pack-flash"></div>
+  </div>
+</div>
+
+<!-- 1枚ずつめくるカード束ステージ（A案） -->
+<div id="packStackStage" class="pack-stack-stage is-hidden" aria-live="polite">
+  <div id="stackDeck" class="stack-deck"></div>
+  <p class="stack-guide">タップ または 左スワイプで次のカードへ</p>
+</div>
+
+<!-- 9枚カードグリッド（PC: 5+4 / スマホ: 3×3・結果一覧） -->
+<div id="cardGrid" class="card-grid is-hidden" aria-live="polite"></div>
+
 <div id="packShareWrap" class="pack-share-wrap is-hidden">
   <button id="shareTweetBtn" class="x-share-btn" type="button" disabled>
     <span class="x-share-icon" aria-hidden="true">𝕏</span>
