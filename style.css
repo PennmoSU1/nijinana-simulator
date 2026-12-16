@@ -1169,7 +1169,7 @@ body {
 /* 後ろに重なるカード */
 .stack-card.is-under {
   pointer-events: none;
-  filter: brightness(0.76);
+  filter: none !important;
 }
 
 /* 絵柄違い（CH★★ / SR★★ / IO / IO★）は束の中でも縁が光る */
@@ -1426,11 +1426,19 @@ body {
   }
 }
 
-/* 後ろに重なるカードは後光・オーロラがうるさくならないよう抑える */
+/* 後ろに重なるカードは操作を邪魔せず、影もかけない */
+.stack-card.is-under {
+  pointer-events: none;
+  filter: none !important;
+}
+
+/* 後ろに重なるカードの背面エフェクトは控えめにする */
 .stack-card.is-under::before,
 .stack-card.is-under::after {
   opacity: 0.25 !important;
 }
+
+
 
 @media (max-width: 768px) {
   .stack-card.is-sr-tier::before,
