@@ -1097,26 +1097,28 @@ body {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
 }
 
-/* ===== 3D風パック傾き（ポインター／タッチ追従） ===== */
-.pack-standby {
-  perspective: 1100px;
-}
+/* ===== 3D風パック傾き（PCマウス操作のみ） ===== */
+@media (hover: hover) and (pointer: fine) {
+  .pack-standby {
+    perspective: 1100px;
+  }
 
-.pack-visual:not(.is-opening) {
-  transform:
-    perspective(1100px)
-    rotateX(var(--tilt-x, 0deg))
-    rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.16s ease-out;
-}
+  .pack-visual:not(.is-opening) {
+    transform:
+      perspective(1100px)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.16s ease-out;
+  }
 
-.pack-visual:hover:not(.is-opening) {
-  transform:
-    perspective(1100px)
-    rotateX(var(--tilt-x, -3deg))
-    rotateY(var(--tilt-y, 4deg))
-    translateY(-4px)
-    scale(1.02);
+  .pack-visual:hover:not(.is-opening) {
+    transform:
+      perspective(1100px)
+      rotateX(var(--tilt-x, -3deg))
+      rotateY(var(--tilt-y, 4deg))
+      translateY(-4px)
+      scale(1.02);
+  }
 }
 
 /* ===== 1枚ずつめくるカード束ステージ（指追従ドラッグ対応） ===== */
