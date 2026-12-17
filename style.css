@@ -1166,10 +1166,10 @@ body {
   transition: none !important;
 }
 
-/* 後ろに重なるカード */
+/* 後ろに重なるカード（影をかけず操作も邪魔しない） */
 .stack-card.is-under {
   pointer-events: none;
-  filter: brightness(0.76);
+  filter: none !important;
 }
 
 /* 絵柄違い（CH★★ / SR★★ / IO / IO★）は束の中でも縁が光る */
