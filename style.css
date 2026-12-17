@@ -1057,35 +1057,27 @@ body {
     0 0 42px rgba(255, 110, 180, 0.32);
 }
 
-/* プリズム透かし＋強い光沢スイープ */
+/* 斜め縞をなくし、光沢スイープのみ残す */
 .card-face.is-alt-art::after {
-  background-image:
-    repeating-linear-gradient(
-      60deg,
-      rgba(255, 255, 255, 0.06) 0px,
-      rgba(255, 255, 255, 0.06) 2px,
-      transparent 2px,
-      transparent 10px
-    ),
-    linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(255, 120, 180, 0.38) 42%,
-      rgba(255, 255, 255, 0.72) 50%,
-      rgba(100, 225, 255, 0.38) 58%,
-      transparent 72%
-    );
-  background-size: auto, 260% 260%;
-  background-repeat: repeat, no-repeat;
+  background-image: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 120, 180, 0.38) 42%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(100, 225, 255, 0.38) 58%,
+    transparent 72%
+  );
+  background-size: 260% 260%;
+  background-repeat: no-repeat;
   mix-blend-mode: screen;
   opacity: 1;
   animation: altFoilSweep 2.6s ease-in-out infinite;
 }
 
 @keyframes altFoilSweep {
-  0% { background-position: 0 0, 130% 130%; }
-  55% { background-position: 0 0, -30% -30%; }
-  100% { background-position: 0 0, -30% -30%; }
+  0% { background-position: 130% 130%; }
+  55% { background-position: -30% -30%; }
+  100% { background-position: -30% -30%; }
 }
 
 /* 横型（CH★★）の余白にもオーロラ感を少し乗せる */
