@@ -493,9 +493,9 @@ const TIER_RANK = {
     stackDeck.addEventListener("pointercancel", finishStackPointer);
   }
 
-  // 3D風パックのポインター傾き演出
+ // 3D風パックのポインター傾き演出（PCのマウス操作のみ）
   packVisualBtn.addEventListener("pointermove", (e) => {
-    if (isOpening) return;
+    if (isOpening || e.pointerType !== "mouse") return;
     const rect = packVisualBtn.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
