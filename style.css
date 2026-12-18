@@ -1217,11 +1217,12 @@ body {
 }
 
 
-/* ===== TOP画面：完全ぼかし7色オーロラ後光 ===== */
+/* ===== TOP画面：完全ぼかし7色オーロラ後光（スマホでも切れにくく調整） ===== */
 .pack-standby {
   position: relative;
-  overflow: hidden;
-  isolation: isolate; /* 光をパックの後ろに確実に閉じ込める */
+  overflow: visible; /* 枠外へのぼかし切れを防止 */
+  isolation: isolate;
+  padding: 48px 0; /* 上下の余白を少し広げて縦方向の切れを緩和 */
 }
 
 .pack-standby::before {
@@ -1229,38 +1230,22 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(560px, 120vw);
-  height: min(560px, 120vw);
+  width: min(460px, 86vw);
+  height: min(460px, 86vw);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: -1;
 
-  /* 境界線を一切作らない、複数の柔らかい円形グラデーション */
+  /* 端に向かって早めに透明へ溶かす（blurで外へはみ出しにくくする） */
   background:
-    radial-gradient(circle at 28% 35%, rgba(255, 94, 126, 0.36) 0%, transparent 62%),
-    radial-gradient(circle at 72% 30%, rgba(72, 219, 251, 0.34) 0%, transparent 62%),
-    radial-gradient(circle at 65% 72%, rgba(95, 39, 205, 0.38) 0%, transparent 64%),
-    radial-gradient(circle at 32% 70%, rgba(254, 202, 87, 0.24) 0%, transparent 60%),
-    radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.22) 0%, transparent 68%);
+    radial-gradient(circle at 28% 35%, rgba(255, 94, 126, 0.34) 0%, transparent 52%),
+    radial-gradient(circle at 72% 30%, rgba(72, 219, 251, 0.32) 0%, transparent 52%),
+    radial-gradient(circle at 65% 72%, rgba(95, 39, 205, 0.36) 0%, transparent 54%),
+    radial-gradient(circle at 32% 70%, rgba(254, 202, 87, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.20) 0%, transparent 58%);
 
-  /* 強めのぼかしで完全に「光の霧」にする */
-  filter: blur(65px);
+  filter: blur(54px);
   opacity: 0.85;
   animation: auroraBreathe 9s ease-in-out infinite alternate;
   will-change: transform, opacity;
-}
-
-@keyframes auroraBreathe {
-  0% {
-    transform: translate(-52%, -48%) scale(0.95);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translate(-49%, -51%) scale(1.06);
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate(-48%, -49%) scale(0.98);
-    opacity: 0.78;
-  }
 }
