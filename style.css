@@ -310,25 +310,38 @@ body {
   font-size: 0.78rem;
 }
 
-/* ===== 封切り閃光（パック最高レア連動） ===== */
+/* ===== 封切り閃光（案1：オーロラ連動型・超大判ぼかしフラッシュ） ===== */
 .pack-flash {
   position: absolute;
-  inset: -12px;
-  border-radius: 20px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(130, 190, 255, 0.6) 60%, transparent 100%);
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scale(0.55);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(130, 190, 255, 0.52) 38%,
+    rgba(130, 190, 255, 0.14) 62%,
+    transparent 76%
+  );
+  filter: blur(46px);
   opacity: 0;
   pointer-events: none;
   z-index: 5;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
 }
 
 /* SDR入りの封切り：シアン〜パープル系 */
 .pack-visual.flash-sdr .pack-flash {
   background: radial-gradient(
     circle,
-    rgba(224, 242, 254, 0.96) 0%,
-    rgba(99, 179, 237, 0.72) 45%,
-    rgba(139, 92, 246, 0.58) 72%,
-    transparent 100%
+    rgba(224, 242, 254, 0.95) 0%,
+    rgba(99, 179, 237, 0.62) 34%,
+    rgba(139, 92, 246, 0.42) 58%,
+    transparent 76%
   );
 }
 
@@ -337,66 +350,51 @@ body {
   background: radial-gradient(
     circle,
     rgba(255, 250, 214, 0.98) 0%,
-    rgba(255, 212, 59, 0.78) 48%,
-    rgba(245, 159, 0, 0.55) 75%,
-    transparent 100%
+    rgba(255, 212, 59, 0.68) 36%,
+    rgba(245, 159, 0, 0.38) 60%,
+    transparent 76%
   );
 }
 
-/* IO入りの封切り：7色レインボー系 */
+/* IO入りの封切り：7色レインボー系（境界を溶かした円形グラデーション） */
 .pack-visual.flash-io .pack-flash {
-  background: conic-gradient(
-    from 0deg,
-    rgba(255, 94, 126, 0.85),
-    rgba(255, 159, 67, 0.85),
-    rgba(254, 202, 87, 0.85),
-    rgba(29, 209, 161, 0.85),
-    rgba(72, 219, 251, 0.85),
-    rgba(95, 39, 205, 0.85),
-    rgba(255, 94, 126, 0.85)
-  );
-  filter: blur(8px);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 35%, transparent 72%),
+    radial-gradient(circle at 25% 30%, rgba(255, 94, 126, 0.72) 0%, transparent 60%),
+    radial-gradient(circle at 75% 30%, rgba(72, 219, 251, 0.72) 0%, transparent 60%),
+    radial-gradient(circle at 65% 75%, rgba(95, 39, 205, 0.72) 0%, transparent 62%),
+    radial-gradient(circle at 30% 72%, rgba(254, 202, 87, 0.62) 0%, transparent 60%);
+  filter: blur(56px);
 }
 
-
-/* ===== 開封アニメーション発火時 ===== */
-.pack-visual.is-opening .pack-tear-line {
-  animation: tearLineFlash 0.35s ease-out forwards;
-}
-
-.pack-visual.is-opening .pack-top {
-  animation: tearTopOff 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
-}
-
-.pack-visual.is-opening .pack-body {
-  animation: packBodyPop 0.35s ease-out 0.25s forwards;
+/* 絵柄違い（CH★★ / SR★★ / IO / IO★）入り予告：さらに広く柔らかな光 */
+.pack-visual.flash-alt-art .pack-flash {
+  width: 270%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 190, 0.55) 32%, transparent 72%),
+    radial-gradient(circle at 22% 35%, rgba(255, 94, 126, 0.72) 0%, transparent 62%),
+    radial-gradient(circle at 78% 32%, rgba(72, 219, 251, 0.72) 0%, transparent 62%),
+    radial-gradient(circle at 55% 80%, rgba(167, 139, 250, 0.72) 0%, transparent 64%);
+  filter: blur(62px);
 }
 
 .pack-visual.is-opening .pack-flash {
-  animation: packFlashBurst 0.4s ease-out 0.22s forwards;
-}
-
-@keyframes tearLineFlash {
-  0% { opacity: 1; transform: scaleX(0); }
-  70% { opacity: 1; transform: scaleX(1); }
-  100% { opacity: 0; transform: scaleX(1); }
-}
-
-@keyframes tearTopOff {
-  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  100% { transform: translate(90px, -45px) rotate(22deg); opacity: 0; }
-}
-
-@keyframes packBodyPop {
-  0% { transform: scale(1); opacity: 1; }
-  40% { transform: scale(1.04); opacity: 1; }
-  100% { transform: scale(0.92); opacity: 0; }
+  animation: packFlashBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
 }
 
 @keyframes packFlashBurst {
-  0% { opacity: 0; transform: scale(0.8); }
-  45% { opacity: 1; transform: scale(1.08); }
-  100% { opacity: 0; transform: scale(1.2); }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  38% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.38);
+  }
 }
 
 /* カード9枚がまとめて軽快に出現する演出 */
