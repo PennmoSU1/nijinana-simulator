@@ -311,22 +311,29 @@ body {
 }
 
 /* ===== 封切り閃光（案1：オーロラ連動型・超大判ぼかしフラッシュ） ===== */
+.pack-standby:has(.pack-visual.is-opening)::before {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+
 .pack-flash {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 220%;
+  width: 170%;
+  max-width: 520px;
   aspect-ratio: 1 / 1;
-  transform: translate3d(-50%, -50%, 0) scale(0.6);
+  transform: translate3d(-50%, -50%, 0) scale(0.7);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(130, 190, 255, 0.36) 35%,
-    rgba(130, 190, 255, 0.08) 58%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(130, 190, 255, 0.30) 36%,
+    rgba(130, 190, 255, 0.06) 58%,
     transparent 72%
   );
   filter: none;
+  mix-blend-mode: normal;
   opacity: 0;
   pointer-events: none;
   z-index: 5;
@@ -368,41 +375,33 @@ body {
 
 /* 絵柄違い（CH★★ / SR★★ / IO / IO★）入り予告：さらに広く柔らかな光 */
 .pack-visual.flash-alt-art .pack-flash {
-  width: 250%;
+  width: 190%;
+  max-width: 580px;
   background: radial-gradient(
     circle,
-    rgba(255, 250, 220, 0.85) 0%,
-    rgba(255, 120, 180, 0.34) 34%,
-    rgba(72, 219, 251, 0.26) 54%,
+    rgba(255, 250, 220, 0.78) 0%,
+    rgba(255, 120, 180, 0.28) 34%,
+    rgba(72, 219, 251, 0.22) 55%,
     transparent 72%
   );
-  filter: none;
 }
 
 .pack-visual.is-opening .pack-flash {
-  animation: packFlashBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: packFlashBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 
 @keyframes packFlashBurst {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.65);
+    transform: translate3d(-50%, -50%, 0) scale(0.72);
   }
-  20% {
-    opacity: 0.78;
-    transform: translate(-50%, -50%) scale(1.02);
-  }
-  48% {
-    opacity: 0.42;
-    transform: translate(-50%, -50%) scale(1.22);
-  }
-  78% {
-    opacity: 0.12;
-    transform: translate(-50%, -50%) scale(1.38);
+  22% {
+    opacity: 0.72;
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.52);
+    transform: translate3d(-50%, -50%, 0) scale(1.34);
   }
 }
 
