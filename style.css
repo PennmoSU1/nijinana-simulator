@@ -315,22 +315,21 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 240%;
+  width: 220%;
   aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%) scale(0.55);
+  transform: translate3d(-50%, -50%, 0) scale(0.6);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(130, 190, 255, 0.52) 38%,
-    rgba(130, 190, 255, 0.14) 62%,
-    transparent 76%
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(130, 190, 255, 0.36) 35%,
+    rgba(130, 190, 255, 0.08) 58%,
+    transparent 72%
   );
-  filter: blur(46px);
+  filter: none;
   opacity: 0;
   pointer-events: none;
   z-index: 5;
-  mix-blend-mode: screen;
   will-change: transform, opacity;
 }
 
@@ -369,13 +368,15 @@ body {
 
 /* 絵柄違い（CH★★ / SR★★ / IO / IO★）入り予告：さらに広く柔らかな光 */
 .pack-visual.flash-alt-art .pack-flash {
-  width: 270%;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 190, 0.55) 32%, transparent 72%),
-    radial-gradient(circle at 22% 35%, rgba(255, 94, 126, 0.72) 0%, transparent 62%),
-    radial-gradient(circle at 78% 32%, rgba(72, 219, 251, 0.72) 0%, transparent 62%),
-    radial-gradient(circle at 55% 80%, rgba(167, 139, 250, 0.72) 0%, transparent 64%);
-  filter: blur(62px);
+  width: 250%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 220, 0.85) 0%,
+    rgba(255, 120, 180, 0.34) 34%,
+    rgba(72, 219, 251, 0.26) 54%,
+    transparent 72%
+  );
+  filter: none;
 }
 
 .pack-visual.is-opening .pack-flash {
