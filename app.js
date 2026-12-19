@@ -213,6 +213,14 @@ const TIER_RANK = {
     });
   }
 
+  function triggerSrRevealPulse(cardEl) {
+    const face = cardEl?.querySelector(".card-face.is-sr");
+    if (!face) return;
+    face.classList.remove("is-reveal-pulse");
+    void face.offsetWidth; // アニメーション再発火用
+    face.classList.add("is-reveal-pulse");
+  }
+
   function advanceStackCard(direction = -1) {
     if (isStackAnimating || !stackDeck) return;
     const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
@@ -220,7 +228,9 @@ const TIER_RANK = {
 
     isStackAnimating = true;
     activeCard.classList.remove("is-dragging");
+    activeCard.classList.add("is-revealed");
     activeCard.classList.add(direction >= 0 ? "is-dismissed-right" : "is-dismissed-left");
+    triggerSrRevealPulse(activeCard);
 
     flippedCount = Math.min(9, currentStackIndex + 1);
     currentStackIndex += 1;
