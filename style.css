@@ -379,21 +379,29 @@ body {
 }
 
 .pack-visual.is-opening .pack-flash {
-  animation: packFlashBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+  animation: packFlashBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 @keyframes packFlashBurst {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.55);
+    transform: translate(-50%, -50%) scale(0.6);
   }
-  38% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(1.08);
+  22% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  52% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1.24);
+  }
+  80% {
+    opacity: 0.14;
+    transform: translate(-50%, -50%) scale(1.42);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.38);
+    transform: translate(-50%, -50%) scale(1.56);
   }
 }
 
