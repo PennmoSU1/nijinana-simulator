@@ -8,7 +8,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-SD01-001.png"
+    image: "images/NJ-SD01-001.webp"
   },
   {
     id: "NJ-SD01-002",
@@ -19,7 +19,7 @@ const CARD_DATA = [
     colors: ["I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-002.png"
+    image: "images/NJ-SD01-002.webp"
   },
   {
     id: "NJ-SD01-003",
@@ -30,7 +30,7 @@ const CARD_DATA = [
     colors: ["G","B","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-003.png"
+    image: "images/NJ-SD01-003.webp"
   },
   {
     id: "NJ-SD01-004",
@@ -41,7 +41,7 @@ const CARD_DATA = [
     colors: ["B","I","V"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD01-004.png"
+    image: "images/NJ-SD01-004.webp"
   },
   {
     id: "NJ-SD01-004",
@@ -52,7 +52,7 @@ const CARD_DATA = [
     colors: ["B","I","V"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD01-004S.png"
+    image: "images/NJ-SD01-004S.webp"
   },
   {
     id: "NJ-SD01-004",
@@ -63,7 +63,7 @@ const CARD_DATA = [
     colors: ["B","I","V"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD01-004SS.png"
+    image: "images/NJ-SD01-004SS.webp"
   },
   {
     id: "NJ-SD01-005",
@@ -74,7 +74,7 @@ const CARD_DATA = [
     colors: ["Y","G","B","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-005.png"
+    image: "images/NJ-SD01-005.webp"
   },
   {
     id: "NJ-SD01-006",
@@ -85,7 +85,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-006.png"
+    image: "images/NJ-SD01-006.webp"
   },
   {
     id: "NJ-SD01-007",
@@ -96,7 +96,7 @@ const CARD_DATA = [
     colors: ["R"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-007.png"
+    image: "images/NJ-SD01-007.webp"
   },
   {
     id: "NJ-SD01-008",
@@ -107,7 +107,7 @@ const CARD_DATA = [
     colors: ["R","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-008.png"
+    image: "images/NJ-SD01-008.webp"
   },
   {
     id: "NJ-SD01-009",
@@ -118,7 +118,7 @@ const CARD_DATA = [
     colors: ["G","V"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD01-009.png"
+    image: "images/NJ-SD01-009.webp"
   },
   {
     id: "NJ-SD01-009",
@@ -129,7 +129,7 @@ const CARD_DATA = [
     colors: ["G","V"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD01-009S.png"
+    image: "images/NJ-SD01-009S.webp"
   },
   {
     id: "NJ-SD01-009",
@@ -140,7 +140,7 @@ const CARD_DATA = [
     colors: ["G","V"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD01-009SS.png"
+    image: "images/NJ-SD01-009SS.webp"
   },
   {
     id: "NJ-SD01-010",
@@ -151,7 +151,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-010.png"
+    image: "images/NJ-SD01-010.webp"
   },
   {
     id: "NJ-SD01-011",
@@ -162,7 +162,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-011.png"
+    image: "images/NJ-SD01-011.webp"
   },
   {
     id: "NJ-SD01-012",
@@ -173,7 +173,7 @@ const CARD_DATA = [
     colors: ["O","Y","G","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD01-012.png"
+    image: "images/NJ-SD01-012.webp"
   },
   {
     id: "NJ-SD01-013",
@@ -184,7 +184,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","I"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD01-013.png"
+    image: "images/NJ-SD01-013.webp"
   },
   {
     id: "NJ-SD01-013",
@@ -195,7 +195,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","I"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD01-013S.png"
+    image: "images/NJ-SD01-013S.webp"
   },
   {
     id: "NJ-SD01-013",
@@ -206,7 +206,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","I"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD01-013SS.png"
+    image: "images/NJ-SD01-013SS.webp"
   },
   {
     id: "NJ-SD01-014",
@@ -217,7 +217,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-SD01-014.png"
+    image: "images/NJ-SD01-014.webp"
   },
   {
     id: "NJ-SD01-015",
@@ -228,7 +228,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "イベント",
-    image: "images/NJ-SD01-015.png"
+    image: "images/NJ-SD01-015.webp"
   },
   {
     id: "NJ-SD01-015",
@@ -239,7 +239,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "イベント",
-    image: "images/NJ-SD01-015S.png"
+    image: "images/NJ-SD01-015S.webp"
   },
   {
     id: "NJ-SD01-015",
@@ -250,7 +250,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "イベント",
-    image: "images/NJ-SD01-015SS.png"
+    image: "images/NJ-SD01-015SS.webp"
   },
   {
     id: "NJ-SD01-016",
@@ -261,7 +261,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "ステージ",
-    image: "images/NJ-SD01-016.png"
+    image: "images/NJ-SD01-016.webp"
   },
   {
     id: "NJ-SD01-016",
@@ -272,7 +272,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "ステージ",
-    image: "images/NJ-SD01-016S.png"
+    image: "images/NJ-SD01-016S.webp"
   },
   {
     id: "NJ-SD01-016",
@@ -283,7 +283,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "ステージ",
-    image: "images/NJ-SD01-016SS.png"
+    image: "images/NJ-SD01-016SS.webp"
   },
   {
     id: "NJ-SD02-001",
@@ -294,7 +294,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-SD02-001.png"
+    image: "images/NJ-SD02-001.webp"
   },
   {
     id: "NJ-SD02-002",
@@ -305,7 +305,7 @@ const CARD_DATA = [
     colors: ["B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-002.png"
+    image: "images/NJ-SD02-002.webp"
   },
   {
     id: "NJ-SD02-003",
@@ -316,7 +316,7 @@ const CARD_DATA = [
     colors: ["Y"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-003.png"
+    image: "images/NJ-SD02-003.webp"
   },
   {
     id: "NJ-SD02-004",
@@ -327,7 +327,7 @@ const CARD_DATA = [
     colors: ["Y","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-004.png"
+    image: "images/NJ-SD02-004.webp"
   },
   {
     id: "NJ-SD02-005",
@@ -338,7 +338,7 @@ const CARD_DATA = [
     colors: ["O","Y","B","I"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD02-005.png"
+    image: "images/NJ-SD02-005.webp"
   },
   {
     id: "NJ-SD02-005",
@@ -349,7 +349,7 @@ const CARD_DATA = [
     colors: ["O","Y","B","I"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD02-005S.png"
+    image: "images/NJ-SD02-005S.webp"
   },
   {
     id: "NJ-SD02-005",
@@ -360,7 +360,7 @@ const CARD_DATA = [
     colors: ["O","Y","B","I"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD02-005SS.png"
+    image: "images/NJ-SD02-005SS.webp"
   },
   {
     id: "NJ-SD02-006",
@@ -371,7 +371,7 @@ const CARD_DATA = [
     colors: ["G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-006.png"
+    image: "images/NJ-SD02-006.webp"
   },
   {
     id: "NJ-SD02-007",
@@ -382,7 +382,7 @@ const CARD_DATA = [
     colors: ["O","G","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-007.png"
+    image: "images/NJ-SD02-007.webp"
   },
   {
     id: "NJ-SD02-008",
@@ -393,7 +393,7 @@ const CARD_DATA = [
     colors: ["Y","G","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-008.png"
+    image: "images/NJ-SD02-008.webp"
   },
   {
     id: "NJ-SD02-009",
@@ -404,7 +404,7 @@ const CARD_DATA = [
     colors: ["G","B","I"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD02-009.png"
+    image: "images/NJ-SD02-009.webp"
   },
   {
     id: "NJ-SD02-009",
@@ -415,7 +415,7 @@ const CARD_DATA = [
     colors: ["G","B","I"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD02-009S.png"
+    image: "images/NJ-SD02-009S.webp"
   },
   {
     id: "NJ-SD02-009",
@@ -426,7 +426,7 @@ const CARD_DATA = [
     colors: ["G","B","I"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD02-009SS.png"
+    image: "images/NJ-SD02-009SS.webp"
   },
   {
     id: "NJ-SD02-010",
@@ -437,7 +437,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-010.png"
+    image: "images/NJ-SD02-010.webp"
   },
   {
     id: "NJ-SD02-011",
@@ -448,7 +448,7 @@ const CARD_DATA = [
     colors: ["Y","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-011.png"
+    image: "images/NJ-SD02-011.webp"
   },
   {
     id: "NJ-SD02-012",
@@ -459,7 +459,7 @@ const CARD_DATA = [
     colors: ["R","O","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD02-012.png"
+    image: "images/NJ-SD02-012.webp"
   },
   {
     id: "NJ-SD02-013",
@@ -470,7 +470,7 @@ const CARD_DATA = [
     colors: ["R","O","V"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD02-013.png"
+    image: "images/NJ-SD02-013.webp"
   },
   {
     id: "NJ-SD02-013",
@@ -481,7 +481,7 @@ const CARD_DATA = [
     colors: ["R","O","V"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD02-013S.png"
+    image: "images/NJ-SD02-013S.webp"
   },
   {
     id: "NJ-SD02-013",
@@ -492,7 +492,7 @@ const CARD_DATA = [
     colors: ["R","O","V"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD02-013SS.png"
+    image: "images/NJ-SD02-013SS.webp"
   },
   {
     id: "NJ-SD02-014",
@@ -503,7 +503,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "イベント",
-    image: "images/NJ-SD02-014.png"
+    image: "images/NJ-SD02-014.webp"
   },
   {
     id: "NJ-SD02-014",
@@ -514,7 +514,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "イベント",
-    image: "images/NJ-SD02-014S.png"
+    image: "images/NJ-SD02-014S.webp"
   },
   {
     id: "NJ-SD02-014",
@@ -525,7 +525,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "イベント",
-    image: "images/NJ-SD02-014SS.png"
+    image: "images/NJ-SD02-014SS.webp"
   },
   {
     id: "NJ-SD02-015",
@@ -536,7 +536,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "イベント",
-    image: "images/NJ-SD02-015.png"
+    image: "images/NJ-SD02-015.webp"
   },
   {
     id: "NJ-SD02-015",
@@ -547,7 +547,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "イベント",
-    image: "images/NJ-SD02-015S.png"
+    image: "images/NJ-SD02-015S.webp"
   },
   {
     id: "NJ-SD02-015",
@@ -558,7 +558,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "イベント",
-    image: "images/NJ-SD02-015SS.png"
+    image: "images/NJ-SD02-015SS.webp"
   },
   {
     id: "NJ-SD02-016",
@@ -569,7 +569,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-SD02-016.png"
+    image: "images/NJ-SD02-016.webp"
   },
   {
     id: "NJ-SD03-001",
@@ -580,7 +580,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-SD03-001.png"
+    image: "images/NJ-SD03-001.webp"
   },
   {
     id: "NJ-SD03-002",
@@ -591,7 +591,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-002.png"
+    image: "images/NJ-SD03-002.webp"
   },
   {
     id: "NJ-SD03-003",
@@ -602,7 +602,7 @@ const CARD_DATA = [
     colors: ["B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-003.png"
+    image: "images/NJ-SD03-003.webp"
   },
   {
     id: "NJ-SD03-004",
@@ -613,7 +613,7 @@ const CARD_DATA = [
     colors: ["R","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-004.png"
+    image: "images/NJ-SD03-004.webp"
   },
   {
     id: "NJ-SD03-005",
@@ -624,7 +624,7 @@ const CARD_DATA = [
     colors: ["R","O","G","B","I"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD03-005.png"
+    image: "images/NJ-SD03-005.webp"
   },
   {
     id: "NJ-SD03-005",
@@ -635,7 +635,7 @@ const CARD_DATA = [
     colors: ["R","O","G","B","I"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD03-005S.png"
+    image: "images/NJ-SD03-005S.webp"
   },
   {
     id: "NJ-SD03-005",
@@ -646,7 +646,7 @@ const CARD_DATA = [
     colors: ["R","O","G","B","I"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD03-005SS.png"
+    image: "images/NJ-SD03-005SS.webp"
   },
   {
     id: "NJ-SD03-006",
@@ -657,7 +657,7 @@ const CARD_DATA = [
     colors: ["Y"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-006.png"
+    image: "images/NJ-SD03-006.webp"
   },
   {
     id: "NJ-SD03-007",
@@ -668,7 +668,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-007.png"
+    image: "images/NJ-SD03-007.webp"
   },
   {
     id: "NJ-SD03-008",
@@ -679,7 +679,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-008.png"
+    image: "images/NJ-SD03-008.webp"
   },
   {
     id: "NJ-SD03-009",
@@ -690,7 +690,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD03-009.png"
+    image: "images/NJ-SD03-009.webp"
   },
   {
     id: "NJ-SD03-009",
@@ -701,7 +701,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD03-009S.png"
+    image: "images/NJ-SD03-009S.webp"
   },
   {
     id: "NJ-SD03-009",
@@ -712,7 +712,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD03-009SS.png"
+    image: "images/NJ-SD03-009SS.webp"
   },
   {
     id: "NJ-SD03-010",
@@ -723,7 +723,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-010.png"
+    image: "images/NJ-SD03-010.webp"
   },
   {
     id: "NJ-SD03-011",
@@ -734,7 +734,7 @@ const CARD_DATA = [
     colors: ["Y","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-011.png"
+    image: "images/NJ-SD03-011.webp"
   },
   {
     id: "NJ-SD03-012",
@@ -745,7 +745,7 @@ const CARD_DATA = [
     colors: ["R","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD03-012.png"
+    image: "images/NJ-SD03-012.webp"
   },
   {
     id: "NJ-SD03-013",
@@ -756,7 +756,7 @@ const CARD_DATA = [
     colors: ["I","V"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD03-013.png"
+    image: "images/NJ-SD03-013.webp"
   },
   {
     id: "NJ-SD03-013",
@@ -767,7 +767,7 @@ const CARD_DATA = [
     colors: ["I","V"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD03-013S.png"
+    image: "images/NJ-SD03-013S.webp"
   },
   {
     id: "NJ-SD03-013",
@@ -778,7 +778,7 @@ const CARD_DATA = [
     colors: ["I","V"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD03-013SS.png"
+    image: "images/NJ-SD03-013SS.webp"
   },
   {
     id: "NJ-SD03-014",
@@ -789,7 +789,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "イベント",
-    image: "images/NJ-SD03-014.png"
+    image: "images/NJ-SD03-014.webp"
   },
   {
     id: "NJ-SD03-014",
@@ -800,7 +800,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "イベント",
-    image: "images/NJ-SD03-014S.png"
+    image: "images/NJ-SD03-014S.webp"
   },
   {
     id: "NJ-SD03-014",
@@ -811,7 +811,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "イベント",
-    image: "images/NJ-SD03-014SS.png"
+    image: "images/NJ-SD03-014SS.webp"
   },
   {
     id: "NJ-SD03-015",
@@ -822,7 +822,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "イベント",
-    image: "images/NJ-SD03-015.png"
+    image: "images/NJ-SD03-015.webp"
   },
   {
     id: "NJ-SD03-015",
@@ -833,7 +833,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "イベント",
-    image: "images/NJ-SD03-015S.png"
+    image: "images/NJ-SD03-015S.webp"
   },
   {
     id: "NJ-SD03-015",
@@ -844,7 +844,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "イベント",
-    image: "images/NJ-SD03-015SS.png"
+    image: "images/NJ-SD03-015SS.webp"
   },
   {
     id: "NJ-SD03-016",
@@ -855,7 +855,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-SD03-016.png"
+    image: "images/NJ-SD03-016.webp"
   },
   {
     id: "NJ-SD04-001",
@@ -866,7 +866,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-SD04-001.png"
+    image: "images/NJ-SD04-001.webp"
   },
   {
     id: "NJ-SD04-002",
@@ -877,7 +877,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-002.png"
+    image: "images/NJ-SD04-002.webp"
   },
   {
     id: "NJ-SD04-003",
@@ -888,7 +888,7 @@ const CARD_DATA = [
     colors: ["R","O","Y"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-003.png"
+    image: "images/NJ-SD04-003.webp"
   },
   {
     id: "NJ-SD04-004",
@@ -899,7 +899,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-004.png"
+    image: "images/NJ-SD04-004.webp"
   },
   {
     id: "NJ-SD04-005",
@@ -910,7 +910,7 @@ const CARD_DATA = [
     colors: ["R","O","I"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD04-005.png"
+    image: "images/NJ-SD04-005.webp"
   },
   {
     id: "NJ-SD04-005",
@@ -921,7 +921,7 @@ const CARD_DATA = [
     colors: ["R","O","I"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD04-005S.png"
+    image: "images/NJ-SD04-005S.webp"
   },
   {
     id: "NJ-SD04-005",
@@ -932,7 +932,7 @@ const CARD_DATA = [
     colors: ["R","O","I"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD04-005SS.png"
+    image: "images/NJ-SD04-005SS.webp"
   },
   {
     id: "NJ-SD04-006",
@@ -943,7 +943,7 @@ const CARD_DATA = [
     colors: ["B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-006.png"
+    image: "images/NJ-SD04-006.webp"
   },
   {
     id: "NJ-SD04-007",
@@ -954,7 +954,7 @@ const CARD_DATA = [
     colors: ["G","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-007.png"
+    image: "images/NJ-SD04-007.webp"
   },
   {
     id: "NJ-SD04-008",
@@ -965,7 +965,7 @@ const CARD_DATA = [
     colors: ["O","G","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-008.png"
+    image: "images/NJ-SD04-008.webp"
   },
   {
     id: "NJ-SD04-009",
@@ -976,7 +976,7 @@ const CARD_DATA = [
     colors: ["G","B","I"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD04-009.png"
+    image: "images/NJ-SD04-009.webp"
   },
   {
     id: "NJ-SD04-009",
@@ -987,7 +987,7 @@ const CARD_DATA = [
     colors: ["G","B","I"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD04-009S.png"
+    image: "images/NJ-SD04-009S.webp"
   },
   {
     id: "NJ-SD04-009",
@@ -998,7 +998,7 @@ const CARD_DATA = [
     colors: ["G","B","I"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD04-009SS.png"
+    image: "images/NJ-SD04-009SS.webp"
   },
   {
     id: "NJ-SD04-010",
@@ -1009,7 +1009,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-010.png"
+    image: "images/NJ-SD04-010.webp"
   },
   {
     id: "NJ-SD04-011",
@@ -1020,7 +1020,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-011.png"
+    image: "images/NJ-SD04-011.webp"
   },
   {
     id: "NJ-SD04-012",
@@ -1031,7 +1031,7 @@ const CARD_DATA = [
     colors: ["Y","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-SD04-012.png"
+    image: "images/NJ-SD04-012.webp"
   },
   {
     id: "NJ-SD04-013",
@@ -1042,7 +1042,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","V"],
     rarity: "SDR",
     type: "ライバー",
-    image: "images/NJ-SD04-013.png"
+    image: "images/NJ-SD04-013.webp"
   },
   {
     id: "NJ-SD04-013",
@@ -1053,7 +1053,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","V"],
     rarity: "SDR★",
     type: "ライバー",
-    image: "images/NJ-SD04-013S.png"
+    image: "images/NJ-SD04-013S.webp"
   },
   {
     id: "NJ-SD04-013",
@@ -1064,7 +1064,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","V"],
     rarity: "SDR★★",
     type: "ライバー",
-    image: "images/NJ-SD04-013SS.png"
+    image: "images/NJ-SD04-013SS.webp"
   },
   {
     id: "NJ-SD04-014",
@@ -1075,7 +1075,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-SD04-014.png"
+    image: "images/NJ-SD04-014.webp"
   },
   {
     id: "NJ-SD04-015",
@@ -1086,7 +1086,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "イベント",
-    image: "images/NJ-SD04-015.png"
+    image: "images/NJ-SD04-015.webp"
   },
   {
     id: "NJ-SD04-015",
@@ -1097,7 +1097,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "イベント",
-    image: "images/NJ-SD04-015S.png"
+    image: "images/NJ-SD04-015S.webp"
   },
   {
     id: "NJ-SD04-015",
@@ -1108,7 +1108,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "イベント",
-    image: "images/NJ-SD04-015SS.png"
+    image: "images/NJ-SD04-015SS.webp"
   },
   {
     id: "NJ-SD04-016",
@@ -1119,7 +1119,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR",
     type: "ステージ",
-    image: "images/NJ-SD04-016.png"
+    image: "images/NJ-SD04-016.webp"
   },
   {
     id: "NJ-SD04-016",
@@ -1130,7 +1130,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★",
     type: "ステージ",
-    image: "images/NJ-SD04-016S.png"
+    image: "images/NJ-SD04-016S.webp"
   },
   {
     id: "NJ-SD04-016",
@@ -1141,7 +1141,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "SDR★★",
     type: "ステージ",
-    image: "images/NJ-SD04-016SS.png"
+    image: "images/NJ-SD04-016SS.webp"
   },
   {
     id: "NJ-BP01-001",
@@ -1152,7 +1152,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-001.png"
+    image: "images/NJ-BP01-001.webp"
   },
   {
     id: "NJ-BP01-002",
@@ -1163,7 +1163,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-002.png"
+    image: "images/NJ-BP01-002.webp"
   },
   {
     id: "NJ-BP01-003",
@@ -1174,7 +1174,7 @@ const CARD_DATA = [
     colors: ["R","O"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-003.png"
+    image: "images/NJ-BP01-003.webp"
   },
   {
     id: "NJ-BP01-004",
@@ -1185,7 +1185,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-004.png"
+    image: "images/NJ-BP01-004.webp"
   },
   {
     id: "NJ-BP01-005",
@@ -1196,7 +1196,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-005.png"
+    image: "images/NJ-BP01-005.webp"
   },
   {
     id: "NJ-BP01-006",
@@ -1207,7 +1207,7 @@ const CARD_DATA = [
     colors: ["B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-006.png"
+    image: "images/NJ-BP01-006.webp"
   },
   {
     id: "NJ-BP01-007",
@@ -1218,7 +1218,7 @@ const CARD_DATA = [
     colors: ["I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-007.png"
+    image: "images/NJ-BP01-007.webp"
   },
   {
     id: "NJ-BP01-008",
@@ -1229,7 +1229,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-008.png"
+    image: "images/NJ-BP01-008.webp"
   },
   {
     id: "NJ-BP01-008",
@@ -1240,7 +1240,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-008S.png"
+    image: "images/NJ-BP01-008S.webp"
   },
   {
     id: "NJ-BP01-008",
@@ -1251,7 +1251,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-008SS.png"
+    image: "images/NJ-BP01-008SS.webp"
   },
   {
     id: "NJ-BP01-009",
@@ -1262,7 +1262,7 @@ const CARD_DATA = [
     colors: ["G","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-009.png"
+    image: "images/NJ-BP01-009.webp"
   },
   {
     id: "NJ-BP01-012",
@@ -1273,7 +1273,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-012.png"
+    image: "images/NJ-BP01-012.webp"
   },
   {
     id: "NJ-BP01-013",
@@ -1284,7 +1284,7 @@ const CARD_DATA = [
     colors: ["Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-013.png"
+    image: "images/NJ-BP01-013.webp"
   },
   {
     id: "NJ-BP01-014",
@@ -1295,7 +1295,7 @@ const CARD_DATA = [
     colors: ["R","Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-014.png"
+    image: "images/NJ-BP01-014.webp"
   },
   {
     id: "NJ-BP01-015",
@@ -1306,7 +1306,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-015.png"
+    image: "images/NJ-BP01-015.webp"
   },
   {
     id: "NJ-BP01-015",
@@ -1317,7 +1317,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-015S.png"
+    image: "images/NJ-BP01-015S.webp"
   },
   {
     id: "NJ-BP01-015",
@@ -1328,7 +1328,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-015SS.png"
+    image: "images/NJ-BP01-015SS.webp"
   },
   {
     id: "NJ-BP01-016",
@@ -1339,7 +1339,7 @@ const CARD_DATA = [
     colors: ["R","G"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-016.png"
+    image: "images/NJ-BP01-016.webp"
   },
   {
     id: "NJ-BP01-016",
@@ -1350,7 +1350,7 @@ const CARD_DATA = [
     colors: ["R","G"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-016S.png"
+    image: "images/NJ-BP01-016S.webp"
   },
   {
     id: "NJ-BP01-016",
@@ -1361,7 +1361,7 @@ const CARD_DATA = [
     colors: ["R","G"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-016SS.png"
+    image: "images/NJ-BP01-016SS.webp"
   },
   {
     id: "NJ-BP01-017",
@@ -1372,7 +1372,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-017.png"
+    image: "images/NJ-BP01-017.webp"
   },
   {
     id: "NJ-BP01-018",
@@ -1383,7 +1383,7 @@ const CARD_DATA = [
     colors: ["R","B","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-018.png"
+    image: "images/NJ-BP01-018.webp"
   },
   {
     id: "NJ-BP01-019",
@@ -1394,7 +1394,7 @@ const CARD_DATA = [
     colors: ["B","I","V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-019.png"
+    image: "images/NJ-BP01-019.webp"
   },
   {
     id: "NJ-BP01-019",
@@ -1405,7 +1405,7 @@ const CARD_DATA = [
     colors: ["B","I","V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-019S.png"
+    image: "images/NJ-BP01-019S.webp"
   },
   {
     id: "NJ-BP01-019",
@@ -1416,7 +1416,7 @@ const CARD_DATA = [
     colors: ["B","I","V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-019SS.png"
+    image: "images/NJ-BP01-019SS.webp"
   },
   {
     id: "NJ-BP01-021",
@@ -1427,7 +1427,7 @@ const CARD_DATA = [
     colors: ["Y","V"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-021.png"
+    image: "images/NJ-BP01-021.webp"
   },
   {
     id: "NJ-BP01-022",
@@ -1438,7 +1438,7 @@ const CARD_DATA = [
     colors: ["R","O","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-022.png"
+    image: "images/NJ-BP01-022.webp"
   },
   {
     id: "NJ-BP01-023",
@@ -1449,7 +1449,7 @@ const CARD_DATA = [
     colors: ["R","G","B"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-023.png"
+    image: "images/NJ-BP01-023.webp"
   },
   {
     id: "NJ-BP01-024",
@@ -1460,7 +1460,7 @@ const CARD_DATA = [
     colors: ["R","B","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-024.png"
+    image: "images/NJ-BP01-024.webp"
   },
   {
     id: "NJ-BP01-025",
@@ -1471,7 +1471,7 @@ const CARD_DATA = [
     colors: ["G","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-025.png"
+    image: "images/NJ-BP01-025.webp"
   },
   {
     id: "NJ-BP01-026",
@@ -1482,7 +1482,7 @@ const CARD_DATA = [
     colors: ["O","G","B","I","V"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-026.png"
+    image: "images/NJ-BP01-026.webp"
   },
   {
     id: "NJ-BP01-027",
@@ -1493,7 +1493,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-027.png"
+    image: "images/NJ-BP01-027.webp"
   },
   {
     id: "NJ-BP01-028",
@@ -1504,7 +1504,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "R",
     type: "イベント",
-    image: "images/NJ-BP01-028.png"
+    image: "images/NJ-BP01-028.webp"
   },
   {
     id: "NJ-BP01-029",
@@ -1515,7 +1515,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-029.png"
+    image: "images/NJ-BP01-029.webp"
   },
   {
     id: "NJ-BP01-030",
@@ -1526,7 +1526,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-030.png"
+    image: "images/NJ-BP01-030.webp"
   },
   {
     id: "NJ-BP01-031",
@@ -1537,7 +1537,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-031.png"
+    image: "images/NJ-BP01-031.webp"
   },
   {
     id: "NJ-BP01-032",
@@ -1548,7 +1548,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-032.png"
+    image: "images/NJ-BP01-032.webp"
   },
   {
     id: "NJ-BP01-033",
@@ -1559,7 +1559,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-033.png"
+    image: "images/NJ-BP01-033.webp"
   },
   {
     id: "NJ-BP01-034",
@@ -1570,7 +1570,7 @@ const CARD_DATA = [
     colors: ["G","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-034.png"
+    image: "images/NJ-BP01-034.webp"
   },
   {
     id: "NJ-BP01-035",
@@ -1581,7 +1581,7 @@ const CARD_DATA = [
     colors: ["O","G","V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-035.png"
+    image: "images/NJ-BP01-035.webp"
   },
   {
     id: "NJ-BP01-035",
@@ -1592,7 +1592,7 @@ const CARD_DATA = [
     colors: ["O","G","V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-035S.png"
+    image: "images/NJ-BP01-035S.webp"
   },
   {
     id: "NJ-BP01-035",
@@ -1603,7 +1603,7 @@ const CARD_DATA = [
     colors: ["O","G","V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-035SS.png"
+    image: "images/NJ-BP01-035SS.webp"
   },
   {
     id: "NJ-BP01-036",
@@ -1614,7 +1614,7 @@ const CARD_DATA = [
     colors: ["Y","B","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-036.png"
+    image: "images/NJ-BP01-036.webp"
   },
   {
     id: "NJ-BP01-037",
@@ -1625,7 +1625,7 @@ const CARD_DATA = [
     colors: ["O","G","B","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-037.png"
+    image: "images/NJ-BP01-037.webp"
   },
   {
     id: "NJ-BP01-038",
@@ -1636,7 +1636,7 @@ const CARD_DATA = [
     colors: ["Y","G","B"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-038.png"
+    image: "images/NJ-BP01-038.webp"
   },
   {
     id: "NJ-BP01-039",
@@ -1647,7 +1647,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-039.png"
+    image: "images/NJ-BP01-039.webp"
   },
   {
     id: "NJ-BP01-039",
@@ -1658,7 +1658,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-039S.png"
+    image: "images/NJ-BP01-039S.webp"
   },
   {
     id: "NJ-BP01-039",
@@ -1669,7 +1669,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-039SS.png"
+    image: "images/NJ-BP01-039SS.webp"
   },
   {
     id: "NJ-BP01-040",
@@ -1680,7 +1680,7 @@ const CARD_DATA = [
     colors: ["R","I","V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-040.png"
+    image: "images/NJ-BP01-040.webp"
   },
   {
     id: "NJ-BP01-040",
@@ -1691,7 +1691,7 @@ const CARD_DATA = [
     colors: ["R","I","V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-040S.png"
+    image: "images/NJ-BP01-040S.webp"
   },
   {
     id: "NJ-BP01-040",
@@ -1702,7 +1702,7 @@ const CARD_DATA = [
     colors: ["R","I","V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-040SS.png"
+    image: "images/NJ-BP01-040SS.webp"
   },
   {
     id: "NJ-BP01-041",
@@ -1713,7 +1713,7 @@ const CARD_DATA = [
     colors: ["R"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-041.png"
+    image: "images/NJ-BP01-041.webp"
   },
   {
     id: "NJ-BP01-042",
@@ -1724,7 +1724,7 @@ const CARD_DATA = [
     colors: ["R","Y","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-042.png"
+    image: "images/NJ-BP01-042.webp"
   },
   {
     id: "NJ-BP01-043",
@@ -1735,7 +1735,7 @@ const CARD_DATA = [
     colors: ["R","Y","B","I","V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-043.png"
+    image: "images/NJ-BP01-043.webp"
   },
   {
     id: "NJ-BP01-043",
@@ -1746,7 +1746,7 @@ const CARD_DATA = [
     colors: ["R","Y","B","I","V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-043S.png"
+    image: "images/NJ-BP01-043S.webp"
   },
   {
     id: "NJ-BP01-043",
@@ -1757,7 +1757,7 @@ const CARD_DATA = [
     colors: ["R","Y","B","I","V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-043SS.png"
+    image: "images/NJ-BP01-043SS.webp"
   },
   {
     id: "NJ-BP01-044",
@@ -1768,7 +1768,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-044.png"
+    image: "images/NJ-BP01-044.webp"
   },
   {
     id: "NJ-BP01-045",
@@ -1779,7 +1779,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","V"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-045.png"
+    image: "images/NJ-BP01-045.webp"
   },
   {
     id: "NJ-BP01-046",
@@ -1790,7 +1790,7 @@ const CARD_DATA = [
     colors: ["O","Y","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-046.png"
+    image: "images/NJ-BP01-046.webp"
   },
   {
     id: "NJ-BP01-047",
@@ -1801,7 +1801,7 @@ const CARD_DATA = [
     colors: ["Y","G","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-047.png"
+    image: "images/NJ-BP01-047.webp"
   },
   {
     id: "NJ-BP01-048",
@@ -1812,7 +1812,7 @@ const CARD_DATA = [
     colors: ["O","Y","G","B","I"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-048.png"
+    image: "images/NJ-BP01-048.webp"
   },
   {
     id: "NJ-BP01-049",
@@ -1823,7 +1823,7 @@ const CARD_DATA = [
     colors: ["G","B"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-049.png"
+    image: "images/NJ-BP01-049.webp"
   },
   {
     id: "NJ-BP01-050",
@@ -1834,7 +1834,7 @@ const CARD_DATA = [
     colors: ["O","Y","G","B","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-050.png"
+    image: "images/NJ-BP01-050.webp"
   },
   {
     id: "NJ-BP01-051",
@@ -1845,7 +1845,7 @@ const CARD_DATA = [
     colors: ["R"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-051.png"
+    image: "images/NJ-BP01-051.webp"
   },
   {
     id: "NJ-BP01-052",
@@ -1856,7 +1856,7 @@ const CARD_DATA = [
     colors: ["R","O","V"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-052.png"
+    image: "images/NJ-BP01-052.webp"
   },
   {
     id: "NJ-BP01-053",
@@ -1867,7 +1867,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-053.png"
+    image: "images/NJ-BP01-053.webp"
   },
   {
     id: "NJ-BP01-054",
@@ -1878,7 +1878,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-054.png"
+    image: "images/NJ-BP01-054.webp"
   },
   {
     id: "NJ-BP01-055",
@@ -1889,7 +1889,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-055.png"
+    image: "images/NJ-BP01-055.webp"
   },
   {
     id: "NJ-BP01-056",
@@ -1900,7 +1900,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-056.png"
+    image: "images/NJ-BP01-056.webp"
   },
   {
     id: "NJ-BP01-057",
@@ -1911,7 +1911,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-057.png"
+    image: "images/NJ-BP01-057.webp"
   },
   {
     id: "NJ-BP01-058",
@@ -1922,7 +1922,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-058.png"
+    image: "images/NJ-BP01-058.webp"
   },
   {
     id: "NJ-BP01-059",
@@ -1933,7 +1933,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-059.png"
+    image: "images/NJ-BP01-059.webp"
   },
   {
     id: "NJ-BP01-060",
@@ -1944,7 +1944,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-060.png"
+    image: "images/NJ-BP01-060.webp"
   },
   {
     id: "NJ-BP01-061",
@@ -1955,7 +1955,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-061.png"
+    image: "images/NJ-BP01-061.webp"
   },
   {
     id: "NJ-BP01-062",
@@ -1966,7 +1966,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-062.png"
+    image: "images/NJ-BP01-062.webp"
   },
   {
     id: "NJ-BP01-063",
@@ -1977,7 +1977,7 @@ const CARD_DATA = [
     colors: ["Y"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-063.png"
+    image: "images/NJ-BP01-063.webp"
   },
   {
     id: "NJ-BP01-064",
@@ -1988,7 +1988,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-064.png"
+    image: "images/NJ-BP01-064.webp"
   },
   {
     id: "NJ-BP01-065",
@@ -1999,7 +1999,7 @@ const CARD_DATA = [
     colors: ["O","Y","G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-065.png"
+    image: "images/NJ-BP01-065.webp"
   },
   {
     id: "NJ-BP01-066",
@@ -2010,7 +2010,7 @@ const CARD_DATA = [
     colors: ["R","G"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-066.png"
+    image: "images/NJ-BP01-066.webp"
   },
   {
     id: "NJ-BP01-066",
@@ -2021,7 +2021,7 @@ const CARD_DATA = [
     colors: ["R","G"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-066S.png"
+    image: "images/NJ-BP01-066S.webp"
   },
   {
     id: "NJ-BP01-066",
@@ -2032,7 +2032,7 @@ const CARD_DATA = [
     colors: ["R","G"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-066SS.png"
+    image: "images/NJ-BP01-066SS.webp"
   },
   {
     id: "NJ-BP01-067",
@@ -2043,7 +2043,7 @@ const CARD_DATA = [
     colors: ["I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-067.png"
+    image: "images/NJ-BP01-067.webp"
   },
   {
     id: "NJ-BP01-068",
@@ -2054,7 +2054,7 @@ const CARD_DATA = [
     colors: ["Y","I"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-068.png"
+    image: "images/NJ-BP01-068.webp"
   },
   {
     id: "NJ-BP01-068",
@@ -2065,7 +2065,7 @@ const CARD_DATA = [
     colors: ["Y","I"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-068S.png"
+    image: "images/NJ-BP01-068S.webp"
   },
   {
     id: "NJ-BP01-068",
@@ -2076,7 +2076,7 @@ const CARD_DATA = [
     colors: ["Y","I"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-068SS.png"
+    image: "images/NJ-BP01-068SS.webp"
   },
   {
     id: "NJ-BP01-069",
@@ -2087,7 +2087,7 @@ const CARD_DATA = [
     colors: ["Y","G","B","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-069.png"
+    image: "images/NJ-BP01-069.webp"
   },
   {
     id: "NJ-BP01-070",
@@ -2098,7 +2098,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-070.png"
+    image: "images/NJ-BP01-070.webp"
   },
   {
     id: "NJ-BP01-071",
@@ -2109,7 +2109,7 @@ const CARD_DATA = [
     colors: ["R"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-071.png"
+    image: "images/NJ-BP01-071.webp"
   },
   {
     id: "NJ-BP01-072",
@@ -2120,7 +2120,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-072.png"
+    image: "images/NJ-BP01-072.webp"
   },
   {
     id: "NJ-BP01-072",
@@ -2131,7 +2131,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-072S.png"
+    image: "images/NJ-BP01-072S.webp"
   },
   {
     id: "NJ-BP01-072",
@@ -2142,7 +2142,7 @@ const CARD_DATA = [
     colors: ["V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-072SS.png"
+    image: "images/NJ-BP01-072SS.webp"
   },
   {
     id: "NJ-BP01-073",
@@ -2153,7 +2153,7 @@ const CARD_DATA = [
     colors: ["B"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-073.png"
+    image: "images/NJ-BP01-073.webp"
   },
   {
     id: "NJ-BP01-074",
@@ -2164,7 +2164,7 @@ const CARD_DATA = [
     colors: ["R","O","B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-074.png"
+    image: "images/NJ-BP01-074.webp"
   },
   {
     id: "NJ-BP01-075",
@@ -2175,7 +2175,7 @@ const CARD_DATA = [
     colors: ["R","B","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-075.png"
+    image: "images/NJ-BP01-075.webp"
   },
   {
     id: "NJ-BP01-076",
@@ -2186,7 +2186,7 @@ const CARD_DATA = [
     colors: ["G"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-076.png"
+    image: "images/NJ-BP01-076.webp"
   },
   {
     id: "NJ-BP01-077",
@@ -2197,7 +2197,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-077.png"
+    image: "images/NJ-BP01-077.webp"
   },
   {
     id: "NJ-BP01-078",
@@ -2208,7 +2208,7 @@ const CARD_DATA = [
     colors: ["O","G"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-078.png"
+    image: "images/NJ-BP01-078.webp"
   },
   {
     id: "NJ-BP01-078",
@@ -2219,7 +2219,7 @@ const CARD_DATA = [
     colors: ["O","G"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-078S.png"
+    image: "images/NJ-BP01-078S.webp"
   },
   {
     id: "NJ-BP01-078",
@@ -2230,7 +2230,7 @@ const CARD_DATA = [
     colors: ["O","G"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-078SS.png"
+    image: "images/NJ-BP01-078SS.webp"
   },
   {
     id: "NJ-BP01-079",
@@ -2241,7 +2241,7 @@ const CARD_DATA = [
     colors: ["R"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-079.png"
+    image: "images/NJ-BP01-079.webp"
   },
   {
     id: "NJ-BP01-080",
@@ -2252,7 +2252,7 @@ const CARD_DATA = [
     colors: ["R","I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-080.png"
+    image: "images/NJ-BP01-080.webp"
   },
   {
     id: "NJ-BP01-081",
@@ -2263,7 +2263,7 @@ const CARD_DATA = [
     colors: ["R","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-081.png"
+    image: "images/NJ-BP01-081.webp"
   },
   {
     id: "NJ-BP01-082",
@@ -2274,7 +2274,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-082.png"
+    image: "images/NJ-BP01-082.webp"
   },
   {
     id: "NJ-BP01-083",
@@ -2285,7 +2285,7 @@ const CARD_DATA = [
     colors: ["Y","B","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-083.png"
+    image: "images/NJ-BP01-083.webp"
   },
   {
     id: "NJ-BP01-084",
@@ -2296,7 +2296,7 @@ const CARD_DATA = [
     colors: ["R","Y","G","B","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-084.png"
+    image: "images/NJ-BP01-084.webp"
   },
   {
     id: "NJ-BP01-085",
@@ -2307,7 +2307,7 @@ const CARD_DATA = [
     colors: ["O","G","B","I","V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-085.png"
+    image: "images/NJ-BP01-085.webp"
   },
   {
     id: "NJ-BP01-085",
@@ -2318,7 +2318,7 @@ const CARD_DATA = [
     colors: ["O","G","B","I","V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-085S.png"
+    image: "images/NJ-BP01-085S.webp"
   },
   {
     id: "NJ-BP01-085",
@@ -2329,7 +2329,7 @@ const CARD_DATA = [
     colors: ["O","G","B","I","V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-085SS.png"
+    image: "images/NJ-BP01-085SS.webp"
   },
   {
     id: "NJ-BP01-086",
@@ -2340,7 +2340,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-086.png"
+    image: "images/NJ-BP01-086.webp"
   },
   {
     id: "NJ-BP01-087",
@@ -2351,7 +2351,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-087.png"
+    image: "images/NJ-BP01-087.webp"
   },
   {
     id: "NJ-BP01-088",
@@ -2362,7 +2362,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "R",
     type: "イベント",
-    image: "images/NJ-BP01-088.png"
+    image: "images/NJ-BP01-088.webp"
   },
   {
     id: "NJ-BP01-089",
@@ -2373,7 +2373,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-089.png"
+    image: "images/NJ-BP01-089.webp"
   },
   {
     id: "NJ-BP01-090",
@@ -2384,7 +2384,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-090.png"
+    image: "images/NJ-BP01-090.webp"
   },
   {
     id: "NJ-BP01-091",
@@ -2395,7 +2395,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH",
     type: "チャンネル",
-    image: "images/NJ-BP01-091.png"
+    image: "images/NJ-BP01-091.webp"
   },
   {
     id: "NJ-BP01-096",
@@ -2406,7 +2406,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-096.png"
+    image: "images/NJ-BP01-096.webp"
   },
   {
     id: "NJ-BP01-097",
@@ -2417,7 +2417,7 @@ const CARD_DATA = [
     colors: ["G","V"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-097.png"
+    image: "images/NJ-BP01-097.webp"
   },
   {
     id: "NJ-BP01-098",
@@ -2428,7 +2428,7 @@ const CARD_DATA = [
     colors: ["R","G","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-098.png"
+    image: "images/NJ-BP01-098.webp"
   },
   {
     id: "NJ-BP01-099",
@@ -2439,7 +2439,7 @@ const CARD_DATA = [
     colors: ["R","O","G","I","V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-099.png"
+    image: "images/NJ-BP01-099.webp"
   },
   {
     id: "NJ-BP01-101",
@@ -2450,7 +2450,7 @@ const CARD_DATA = [
     colors: ["B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-101.png"
+    image: "images/NJ-BP01-101.webp"
   },
   {
     id: "NJ-BP01-102",
@@ -2461,7 +2461,7 @@ const CARD_DATA = [
     colors: ["R"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-102.png"
+    image: "images/NJ-BP01-102.webp"
   },
   {
     id: "NJ-BP01-103",
@@ -2472,7 +2472,7 @@ const CARD_DATA = [
     colors: ["R","B"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-103.png"
+    image: "images/NJ-BP01-103.webp"
   },
   {
     id: "NJ-BP01-104",
@@ -2483,7 +2483,7 @@ const CARD_DATA = [
     colors: ["R","B","I","V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-104.png"
+    image: "images/NJ-BP01-104.webp"
   },
   {
     id: "NJ-BP01-104",
@@ -2494,7 +2494,7 @@ const CARD_DATA = [
     colors: ["R","B","I","V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-104S.png"
+    image: "images/NJ-BP01-104S.webp"
   },
   {
     id: "NJ-BP01-104",
@@ -2505,7 +2505,7 @@ const CARD_DATA = [
     colors: ["R","B","I","V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-104SS.png"
+    image: "images/NJ-BP01-104SS.webp"
   },
   {
     id: "NJ-BP01-105",
@@ -2516,7 +2516,7 @@ const CARD_DATA = [
     colors: ["O"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-105.png"
+    image: "images/NJ-BP01-105.webp"
   },
   {
     id: "NJ-BP01-106",
@@ -2527,7 +2527,7 @@ const CARD_DATA = [
     colors: ["Y"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-106.png"
+    image: "images/NJ-BP01-106.webp"
   },
   {
     id: "NJ-BP01-107",
@@ -2538,7 +2538,7 @@ const CARD_DATA = [
     colors: ["O","Y"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-107.png"
+    image: "images/NJ-BP01-107.webp"
   },
   {
     id: "NJ-BP01-108",
@@ -2549,7 +2549,7 @@ const CARD_DATA = [
     colors: ["O","Y","I"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-108.png"
+    image: "images/NJ-BP01-108.webp"
   },
   {
     id: "NJ-BP01-108",
@@ -2560,7 +2560,7 @@ const CARD_DATA = [
     colors: ["O","Y","I"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-108S.png"
+    image: "images/NJ-BP01-108S.webp"
   },
   {
     id: "NJ-BP01-108",
@@ -2571,7 +2571,7 @@ const CARD_DATA = [
     colors: ["O","Y","I"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-108SS.png"
+    image: "images/NJ-BP01-108SS.webp"
   },
   {
     id: "NJ-BP01-119",
@@ -2582,7 +2582,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-119.png"
+    image: "images/NJ-BP01-119.webp"
   },
   {
     id: "NJ-BP01-123",
@@ -2593,7 +2593,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO",
     type: "ライバー",
-    image: "images/NJ-BP01-123.png"
+    image: "images/NJ-BP01-123.webp"
   },
   {
     id: "NJ-BP01-123",
@@ -2604,7 +2604,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO★",
     type: "ライバー",
-    image: "images/NJ-BP01-123S.png"
+    image: "images/NJ-BP01-123S.webp"
   },
   {
     id: "NJ-BP01-124",
@@ -2615,7 +2615,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO",
     type: "ライバー",
-    image: "images/NJ-BP01-124.png"
+    image: "images/NJ-BP01-124.webp"
   },
   {
     id: "NJ-BP01-124",
@@ -2626,7 +2626,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO★",
     type: "ライバー",
-    image: "images/NJ-BP01-124S.png"
+    image: "images/NJ-BP01-124S.webp"
   },
   {
     id: "NJ-BP01-125",
@@ -2637,7 +2637,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO",
     type: "ライバー",
-    image: "images/NJ-BP01-125.png"
+    image: "images/NJ-BP01-125.webp"
   },
   {
     id: "NJ-BP01-125",
@@ -2648,7 +2648,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO★",
     type: "ライバー",
-    image: "images/NJ-BP01-125S.png"
+    image: "images/NJ-BP01-125S.webp"
   },
   {
     id: "NJ-BP01-126",
@@ -2659,7 +2659,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO",
     type: "ライバー",
-    image: "images/NJ-BP01-126.png"
+    image: "images/NJ-BP01-126.webp"
   },
   {
     id: "NJ-BP01-126",
@@ -2670,7 +2670,7 @@ const CARD_DATA = [
     colors: ["R","O","Y","G","B","I","V"],
     rarity: "IO★",
     type: "ライバー",
-    image: "images/NJ-BP01-126S.png"
+    image: "images/NJ-BP01-126S.webp"
   },
   {
     id: "NJ-BP01-001",
@@ -2681,7 +2681,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-001S.png"
+    image: "images/NJ-BP01-001S.webp"
   },
   {
     id: "NJ-BP01-002",
@@ -2692,7 +2692,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-002S.png"
+    image: "images/NJ-BP01-002S.webp"
   },
   {
     id: "NJ-BP01-031",
@@ -2703,7 +2703,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-031S.png"
+    image: "images/NJ-BP01-031S.webp"
   },
   {
     id: "NJ-BP01-032",
@@ -2714,7 +2714,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-032S.png"
+    image: "images/NJ-BP01-032S.webp"
   },
   {
     id: "NJ-BP01-061",
@@ -2725,7 +2725,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-061S.png"
+    image: "images/NJ-BP01-061S.webp"
   },
   {
     id: "NJ-BP01-062",
@@ -2736,7 +2736,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-062S.png"
+    image: "images/NJ-BP01-062S.webp"
   },
   {
     id: "NJ-BP01-091",
@@ -2747,7 +2747,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-091S.png"
+    image: "images/NJ-BP01-091S.webp"
   },
   {
     id: "NJ-BP01-092",
@@ -2758,7 +2758,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-092S.png"
+    image: "images/NJ-BP01-092S.webp"
   },
   {
     id: "NJ-BP01-121",
@@ -2769,7 +2769,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-121S.png"
+    image: "images/NJ-BP01-121S.webp"
   },
   {
     id: "NJ-BP01-122",
@@ -2780,7 +2780,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★",
     type: "チャンネル",
-    image: "images/NJ-BP01-122S.png"
+    image: "images/NJ-BP01-122S.webp"
   },
   {
     id: "NJ-BP01-001",
@@ -2791,7 +2791,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-001SS.png"
+    image: "images/NJ-BP01-001SS.webp"
   },
   {
     id: "NJ-BP01-002",
@@ -2802,7 +2802,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-002SS.png"
+    image: "images/NJ-BP01-002SS.webp"
   },
   {
     id: "NJ-BP01-031",
@@ -2813,7 +2813,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-031SS.png"
+    image: "images/NJ-BP01-031SS.webp"
   },
   {
     id: "NJ-BP01-032",
@@ -2824,7 +2824,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-032SS.png"
+    image: "images/NJ-BP01-032SS.webp"
   },
   {
     id: "NJ-BP01-061",
@@ -2835,7 +2835,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-061SS.png"
+    image: "images/NJ-BP01-061SS.webp"
   },
   {
     id: "NJ-BP01-062",
@@ -2846,7 +2846,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-062SS.png"
+    image: "images/NJ-BP01-062SS.webp"
   },
   {
     id: "NJ-BP01-091",
@@ -2857,7 +2857,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-091SS.png"
+    image: "images/NJ-BP01-091SS.webp"
   },
   {
     id: "NJ-BP01-092",
@@ -2868,7 +2868,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-092SS.png"
+    image: "images/NJ-BP01-092SS.webp"
   },
   {
     id: "NJ-BP01-121",
@@ -2879,7 +2879,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-121SS.png"
+    image: "images/NJ-BP01-121SS.webp"
   },
   {
     id: "NJ-BP01-122",
@@ -2890,7 +2890,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "CH★★",
     type: "チャンネル",
-    image: "images/NJ-BP01-122SS.png"
+    image: "images/NJ-BP01-122SS.webp"
   },
   {
     id: "NJ-BP01-120",
@@ -2901,7 +2901,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ステージ",
-    image: "images/NJ-BP01-120.png"
+    image: "images/NJ-BP01-120.webp"
   },
   {
     id: "NJ-BP01-114",
@@ -2912,7 +2912,7 @@ const CARD_DATA = [
     colors: ["R", "Y"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-114.png"
+    image: "images/NJ-BP01-114.webp"
   },
   {
     id: "NJ-BP01-109",
@@ -2923,7 +2923,7 @@ const CARD_DATA = [
     colors: ["R", "O", "Y", "G", "B", "I", "V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-109.png"
+    image: "images/NJ-BP01-109.webp"
   },
   {
     id: "NJ-BP01-115",
@@ -2934,7 +2934,7 @@ const CARD_DATA = [
     colors: ["I", "V"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-115.png"
+    image: "images/NJ-BP01-115.webp"
   },
   {
     id: "NJ-BP01-115",
@@ -2945,7 +2945,7 @@ const CARD_DATA = [
     colors: ["I", "V"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-115S.png"
+    image: "images/NJ-BP01-115S.webp"
   },
   {
     id: "NJ-BP01-115",
@@ -2956,7 +2956,7 @@ const CARD_DATA = [
     colors: ["I", "V"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-115SS.png"
+    image: "images/NJ-BP01-115SS.webp"
   },
   {
     id: "NJ-BP01-116",
@@ -2967,7 +2967,7 @@ const CARD_DATA = [
     colors: ["R", "Y", "B", "I", "V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-116.png"
+    image: "images/NJ-BP01-116.webp"
   },
   {
     id: "NJ-BP01-100",
@@ -2978,7 +2978,7 @@ const CARD_DATA = [
     colors: ["Y", "I"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-100.png"
+    image: "images/NJ-BP01-100.webp"
   },
   {
     id: "NJ-BP01-117",
@@ -2989,7 +2989,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-117.png"
+    image: "images/NJ-BP01-117.webp"
   },
   {
     id: "NJ-BP01-095",
@@ -3000,7 +3000,7 @@ const CARD_DATA = [
     colors: ["O", "G", "B"],
     rarity: "SR",
     type: "ライバー",
-    image: "images/NJ-BP01-095.png"
+    image: "images/NJ-BP01-095.webp"
   },
   {
     id: "NJ-BP01-095",
@@ -3011,7 +3011,7 @@ const CARD_DATA = [
     colors: ["O", "G", "B"],
     rarity: "SR★",
     type: "ライバー",
-    image: "images/NJ-BP01-095S.png"
+    image: "images/NJ-BP01-095S.webp"
   },
   {
     id: "NJ-BP01-095",
@@ -3022,7 +3022,7 @@ const CARD_DATA = [
     colors: ["O", "G", "B"],
     rarity: "SR★★",
     type: "ライバー",
-    image: "images/NJ-BP01-095SS.png"
+    image: "images/NJ-BP01-095SS.webp"
   },
   {
     id: "NJ-BP01-093",
@@ -3033,7 +3033,7 @@ const CARD_DATA = [
     colors: ["G", "I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-093.png"
+    image: "images/NJ-BP01-093.webp"
   },
   {
     id: "NJ-BP01-094",
@@ -3044,7 +3044,7 @@ const CARD_DATA = [
     colors: ["G", "B", "I"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-094.png"
+    image: "images/NJ-BP01-094.webp"
   },
   {
     id: "NJ-BP01-110",
@@ -3055,7 +3055,7 @@ const CARD_DATA = [
     colors: ["G"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-110.png"
+    image: "images/NJ-BP01-110.webp"
   },
   {
     id: "NJ-BP01-111",
@@ -3066,7 +3066,7 @@ const CARD_DATA = [
     colors: ["R", "O", "G", "B", "V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-111.png"
+    image: "images/NJ-BP01-111.webp"
   },
   {
     id: "NJ-BP01-118",
@@ -3077,7 +3077,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "イベント",
-    image: "images/NJ-BP01-118.png"
+    image: "images/NJ-BP01-118.webp"
   },
   {
     id: "NJ-BP01-112",
@@ -3088,7 +3088,7 @@ const CARD_DATA = [
     colors: ["Y", "V"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-112.png"
+    image: "images/NJ-BP01-112.webp"
   },
   {
     id: "NJ-BP01-113",
@@ -3099,7 +3099,7 @@ const CARD_DATA = [
     colors: ["R", "B"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-113.png"
+    image: "images/NJ-BP01-113.webp"
   },
   {
     id: "NJ-BP01-020",
@@ -3110,7 +3110,7 @@ const CARD_DATA = [
     colors: ["R", "O", "Y", "G", "V"],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-020.png"
+    image: "images/NJ-BP01-020.webp"
   },
   {
     id: "NJ-BP01-010",
@@ -3121,7 +3121,7 @@ const CARD_DATA = [
     colors: [],
     rarity: "N",
     type: "ライバー",
-    image: "images/NJ-BP01-010.png"
+    image: "images/NJ-BP01-010.webp"
   },
   {
     id: "NJ-BP01-011",
@@ -3132,6 +3132,6 @@ const CARD_DATA = [
     colors: ["O", "G", "B", "I"],
     rarity: "R",
     type: "ライバー",
-    image: "images/NJ-BP01-011.png"
+    image: "images/NJ-BP01-011.webp"
   }
 ];
