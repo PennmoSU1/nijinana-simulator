@@ -1241,31 +1241,20 @@ body {
   will-change: transform, opacity;
 }
 
-/* ===== 開封画面限定：SR（金枠）濃厚ゴールド・ハロー＆めくり瞬間パルス ===== */
+/* ===== 開封画面限定：SR（金枠）ゴールド・ハロー＆めくり瞬間パルス ===== */
 #packView .card-face.tier-sr:not(.is-alt-art),
 #packView .card-face.is-sr:not(.is-alt-art) {
   position: relative;
-  isolation: isolate;
+  border-radius: inherit;
+  box-shadow:
+    0 0 18px rgba(255, 212, 59, 0.55),
+    0 0 32px rgba(245, 176, 39, 0.32);
 }
 
-/* 常時：ふちを囲む濃いめのぼかし光（カード一覧・モーダルには非適用） */
+/* ::before のはみ出しぼかしは黒角の原因になるため無効化 */
 #packView .card-face.tier-sr:not(.is-alt-art)::before,
 #packView .card-face.is-sr:not(.is-alt-art)::before {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(255, 224, 102, 0.55) 0%,
-    rgba(245, 176, 39, 0.42) 56%,
-    rgba(194, 120, 12, 0.16) 78%,
-    transparent 100%
-  );
-  filter: blur(22px);
-  opacity: 0.78;
+  content: none;
 }
 
 /* めくった瞬間の「一拍じんわり光る」演出 */
@@ -1276,14 +1265,4 @@ body {
 #packView .stack-card.is-revealed .card-face.is-sr:not(.is-alt-art),
 #packView .card-face.is-sr.is-reveal-pulse:not(.is-alt-art) {
   animation: srGoldPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* 背面ハローもめくり瞬間に合わせて一拍膨らませる */
-#packView .card-slot.is-revealed .card-face.tier-sr:not(.is-alt-art)::before,
-#packView .stack-card.is-revealed .card-face.tier-sr:not(.is-alt-art)::before,
-#packView .card-face.tier-sr.is-reveal-pulse:not(.is-alt-art)::before,
-#packView .card-slot.is-revealed .card-face.is-sr:not(.is-alt-art)::before,
-#packView .stack-card.is-revealed .card-face.tier-sr:not(.is-alt-art)::before,
-#packView .card-face.is-sr.is-reveal-pulse:not(.is-alt-art)::before {
-  animation: srHaloPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
