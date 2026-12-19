@@ -1242,13 +1242,15 @@ body {
 }
 
 /* ===== 開封画面限定：SR（金枠）濃厚ゴールド・ハロー＆めくり瞬間パルス ===== */
-#packView .card-face.is-sr {
+#packView .card-face.tier-sr:not(.is-alt-art),
+#packView .card-face.is-sr:not(.is-alt-art) {
   position: relative;
   isolation: isolate;
 }
 
 /* 常時：ふちを囲む濃いめのぼかし光（カード一覧・モーダルには非適用） */
-#packView .card-face.is-sr::before {
+#packView .card-face.tier-sr:not(.is-alt-art)::before,
+#packView .card-face.is-sr:not(.is-alt-art)::before {
   content: "";
   position: absolute;
   inset: -14px;
@@ -1266,67 +1268,22 @@ body {
   opacity: 0.78;
 }
 
-/* めくった瞬間の「一拍じんわり光る」演出（JS側で .is-revealed や .is-flipped 等を付与している前提） */
-#packView .card-slot.is-revealed .card-face.is-sr,
-#packView .stack-card.is-revealed .card-face.is-sr,
-#packView .card-face.is-sr.is-reveal-pulse {
+/* めくった瞬間の「一拍じんわり光る」演出 */
+#packView .card-slot.is-revealed .card-face.tier-sr:not(.is-alt-art),
+#packView .stack-card.is-revealed .card-face.tier-sr:not(.is-alt-art),
+#packView .card-face.tier-sr.is-reveal-pulse:not(.is-alt-art),
+#packView .card-slot.is-revealed .card-face.is-sr:not(.is-alt-art),
+#packView .stack-card.is-revealed .card-face.is-sr:not(.is-alt-art),
+#packView .card-face.is-sr.is-reveal-pulse:not(.is-alt-art) {
   animation: srGoldPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes srGoldPulse {
-  0% {
-    box-shadow:
-      0 0 0 rgba(255, 212, 59, 0),
-      0 0 0 rgba(245, 159, 0, 0);
-  }
-  28% {
-    box-shadow:
-      0 0 28px rgba(255, 223, 102, 0.85),
-      0 0 64px rgba(232, 152, 20, 0.55);
-  }
-  58% {
-    box-shadow:
-      0 0 18px rgba(255, 204, 51, 0.52),
-      0 0 40px rgba(212, 130, 10, 0.32);
-  }
-  82% {
-    box-shadow:
-      0 0 34px rgba(255, 232, 133, 0.9),
-      0 0 76px rgba(245, 159, 0, 0.58);
-  }
-  100% {
-    box-shadow:
-      0 0 14px rgba(255, 204, 51, 0.35),
-      0 0 28px rgba(212, 130, 10, 0.16);
-  }
-}
-
 /* 背面ハローもめくり瞬間に合わせて一拍膨らませる */
-#packView .card-slot.is-revealed .card-face.is-sr::before,
-#packView .stack-card.is-revealed .card-face.is-sr::before,
-#packView .card-face.is-sr.is-reveal-pulse::before {
+#packView .card-slot.is-revealed .card-face.tier-sr:not(.is-alt-art)::before,
+#packView .stack-card.is-revealed .card-face.tier-sr:not(.is-alt-art)::before,
+#packView .card-face.tier-sr.is-reveal-pulse:not(.is-alt-art)::before,
+#packView .card-slot.is-revealed .card-face.is-sr:not(.is-alt-art)::before,
+#packView .stack-card.is-revealed .card-face.tier-sr:not(.is-alt-art)::before,
+#packView .card-face.is-sr.is-reveal-pulse:not(.is-alt-art)::before {
   animation: srHaloPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes srHaloPulse {
-  0% {
-    transform: scale(0.96);
-    opacity: 0.55;
-  }
-  30% {
-    transform: scale(1.09);
-    opacity: 1;
-  }
-  58% {
-    transform: scale(1.02);
-    opacity: 0.72;
-  }
-  82% {
-    transform: scale(1.13);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.78;
-  }
 }
