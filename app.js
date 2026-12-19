@@ -213,8 +213,8 @@ const TIER_RANK = {
     });
   }
 
-  function triggerSrRevealPulse(cardEl) {
-    const face = cardEl?.querySelector(".card-face.is-sr");
+ function triggerSrRevealPulse(cardEl) {
+    const face = cardEl?.querySelector(".card-face.tier-sr:not(.is-alt-art)");
     if (!face) return;
     face.classList.remove("is-reveal-pulse");
     void face.offsetWidth; // アニメーション再発火用
