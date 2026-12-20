@@ -1278,72 +1278,16 @@ body {
   animation: srGoldPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ===== 高レア演出：裏向き → 約1秒震え → 反転 → 光広がり ===== */
-.stack-card .rare-flip-shell {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.stack-card .rare-flip-shell .card-face,
-.stack-card .rare-card-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* 通常時は表面がそのまま見える */
-.stack-card .rare-card-back {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  transform: rotateY(0deg);
-  display: none;
-  pointer-events: none;
-  z-index: 6;
-}
-
-.stack-card .rare-flip-shell.is-rare-shell .card-face {
-  transform: rotateY(0deg);
-}
-
-/* 高レアの回転ロック中は、最初に裏面（0deg）を正面に置く */
-.stack-card.is-rare-spin {
-  pointer-events: none;
-}
-
-.stack-card.is-rare-spin .rare-card-back {
-  display: none !important;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.stack-card.is-rare-spin .rare-card-back-inner {
-  text-align: center;
-  color: #fff3c4;
-  letter-spacing: 0.14em;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
-}
-
-.stack-card.is-rare-spin .rare-back-mark {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.stack-card.is-rare-spin .rare-back-sub {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.7rem;
-  opacity: 0.85;
-}
-
-/* 高レア：揺れなし・金/虹ぼかし縁枠＋二重衝撃波＋光粒 */
+/* ===== 高レア演出：外周ハロー＋二重衝撃波＋枠外へ散る星・光粒（A案） ===== */
 .stack-card.is-rare-spin .card-face {
   transform: none !important;
   animation: none !important;
+  border-radius: 16px;
+  overflow: visible; /* 枠外へ広がる星・光粒を切らない */
+}
+
+.stack-card.is-rare-spin .card-face img,
+.stack-card.is-rare-spin .card-meta-bar {
   border-radius: 16px;
 }
 
@@ -1358,18 +1302,18 @@ body {
 .stack-card.is-rare-spin::before {
   content: "";
   position: absolute;
-  inset: -10px;
-  border-radius: 22px;
+  inset: -14px;
+  border-radius: 24px;
   pointer-events: none;
   z-index: -1;
   background: radial-gradient(
     circle,
-    rgba(255, 224, 102, 0.75) 55%,
-    rgba(245, 159, 0, 0.35) 100%
+    rgba(255, 224, 102, 0.78) 52%,
+    rgba(245, 159, 0, 0.32) 100%
   );
   filter: blur(14px);
   opacity: 0;
-  animation: rareHaloFade 1.45s ease-out both;
+  animation: rareHaloFade 1.5s ease-out both;
 }
 
 .stack-card.is-alt-art.is-rare-spin::before {
@@ -1384,63 +1328,183 @@ body {
   filter: blur(16px);
 }
 
-/* 外側へ大きく広がる二重衝撃波リング */
+/* 外側へ広がる衝撃波リング */
 .stack-card.is-rare-spin::after {
   content: "";
   position: absolute;
-  inset: -4px;
-  border-radius: 20px;
+  inset: -6px;
+  border-radius: 22px;
   pointer-events: none;
   z-index: 8;
   border: 3px solid rgba(255, 245, 190, 0.95);
   box-shadow:
     0 0 22px rgba(255, 212, 59, 0.85),
-    inset 0 0 16px rgba(255, 255, 255, 0.65);
+    inset 0 0 14px rgba(255, 255, 255, 0.55);
   opacity: 0;
   animation: rareShockwaveOuter 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .stack-card.is-alt-art.is-rare-spin::after {
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 0 26px rgba(120, 220, 255, 0.85),
-    0 0 38px rgba(255, 120, 190, 0.65);
+    0 0 26px rgba(120, 220, 255, 0.88),
+    0 0 38px rgba(255, 120, 190, 0.68);
 }
 
-/* 中央フラッシュ＋放射状の光粒 */
+/* 中央フラッシュ（角丸内に収める） */
 .stack-card.is-rare-spin .rare-glint {
   position: absolute;
-  inset: -18%;
-  border-radius: 28px;
+  inset: 0;
+  border-radius: 16px;
   pointer-events: none;
-  z-index: 7;
+  z-index: 6;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 224, 130, 0.25) 55%,
+    transparent 78%
+  );
+  animation: rareGlintFlash 0.85s ease-out both;
+}
+
+/* 枠外へ放射状に散る星・光粒レイヤー1（内側〜中距離） */
+.stack-card.is-rare-spin .rare-star-field {
+  position: absolute;
+  inset: -42%;
+  pointer-events: none;
+  z-index: 9;
   opacity: 0;
   background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, transparent 55%),
-    radial-gradient(circle 5px at 50% 6%, #fffbe6 0%, transparent 100%),
-    radial-gradient(circle 4.5px at 88% 22%, #ffe066 0%, transparent 100%),
-    radial-gradient(circle 5px at 96% 55%, #ffffff 0%, transparent 100%),
-    radial-gradient(circle 4px at 80% 90%, #74c0fc 0%, transparent 100%),
-    radial-gradient(circle 5px at 20% 90%, #ff8cc6 0%, transparent 100%),
-    radial-gradient(circle 4.5px at 4% 55%, #ffe066 0%, transparent 100%),
-    radial-gradient(circle 5px at 12% 22%, #ffffff 0%, transparent 100%);
-  animation: rareSparksBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+    radial-gradient(circle 4.5px at 50% 14%, #fffbe6 0%, transparent 100%),
+    radial-gradient(circle 4px at 78% 20%, #ffe066 0%, transparent 100%),
+    radial-gradient(circle 5px at 90% 48%, #ffffff 0%, transparent 100%),
+    radial-gradient(circle 3.5px at 82% 78%, #74c0fc 0%, transparent 100%),
+    radial-gradient(circle 4.5px at 56% 90%, #ff8cc6 0%, transparent 100%),
+    radial-gradient(circle 4px at 24% 84%, #ffe066 0%, transparent 100%),
+    radial-gradient(circle 5px at 10% 56%, #ffffff 0%, transparent 100%),
+    radial-gradient(circle 3.5px at 22% 24%, #b197fc 0%, transparent 100%);
+  transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+  animation: rareStarsScatterA 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  will-change: transform, opacity;
+}
+
+/* 4点星（ひし形クロス光）で「星っぽさ」を足す */
+.stack-card.is-rare-spin .rare-star-field::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    conic-gradient(
+      from 0deg at 86% 24%,
+      rgba(255, 255, 255, 0.95) 0deg 10deg,
+      transparent 10deg 90deg,
+      rgba(255, 255, 255, 0.95) 90deg 100deg,
+      transparent 100deg 180deg,
+      rgba(255, 255, 255, 0.95) 180deg 190deg,
+      transparent 190deg 270deg,
+      rgba(255, 255, 255, 0.95) 270deg 280deg,
+      transparent 280deg 360deg
+    ),
+    conic-gradient(
+      from 15deg at 14% 76%,
+      rgba(255, 236, 153, 0.95) 0deg 10deg,
+      transparent 10deg 90deg,
+      rgba(255, 236, 153, 0.95) 90deg 100deg,
+      transparent 100deg 180deg,
+      rgba(255, 236, 153, 0.95) 180deg 190deg,
+      transparent 190deg 270deg,
+      rgba(255, 236, 153, 0.95) 270deg 280deg,
+      transparent 280deg 360deg
+    );
+  -webkit-mask-image:
+    radial-gradient(circle 28px at 86% 24%, #000 0%, transparent 100%),
+    radial-gradient(circle 26px at 14% 76%, #000 0%, transparent 100%);
+  mask-image:
+    radial-gradient(circle 28px at 86% 24%, #000 0%, transparent 100%),
+    radial-gradient(circle 26px at 14% 76%, #000 0%, transparent 100%);
+  animation: rareCrossSparkle 1.3s ease-out 0.12s both;
+  will-change: transform, opacity;
+}
+
+/* 外周へ遅れて飛ぶ光粒レイヤー2 */
+.stack-card.is-rare-spin .rare-star-field::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle 3px at 36% 8%, #ffffff 0%, transparent 100%),
+    radial-gradient(circle 3.5px at 95% 32%, #ffe066 0%, transparent 100%),
+    radial-gradient(circle 3px at 92% 70%, #66d9e8 0%, transparent 100%),
+    radial-gradient(circle 3.5px at 66% 97%, #ffffff 0%, transparent 100%),
+    radial-gradient(circle 3px at 12% 88%, #ffa8a8 0%, transparent 100%),
+    radial-gradient(circle 3.5px at 3% 38%, #ffe066 0%, transparent 100%);
+  transform: translate3d(0, 0, 0) scale(0.65);
+  animation: rareStarsScatterB 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  will-change: transform, opacity;
 }
 
 @keyframes rareHaloFade {
   0% { opacity: 0; transform: scale(0.94); }
-  25% { opacity: 0.95; transform: scale(1.04); }
-  100% { opacity: 0; transform: scale(1.12); }
+  25% { opacity: 0.95; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.16); }
 }
 
 @keyframes rareShockwaveOuter {
-  0% { opacity: 0.95; transform: scale(0.95); }
-  65% { opacity: 0.65; transform: scale(1.24); }
-  100% { opacity: 0; transform: scale(1.42); }
+  0% { opacity: 0.95; transform: scale(0.96); }
+  65% { opacity: 0.65; transform: scale(1.26); }
+  100% { opacity: 0; transform: scale(1.46); }
 }
 
-@keyframes rareSparksBurst {
-  0% { opacity: 0; transform: scale(0.75); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.45); }
+@keyframes rareGlintFlash {
+  0% { opacity: 0; transform: scale(0.92); }
+  30% { opacity: 0.85; transform: scale(1.03); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes rareStarsScatterA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.36) rotate(18deg);
+  }
+}
+
+@keyframes rareStarsScatterB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.65) rotate(0deg);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.32) rotate(-14deg);
+  }
+}
+
+@keyframes rareCrossSparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.18) rotate(25deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45) rotate(45deg);
+  }
 }
