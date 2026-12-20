@@ -179,7 +179,7 @@ const TIER_RANK = {
     return tier === "sr" || tier === "io" || isAltArtRarity(rarity);
   }
 
-  function triggerRareSpinLockForIndex(index, durationMs = 950) {
+  function triggerRareSpinLockForIndex(index, durationMs = 1650) {
     if (!stackDeck) return;
     const cardData = currentPack[index];
     const cardEl = stackDeck.querySelector(`.stack-card[data-index="${index}"]`);
@@ -193,16 +193,16 @@ const TIER_RANK = {
       clearRareSpinLock();
     };
 
-    const face = cardEl.querySelector(".card-face");
-    face?.addEventListener(
+    const shell = cardEl.querySelector(".rare-flip-shell");
+    shell?.addEventListener(
       "animationend",
       (e) => {
-        if (e.animationName === "rareSpinOnce") finish();
+        if (e.animationName === "rareFlipReveal") finish();
       },
       { once: true }
     );
 
-    rareSpinTimer = setTimeout(finish, durationMs + 250);
+    rareSpinTimer = setTimeout(finish, durationMs + 300);
   }
 
   function updateProgress() {
@@ -357,14 +357,29 @@ const TIER_RANK = {
         cardEl.dataset.index = index;
 
         const fallbackSrc = createFallbackImage(card);
+        const isRare = isGoldOrRainbowCard(card);
         cardEl.innerHTML = `
-          <div class="${getCardFaceClasses(card)}">
-            <span class="rare-glint" aria-hidden="true"></span>
-            <img src="${card.image}" alt="${card.name}" loading="eager" />
-            <div class="card-meta-bar">
-              <span class="card-name">${card.name}</span>
-              <span class="rarity-pill">${card.rarity}</span>
+          <div class="rare-flip-shell ${isRare ? "is-rare-shell" : ""}">
+            <div class="${getCardFaceClasses(card)}">
+              <span class="rare-glint" aria-hidden="true"></span>
+              <img src="${card.image}" alt="${card.name}" loading="eager" />
+              <div class="card-meta-bar">
+                <span class="card-name">${card.name}</span>
+                <span class="rarity-pill">${card.rarity}</span>
+              </div>
             </div>
+            ${
+              isRare
+                ? `
+              <div class="rare-card-back" aria-hidden="true">
+                <div class="rare-card-back-inner">
+                  <span class="rare-back-mark">7 COLORS</span>
+                  <span class="rare-back-sub">HIGH RARITY</span>
+                </div>
+              </div>
+            `
+                : ""
+            }
           </div>
         `;
 
