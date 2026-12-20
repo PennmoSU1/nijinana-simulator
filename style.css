@@ -1266,3 +1266,57 @@ body {
 #packView .card-face.is-sr.is-reveal-pulse:not(.is-alt-art) {
   animation: srGoldPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* 金枠・虹枠の1回転（束めくり時のみ） */
+.stack-card.is-rare-spin {
+  pointer-events: none; /* 演出中のタップ・ドラッグを遮断 */
+}
+
+.stack-card.is-rare-spin .card-face {
+  transform-style: preserve-3d;
+  animation: rareSpinOnce 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+@keyframes rareSpinOnce {
+  0% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: perspective(900px) rotateY(180deg) scale(1.05);
+  }
+  100% {
+    transform: perspective(900px) rotateY(360deg) scale(1);
+  }
+}
+
+/* 回転終盤のキラッ（既存の ::after と競合しにくいよう別要素か軽量オーバーレイで表現） */
+.stack-card.is-rare-spin .rare-glint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.78) 50%,
+    transparent 66%
+  );
+  transform: translate3d(-140%, 0, 0);
+  animation: rareGlintSweep 0.55s ease-out 0.35s both;
+}
+
+@keyframes rareGlintSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0;
+  }
+}
