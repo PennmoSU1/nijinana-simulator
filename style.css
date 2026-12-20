@@ -9,7 +9,9 @@
   --rainbow: linear-gradient(90deg, #ff5e7e, #ff9f43, #feca57, #1dd1a1, #48dbfb, #5f27cd, #ff6b81);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -183,10 +185,55 @@ body {
   gap: 8px;
 }
 
+/* TOP画面：背景7色オーロラ後光（残す要素） */
 .pack-standby {
+  position: relative;
   display: flex;
   justify-content: center;
   padding: 36px 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pack-standby::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(560px, 120vw);
+  height: min(560px, 120vw);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(255, 94, 126, 0.36) 0%, transparent 62%),
+    radial-gradient(circle at 72% 30%, rgba(72, 219, 251, 0.34) 0%, transparent 62%),
+    radial-gradient(circle at 65% 72%, rgba(95, 39, 205, 0.38) 0%, transparent 64%),
+    radial-gradient(circle at 32% 70%, rgba(254, 202, 87, 0.24) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.22) 0%, transparent 68%);
+  filter: blur(65px);
+  opacity: 0.85;
+  animation: auroraBreathe 9s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.pack-standby:has(.pack-visual.is-opening)::before {
+  opacity: 0.25;
+}
+
+@keyframes auroraBreathe {
+  0% {
+    transform: translate(-52%, -48%) scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-49%, -51%) scale(1.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-48%, -49%) scale(0.98);
+    opacity: 0.78;
+  }
 }
 
 .pack-visual {
@@ -310,114 +357,68 @@ body {
   font-size: 0.78rem;
 }
 
-/* ===== 切り取り線＆上部が跳ねる演出 ===== */
-.pack-visual.is-opening .pack-tear-line {
-  animation: packTearLineSweep 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.pack-visual.is-opening .pack-top {
-  transform-origin: right bottom;
-  animation: packTopRipOff 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s forwards;
-  will-change: transform, opacity;
-}
-
-@keyframes packTearLineSweep {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  35% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes packTopRipOff {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  35% {
-    opacity: 1;
-    transform: translate3d(18px, -18px, 0) rotate(14deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(95px, -110px, 0) rotate(32deg);
-  }
-}
-
-/* ===== 封切り閃光（切り取り維持・範囲縮小＆角丸で馴染ませる） ===== */
+/* ===== 封切り閃光（控えめ・角丸で馴染ませる） ===== */
 .pack-flash {
   position: absolute;
-  inset: -2%;
+  inset: -4px;
   border-radius: 18px;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(255, 255, 255, 0.15) 65%,
-    transparent 100%
-  );
-  box-shadow: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(130, 190, 255, 0.35) 65%, transparent 100%);
   opacity: 0;
   pointer-events: none;
   z-index: 5;
-  transform: translate3d(0, 0, 0);
   will-change: opacity;
 }
 
 .pack-visual.flash-sdr .pack-flash {
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(103, 232, 249, 0.55) 0%,
-    rgba(167, 139, 250, 0.22) 68%,
-    transparent 100%
-  );
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.85) 0%, rgba(99, 179, 237, 0.45) 65%, transparent 100%);
 }
 
 .pack-visual.flash-sr .pack-flash {
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(255, 236, 153, 0.62) 0%,
-    rgba(245, 159, 0, 0.24) 68%,
-    transparent 100%
-  );
+  background: radial-gradient(circle, rgba(255, 250, 214, 0.9) 0%, rgba(255, 212, 59, 0.48) 65%, transparent 100%);
 }
 
 .pack-visual.flash-io .pack-flash {
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(255, 110, 180, 0.22) 55%,
-    rgba(72, 219, 251, 0.22) 78%,
-    transparent 100%
-  );
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 110, 180, 0.32) 55%, rgba(72, 219, 251, 0.32) 80%, transparent 100%);
 }
 
-.pack-visual.flash-alt-art .pack-flash {
-  inset: -2%;
-  border-radius: 18px;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
+/* ===== 開封アニメーション発火時 ===== */
+.pack-visual.is-opening .pack-tear-line {
+  animation: tearLineFlash 0.32s ease-out forwards;
+}
+
+.pack-visual.is-opening .pack-top {
+  animation: tearTopOff 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.pack-visual.is-opening .pack-body {
+  animation: packBodyPop 0.35s ease-out 0.24s forwards;
 }
 
 .pack-visual.is-opening .pack-flash {
-  animation: packScreenFlashFade 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: packFlashBurst 0.45s ease-out 0.18s forwards;
 }
 
-@keyframes packScreenFlashFade {
+@keyframes tearLineFlash {
+  0% { opacity: 1; transform: scaleX(0); }
+  70% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes tearTopOff {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(90px, -45px) rotate(22deg); opacity: 0; }
+}
+
+@keyframes packBodyPop {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0; }
+}
+
+@keyframes packFlashBurst {
   0% { opacity: 0; }
-  25% { opacity: 0.72; }
+  35% { opacity: 0.85; }
   100% { opacity: 0; }
-}
-
-/* 開封中は背面オーロラの負荷を切る */
-.pack-standby:has(.pack-visual.is-opening)::before {
-  animation: none;
-  opacity: 0;
 }
 
 /* カード9枚がまとめて軽快に出現する演出 */
@@ -428,18 +429,11 @@ body {
 }
 
 @keyframes cardDealIn {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 /* ===== 9枚グリッド（PC: 5 + 4 の2段 / スマホ: 3×3） ===== */
-/* PCでは10列グリッドを使い、上段5枚(各2列)・下段4枚(2列目〜9列目に各2列)で中央揃えの5+4配置を実現 */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
@@ -484,7 +478,6 @@ body {
   transition: transform 0.28s ease, opacity 0.22s ease;
 }
 
-/* 裏面 */
 .card-back {
   background: radial-gradient(circle at 30% 25%, #2b3550, #141824);
   border: 1px solid #3c486b;
@@ -515,7 +508,6 @@ body {
   color: var(--text-muted);
 }
 
-/* めくり済み状態 */
 .pack-slot.is-flipped .card-back {
   opacity: 0;
   transform: scale(0.92);
@@ -528,7 +520,6 @@ body {
   pointer-events: none;
 }
 
-/* 表面 */
 .card-face {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -543,14 +534,11 @@ body {
   display: block;
 }
 
-/* 横型（CH / チャンネル）カード専用 */
 .card-face.is-horizontal {
-  background: #0b0e14; /* 上下余白の背景色（必要なら調整） */
+  background: #0b0e14;
 }
 
 .card-face.is-horizontal img {
-  width: 100%;
-  height: 100%;
   object-fit: contain;
 }
 
@@ -594,26 +582,22 @@ body {
   z-index: 2;
 }
 
-/* R / CH（既存の控えめな光彩を維持） */
 .rarity-R,
 .rarity-CH {
   border-color: rgba(116, 185, 255, 0.65);
   box-shadow: 0 0 12px rgba(116, 185, 255, 0.22);
 }
 
-/* SDR（シアン〜パープル系） */
 .tier-sdr {
   border: 1.5px solid #63b3ed;
   box-shadow: 0 0 15px rgba(99, 179, 237, 0.35), 0 0 24px rgba(139, 92, 246, 0.22);
 }
 
-/* SR（ゴールド系） */
 .tier-sr {
   border: 1.5px solid #ffd43b;
   box-shadow: 0 0 17px rgba(255, 212, 59, 0.42);
 }
 
-/* IO（7色虹枠＋強い光沢） */
 .tier-io {
   border: 2px solid transparent;
   background-image: linear-gradient(var(--surface-2), var(--surface-2)), var(--rainbow);
@@ -622,7 +606,6 @@ body {
   box-shadow: 0 0 22px rgba(130, 170, 255, 0.55), 0 0 32px rgba(255, 110, 180, 0.28);
 }
 
-/* 光沢レイヤー（::after を統一して二重上書き・四角い区切りを防止） */
 .tier-sdr::after,
 .tier-sr::after,
 .tier-io::after,
@@ -672,7 +655,6 @@ body {
   animation: foilSweep 3.0s infinite ease-in-out;
 }
 
-/* パラレル（★ / ★★）：通常レアより少し強めのホロ光沢に上書き */
 .is-parallel::after {
   background-image: linear-gradient(
     120deg,
@@ -685,7 +667,6 @@ body {
   animation: foilSweep 3.2s infinite ease-in-out;
 }
 
-/* パラレル時の格別強調 */
 .tier-sdr.is-parallel {
   box-shadow: 0 0 18px rgba(103, 232, 249, 0.48), 0 0 28px rgba(167, 139, 250, 0.38);
 }
@@ -704,27 +685,10 @@ body {
 }
 
 @keyframes foilSweep {
-  0% {
-    background-position: 120% 120%;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  65% {
-    background-position: -20% -20%;
-    opacity: 1;
-  }
-  75%,
-  100% {
-    background-position: -20% -20%;
-    opacity: 0;
-  }
-}
-
-@keyframes holoShift {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
+  0% { background-position: 120% 120%; opacity: 0; }
+  15% { opacity: 1; }
+  65% { background-position: -20% -20%; opacity: 1; }
+  75%, 100% { background-position: -20% -20%; opacity: 0; }
 }
 
 /* ===== カード一覧画面 ===== */
@@ -799,23 +763,17 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
-}
-
-@media (max-width: 600px) {
   .header-inner {
     padding: 10px 12px;
     gap: 8px;
   }
-
   .site-title {
     font-size: 0.88rem;
     line-height: 1.25;
   }
-
   .tab-nav {
     gap: 6px;
   }
-
   .tab-btn {
     padding: 6px 10px;
     font-size: 0.78rem;
@@ -925,7 +883,6 @@ body {
   white-space: nowrap;
 }
 
-/* カード一覧下のシェアボタンエリア */
 .pack-share-wrap {
   margin-top: 24px;
   display: flex;
@@ -974,16 +931,18 @@ body {
   .pack-standby {
     padding: 16px 0 24px;
   }
-
   .pack-visual {
     width: min(185px, 50vw);
   }
 }
 
-
+/* ===== 絵柄違い演出 ===== */
+.pack-visual.flash-alt-art .pack-flash {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 160, 220, 0.35) 55%, rgba(100, 225, 255, 0.35) 82%, transparent 100%);
+}
 
 .pack-visual.is-opening.flash-alt-art {
-  animation: altArtPackShake 0.28s ease-in-out 0.08s;
+  animation: altArtPackShake 0.26s ease-in-out 0.08s;
 }
 
 @keyframes altArtPackShake {
@@ -993,51 +952,17 @@ body {
   75% { transform: translateX(-3px) rotate(-0.6deg); }
 }
 
-/* ===== ② めくり前：裏面（.card-back）のオーロラ予兆 ===== */
 .pack-slot.is-alt-art:not(.is-flipped) .card-back {
   border-color: rgba(255, 235, 160, 0.85);
-  box-shadow:
-    0 0 14px rgba(120, 210, 255, 0.45),
-    0 0 24px rgba(255, 120, 190, 0.35);
+  box-shadow: 0 0 14px rgba(120, 210, 255, 0.45), 0 0 24px rgba(255, 120, 190, 0.35);
   animation: altBackPulse 2s ease-in-out infinite;
 }
 
-.pack-slot.is-alt-art:not(.is-flipped) .card-back::after {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  background: linear-gradient(
-    115deg,
-    transparent 42%,
-    rgba(255, 255, 255, 0.22) 48%,
-    rgba(255, 160, 220, 0.22) 52%,
-    transparent 58%
-  );
-  transform: translateX(-35%) rotate(12deg);
-  animation: altBackSweep 3.2s ease-in-out infinite;
-  pointer-events: none;
-}
-
 @keyframes altBackPulse {
-  0%, 100% {
-    box-shadow:
-      0 0 12px rgba(120, 210, 255, 0.4),
-      0 0 20px rgba(255, 120, 190, 0.28);
-  }
-  50% {
-    box-shadow:
-      0 0 20px rgba(120, 230, 255, 0.72),
-      0 0 32px rgba(255, 140, 210, 0.55);
-  }
+  0%, 100% { box-shadow: 0 0 12px rgba(120, 210, 255, 0.4), 0 0 20px rgba(255, 120, 190, 0.28); }
+  50% { box-shadow: 0 0 20px rgba(120, 230, 255, 0.72), 0 0 32px rgba(255, 140, 210, 0.55); }
 }
 
-@keyframes altBackSweep {
-  0%, 70% { transform: translateX(-45%) rotate(12deg); opacity: 0; }
-  82% { opacity: 1; }
-  100% { transform: translateX(45%) rotate(12deg); opacity: 0; }
-}
-
-/* めくり瞬間のタメ＆スパークル */
 .pack-slot.is-alt-art.is-flipped .card-slot-inner {
   animation: altFlipPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1048,31 +973,17 @@ body {
   100% { transform: scale(1); }
 }
 
-/* ===== ③ めくり後：表面（.card-face）＆バッジの別格演出 ===== */
 .card-face.is-alt-art {
   border-width: 2px;
   border-color: transparent;
-  background-image:
-    linear-gradient(var(--surface-2), var(--surface-2)),
-    var(--rainbow);
+  background-image: linear-gradient(var(--surface-2), var(--surface-2)), var(--rainbow);
   background-origin: border-box;
   background-clip: padding-box, border-box;
-  box-shadow:
-    0 0 20px rgba(255, 225, 120, 0.55),
-    0 0 32px rgba(120, 200, 255, 0.42),
-    0 0 42px rgba(255, 110, 180, 0.32);
+  box-shadow: 0 0 20px rgba(255, 225, 120, 0.55), 0 0 32px rgba(120, 200, 255, 0.42), 0 0 42px rgba(255, 110, 180, 0.32);
 }
 
-/* 斜め縞をなくし、光沢スイープのみ残す */
 .card-face.is-alt-art::after {
-  background-image: linear-gradient(
-    115deg,
-    transparent 28%,
-    rgba(255, 120, 180, 0.38) 42%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(100, 225, 255, 0.38) 58%,
-    transparent 72%
-  );
+  background-image: linear-gradient(115deg, transparent 28%, rgba(255, 120, 180, 0.38) 42%, rgba(255, 255, 255, 0.72) 50%, rgba(100, 225, 255, 0.38) 58%, transparent 72%);
   background-size: 260% 260%;
   background-repeat: no-repeat;
   mix-blend-mode: screen;
@@ -1086,16 +997,12 @@ body {
   100% { background-position: -30% -30%; }
 }
 
-/* 横型（CH★★）の余白にもオーロラ感を少し乗せる */
 .card-face.is-horizontal.is-alt-art {
-  background-image:
-    linear-gradient(180deg, rgba(80, 140, 255, 0.22), #0b0e14 22%, #0b0e14 78%, rgba(255, 120, 190, 0.22)),
-    var(--rainbow);
+  background-image: linear-gradient(180deg, rgba(80, 140, 255, 0.22), #0b0e14 22%, #0b0e14 78%, rgba(255, 120, 190, 0.22)), var(--rainbow);
   background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
 }
 
-/* 絵柄違いカードのレアリティバッジを特別装飾 */
 .card-face.is-alt-art .rarity-pill {
   background: var(--rainbow);
   color: #0b0e14;
@@ -1110,24 +1017,16 @@ body {
   }
 
   .pack-visual:not(.is-opening) {
-    transform:
-      perspective(1100px)
-      rotateX(var(--tilt-x, 0deg))
-      rotateY(var(--tilt-y, 0deg));
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     transition: transform 0.16s ease-out;
   }
 
   .pack-visual:hover:not(.is-opening) {
-    transform:
-      perspective(1100px)
-      rotateX(var(--tilt-x, -3deg))
-      rotateY(var(--tilt-y, 4deg))
-      translateY(-4px)
-      scale(1.02);
+    transform: perspective(1100px) rotateX(var(--tilt-x, -3deg)) rotateY(var(--tilt-y, 4deg)) translateY(-4px) scale(1.02);
   }
 }
 
-/* ===== 1枚ずつめくるカード束ステージ（指追従ドラッグ対応） ===== */
+/* ===== 1枚ずつめくるカード束ステージ ===== */
 .pack-stack-stage {
   display: flex;
   flex-direction: column;
@@ -1148,13 +1047,10 @@ body {
 .stack-card {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
-  overflow: hidden;
+  border-radius: 14px;
   cursor: grab;
   transform-origin: center 80%;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.26s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
   will-change: transform, opacity;
 }
 
@@ -1166,18 +1062,12 @@ body {
   transition: none !important;
 }
 
-/* 後ろに重なるカード（影をかけず操作も邪魔しない） */
 .stack-card.is-under {
   pointer-events: none;
-  filter: none !important;
 }
 
-/* 絵柄違い（CH★★ / SR★★ / IO / IO★）は束の中でも縁が光る */
 .stack-card.is-alt-art .card-face {
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(255, 225, 120, 0.65),
-    0 0 38px rgba(255, 110, 180, 0.42);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 225, 120, 0.65), 0 0 38px rgba(255, 110, 180, 0.42);
 }
 
 .stack-card .card-face {
@@ -1196,14 +1086,12 @@ body {
   padding: 3px 8px;
 }
 
-/* 左へ送り出すアニメーション */
 .stack-card.is-dismissed-left {
   transform: translate3d(-140%, -6%, 0) rotate(-16deg) scale(0.95) !important;
   opacity: 0 !important;
   pointer-events: none;
 }
 
-/* 右へ送り出すアニメーション */
 .stack-card.is-dismissed-right {
   transform: translate3d(140%, -6%, 0) rotate(16deg) scale(0.95) !important;
   opacity: 0 !important;
@@ -1219,178 +1107,5 @@ body {
 @media (max-width: 768px) {
   .stack-deck {
     width: min(245px, 68vw);
-  }
-}
-
-
-/* ===== TOP画面：完全ぼかし7色オーロラ後光（スマホでも切れにくく調整） ===== */
-.pack-standby {
-  position: relative;
-  overflow: visible; /* 枠外へのぼかし切れを防止 */
-  isolation: isolate;
-  padding: 48px 0; /* 上下の余白を少し広げて縦方向の切れを緩和 */
-}
-
-.pack-standby::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(460px, 86vw);
-  height: min(460px, 86vw);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: -1;
-
-  /* 端に向かって早めに透明へ溶かす（blurで外へはみ出しにくくする） */
-  background:
-    radial-gradient(circle at 28% 35%, rgba(255, 94, 126, 0.34) 0%, transparent 52%),
-    radial-gradient(circle at 72% 30%, rgba(72, 219, 251, 0.32) 0%, transparent 52%),
-    radial-gradient(circle at 65% 72%, rgba(95, 39, 205, 0.36) 0%, transparent 54%),
-    radial-gradient(circle at 32% 70%, rgba(254, 202, 87, 0.22) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.20) 0%, transparent 58%);
-
-  filter: blur(54px);
-  opacity: 0.85;
-  animation: auroraBreathe 9s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-/* ===== 開封画面限定：SR（金枠）ゴールド・ハロー＆めくり瞬間パルス ===== */
-#packView .card-face.tier-sr:not(.is-alt-art),
-#packView .card-face.is-sr:not(.is-alt-art) {
-  position: relative;
-  border-radius: inherit;
-  box-shadow:
-    0 0 18px rgba(255, 212, 59, 0.55),
-    0 0 32px rgba(245, 176, 39, 0.32);
-}
-
-/* ::before のはみ出しぼかしは黒角の原因になるため無効化 */
-#packView .card-face.tier-sr:not(.is-alt-art)::before,
-#packView .card-face.is-sr:not(.is-alt-art)::before {
-  content: none;
-}
-
-/* めくった瞬間の「一拍じんわり光る」演出 */
-#packView .card-slot.is-revealed .card-face.tier-sr:not(.is-alt-art),
-#packView .stack-card.is-revealed .card-face.tier-sr:not(.is-alt-art),
-#packView .card-face.tier-sr.is-reveal-pulse:not(.is-alt-art),
-#packView .card-slot.is-revealed .card-face.is-sr:not(.is-alt-art),
-#packView .stack-card.is-revealed .card-face.is-sr:not(.is-alt-art),
-#packView .card-face.is-sr.is-reveal-pulse:not(.is-alt-art) {
-  animation: srGoldPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* ===== 高レア演出：揺れなし・金/虹ぼかし縁枠＋衝撃波（安定版） ===== */
-.stack-card.is-rare-spin .card-face {
-  transform: none !important;
-  animation: none !important;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.stack-card.is-rare-spin .rare-flip-shell {
-  transform: none !important;
-  animation: none !important;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.stack-card.is-rare-spin::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 20px;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(
-    circle,
-    rgba(255, 224, 102, 0.72) 55%,
-    rgba(245, 159, 0, 0.28) 100%
-  );
-  filter: blur(12px);
-  opacity: 0;
-  animation: rareHaloFade 1.4s ease-out both;
-}
-
-.stack-card.is-alt-art.is-rare-spin::before {
-  background: conic-gradient(
-    from 0deg,
-    rgba(255, 94, 126, 0.8),
-    rgba(254, 202, 87, 0.8),
-    rgba(72, 219, 251, 0.8),
-    rgba(167, 139, 250, 0.8),
-    rgba(255, 94, 126, 0.8)
-  );
-  filter: blur(14px);
-}
-
-.stack-card.is-rare-spin::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 19px;
-  pointer-events: none;
-  z-index: 8;
-  border: 2.5px solid rgba(255, 245, 190, 0.92);
-  box-shadow: 0 0 18px rgba(255, 212, 59, 0.75);
-  opacity: 0;
-  animation: rareShockwaveOuter 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.stack-card.is-alt-art.is-rare-spin::after {
-  border-color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 22px rgba(120, 220, 255, 0.75);
-}
-
-.stack-card.is-rare-spin .rare-glint {
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  pointer-events: none;
-  z-index: 6;
-  opacity: 0;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 224, 130, 0.25) 55%,
-    transparent 78%
-  );
-  animation: rareShockwaveRing 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes rareHaloFade {
-  0% { opacity: 0; transform: scale(0.95); }
-  25% { opacity: 0.9; transform: scale(1.03); }
-  100% { opacity: 0; transform: scale(1.1); }
-}
-
-@keyframes rareShockwaveOuter {
-  0% { opacity: 0.9; transform: scale(0.96); }
-  65% { opacity: 0.55; transform: scale(1.18); }
-  100% { opacity: 0; transform: scale(1.3); }
-}
-
-@keyframes rareShockwaveRing {
-  0% { opacity: 0.85; transform: scale(0.94); }
-  100% { opacity: 0; transform: scale(1.12); }
-}
-
-@keyframes srGoldPulse {
-  0% {
-    box-shadow:
-      0 0 18px rgba(255, 212, 59, 0.55),
-      0 0 32px rgba(245, 176, 39, 0.32);
-  }
-  45% {
-    box-shadow:
-      0 0 28px rgba(255, 224, 102, 0.9),
-      0 0 48px rgba(245, 159, 0, 0.55);
-  }
-  100% {
-    box-shadow:
-      0 0 18px rgba(255, 212, 59, 0.55),
-      0 0 32px rgba(245, 176, 39, 0.32);
   }
 }
