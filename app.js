@@ -202,7 +202,7 @@ const TIER_RANK = {
       { once: true }
     );
 
-    rareSpinTimer = setTimeout(finish, 1200);
+    rareSpinTimer = setTimeout(finish, 1600);
   }
 
   function updateProgress() {
