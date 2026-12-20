@@ -1,12 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
- // タブ切り替え
+  // タブ切り替え
   const tabBtns = document.querySelectorAll(".tab-btn");
   const views = document.querySelectorAll(".view-section");
 
- function resetToPackStandby() {
-    clearRareSpinLock();
+  const dismissedStackIndices = new Set();
+
+  function resetToPackStandby() {
     dismissedStackIndices.clear();
     isOpening = false;
+    pendingPack = null;
     currentPack = [];
     flippedCount = 0;
     currentStackIndex = 0;
@@ -35,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
       tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       views.forEach((v) => v.classList.toggle("is-active", v.id === targetId));
 
-      // ① 「パック開封」タブを押したときは未剥きのパック画面に戻す
       if (targetId === "packView") {
         resetToPackStandby();
       }
@@ -43,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // パック開封要素
-const packStandby = document.getElementById("packStandby");
+  const packStandby = document.getElementById("packStandby");
   const packStackStage = document.getElementById("packStackStage");
   const stackDeck = document.getElementById("stackDeck");
   const packVisualBtn = document.getElementById("packVisualBtn");
@@ -59,24 +60,9 @@ const packStandby = document.getElementById("packStandby");
   let currentStackIndex = 0;
   let isStackAnimating = false;
   let isOpening = false;
-  let isRevealLocked = false;
-  let rareSpinTimer = null;
-
-  function clearRareSpinLock() {
-    if (rareSpinTimer) {
-      clearTimeout(rareSpinTimer);
-      rareSpinTimer = null;
-    }
-    isRevealLocked = false;
-   stackDeck?.querySelectorAll(".stack-card.is-rare-spin").forEach((el) => {
-      el.classList.remove("is-rare-spin");
-    });
-  }
-  const dismissedStackIndices = new Set();
   let pendingPack = null;
 
-  // 色に応じた仮カード画像（SVG Data URI）を生成（PNG未配置時のフォールバック用）
-const COLOR_MAP = {
+  const COLOR_MAP = {
     "R": "#e03131",
     "O": "#f76707",
     "Y": "#f59f00",
@@ -112,17 +98,17 @@ const COLOR_MAP = {
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
- const ALT_ART_RARITIES = new Set(["CH★★", "SR★★", "IO", "IO★"]);
+  const ALT_ART_RARITIES = new Set(["CH★★", "SR★★", "IO", "IO★"]);
 
-function isAltArtRarity(rarity = "") {
-  return ALT_ART_RARITIES.has(rarity);
-}
+  function isAltArtRarity(rarity = "") {
+    return ALT_ART_RARITIES.has(rarity);
+  }
 
-function hasAltArtCard(cards = []) {
-  return cards.some((card) => isAltArtRarity(card.rarity || ""));
-}
+  function hasAltArtCard(cards = []) {
+    return cards.some((card) => isAltArtRarity(card.rarity || ""));
+  }
 
-const TIER_RANK = {
+  const TIER_RANK = {
     none: 0,
     sdr: 1,
     sr: 2,
@@ -174,38 +160,6 @@ const TIER_RANK = {
     return classes.join(" ");
   }
 
-  function isGoldOrRainbowCard(card) {
-    const rarity = card?.rarity || "";
-    const { tier } = getRarityTierInfo(rarity);
-    return tier === "sr" || tier === "io" || isAltArtRarity(rarity);
-  }
-
-  function triggerRareSpinLockForIndex(index, durationMs = 1650) {
-    if (!stackDeck) return;
-    const cardData = currentPack[index];
-    const cardEl = stackDeck.querySelector(`.stack-card[data-index="${index}"]`);
-    if (!cardData || !cardEl || !isGoldOrRainbowCard(cardData)) return;
-
-    clearRareSpinLock();
-    isRevealLocked = true;
-    cardEl.classList.add("is-rare-spin");
-
-    const finish = () => {
-      clearRareSpinLock();
-    };
-
-    const glint = cardEl.querySelector(".rare-glint");
-    glint?.addEventListener(
-      "animationend",
-      (e) => {
-        if (e.animationName === "rareShockwaveRing") finish();
-      },
-      { once: true }
-    );
-
-    rareSpinTimer = setTimeout(finish, 1600);
-  }
-
   function updateProgress() {
     openProgress.textContent = `${flippedCount} / 9 枚開封済み`;
     openAllBtn.disabled = currentPack.length === 0 || flippedCount >= 9;
@@ -214,19 +168,18 @@ const TIER_RANK = {
     }
   }
 
-
   function clearFlashClasses() {
     packVisualBtn.classList.remove("flash-sdr", "flash-sr", "flash-io", "flash-alt-art");
   }
 
- function showResultGrid() {
+  function showResultGrid() {
     if (packStackStage) packStackStage.classList.add("is-hidden");
     cardGrid.classList.remove("is-hidden");
     if (packShareWrap) packShareWrap.classList.remove("is-hidden");
     updateProgress();
   }
 
- function updateStackVisuals(dragProgress = 0) {
+  function updateStackVisuals(dragProgress = 0) {
     if (!stackDeck) return;
     const cards = stackDeck.querySelectorAll(".stack-card");
     const clampedProgress = Math.min(1, Math.max(0, dragProgress));
@@ -248,24 +201,14 @@ const TIER_RANK = {
           el.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
         }
       } else {
-        // ドラッグ中は次のカードが少しずつ手前・中央へ繰り上がってくる
         const effectiveDepth = Math.max(0, Math.min(offset, 3) - clampedProgress);
         const yOffset = effectiveDepth * 8;
         const scale = 1 - effectiveDepth * 0.035;
         el.style.zIndex = 30 - offset;
-        el.style.filter = "none";
         el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = offset <= 3 ? "1" : "0";
       }
     });
-  }
-
- function triggerSrRevealPulse(cardEl) {
-    const face = cardEl?.querySelector(".card-face.tier-sr:not(.is-alt-art)");
-    if (!face) return;
-    face.classList.remove("is-reveal-pulse");
-    void face.offsetWidth; // アニメーション再発火用
-    face.classList.add("is-reveal-pulse");
   }
 
   function advanceStackCard(direction = -1) {
@@ -278,9 +221,7 @@ const TIER_RANK = {
     dismissedStackIndices.add(currentStackIndex);
     isStackAnimating = true;
     activeCard.classList.remove("is-dragging");
-    activeCard.classList.add("is-revealed");
     activeCard.classList.add(direction >= 0 ? "is-dismissed-right" : "is-dismissed-left");
-    triggerSrRevealPulse(activeCard);
 
     flippedCount = Math.min(9, currentStackIndex + 1);
     currentStackIndex += 1;
@@ -293,11 +234,9 @@ const TIER_RANK = {
 
       if (currentStackIndex >= currentPack.length) {
         dismissedStackIndices.clear();
-        clearRareSpinLock();
         showResultGrid();
       } else {
         updateStackVisuals(0);
-        triggerRareSpinLockForIndex(currentStackIndex);
       }
     }, 320);
   }
@@ -335,8 +274,6 @@ const TIER_RANK = {
     });
   }
 
- 
- // 実際の9枚生成・束ステージ描画処理（演出完了後に呼ばれる）
   function renderNewPackCards(preDrawnPack = null) {
     currentPack = preDrawnPack || drawOnePack(CARD_DATA);
     pendingPack = null;
@@ -363,29 +300,13 @@ const TIER_RANK = {
         cardEl.dataset.index = index;
 
         const fallbackSrc = createFallbackImage(card);
-        const isRare = isGoldOrRainbowCard(card);
         cardEl.innerHTML = `
-          <div class="rare-flip-shell ${isRare ? "is-rare-shell" : ""}">
-            <div class="${getCardFaceClasses(card)}">
-              <span class="rare-glint" aria-hidden="true"></span>
-              <img src="${card.image}" alt="${card.name}" loading="eager" />
-              <div class="card-meta-bar">
-                <span class="card-name">${card.name}</span>
-                <span class="rarity-pill">${card.rarity}</span>
-              </div>
+          <div class="${getCardFaceClasses(card)}">
+            <img src="${card.image}" alt="${card.name}" loading="eager" />
+            <div class="card-meta-bar">
+              <span class="card-name">${card.name}</span>
+              <span class="rarity-pill">${card.rarity}</span>
             </div>
-            ${
-              isRare
-                ? `
-              <div class="rare-card-back" aria-hidden="true">
-                <div class="rare-card-back-inner">
-                  <span class="rare-back-mark">7 COLORS</span>
-                  <span class="rare-back-sub">HIGH RARITY</span>
-                </div>
-              </div>
-            `
-                : ""
-            }
           </div>
         `;
 
@@ -398,18 +319,16 @@ const TIER_RANK = {
         stackDeck.appendChild(cardEl);
       });
 
-     updateStackVisuals();
+      updateStackVisuals();
       packStackStage.classList.remove("is-hidden");
-      triggerRareSpinLockForIndex(0);
     } else {
       showResultGrid();
     }
-   
+
     updateProgress();
     isOpening = false;
   }
 
-  // パック封切り演出を挟んで開封する関数
   function startNewPack() {
     if (isOpening) return;
     isOpening = true;
@@ -419,13 +338,12 @@ const TIER_RANK = {
     const hasAltArt = hasAltArtCard(pendingPack);
 
     cardGrid.classList.add("is-hidden");
-   if (packShareWrap) packShareWrap.classList.add("is-hidden");
+    if (packShareWrap) packShareWrap.classList.add("is-hidden");
     packStandby.classList.remove("is-hidden");
     openAllBtn.disabled = true;
     if (shareTweetBtn) shareTweetBtn.disabled = true;
     openProgress.textContent = "開封中...";
 
-// 封切り閃光の色をパック内の最高レア（IO > SR > SDR）＋絵柄違い有無に連動
     packVisualBtn.classList.remove("is-opening");
     clearFlashClasses();
     if (highlightTier !== "none") {
@@ -440,10 +358,9 @@ const TIER_RANK = {
     const packToShow = pendingPack;
     setTimeout(() => {
       renderNewPackCards(packToShow);
-    }, 580);
+    }, 680);
   }
 
-  // パックのスワイプ（横なぞり）でも開封できるようにする
   let pointerStartX = null;
   let swipeTriggered = false;
 
@@ -466,10 +383,8 @@ const TIER_RANK = {
     pointerStartX = null;
   });
 
-  // 「新しいパックを剥く」を押したときは自動開封せず、待機パック画面に戻してタップ待ちにする
   drawPackBtn.addEventListener("click", resetToPackStandby);
 
-  // パック本体（タップ / キー操作）で剥く
   packVisualBtn.addEventListener("click", () => {
     if (swipeTriggered) {
       swipeTriggered = false;
@@ -484,11 +399,10 @@ const TIER_RANK = {
       startNewPack();
     }
   });
-  
-  // 「すべてめくる」押下時は束演出をスキップして一気に9枚グリッド（リザルト）へ
+
   openAllBtn.addEventListener("click", () => {
     if (!currentPack.length) return;
-    clearRareSpinLock();
+    dismissedStackIndices.clear();
     isStackAnimating = false;
     currentStackIndex = currentPack.length;
     flippedCount = currentPack.length;
@@ -496,15 +410,14 @@ const TIER_RANK = {
     showResultGrid();
   });
 
-// 束の指追従ドラッグ＆タップで1枚ずつ送る
   let stackStartX = null;
   let stackStartY = null;
   let stackDeltaX = 0;
   let isDraggingStackCard = false;
 
   if (stackDeck) {
-   stackDeck.addEventListener("pointerdown", (e) => {
-      if (isStackAnimating || isRevealLocked) return;
+    stackDeck.addEventListener("pointerdown", (e) => {
+      if (isStackAnimating) return;
       const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
       if (!activeCard) return;
 
@@ -517,7 +430,7 @@ const TIER_RANK = {
     });
 
     stackDeck.addEventListener("pointermove", (e) => {
-      if (stackStartX === null || isStackAnimating || isRevealLocked) return;
+      if (stackStartX === null || isStackAnimating) return;
       const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
       if (!activeCard) return;
 
@@ -551,22 +464,19 @@ const TIER_RANK = {
       stackDeltaX = 0;
       isDraggingStackCard = false;
 
-      if (!activeCard || isStackAnimating || isRevealLocked) return;
+      if (!activeCard || isStackAnimating) return;
       activeCard.classList.remove("is-dragging");
 
-      // 75px以上動かしたらその方向へ送り出す
       if (Math.abs(dx) >= 75) {
         advanceStackCard(dx >= 0 ? 1 : -1);
         return;
       }
 
-      // ほとんど動かしていないタップの場合は左へ送る（少し溜めを作って見やすくする）
       if (!wasDragging || Math.abs(dx) < 12) {
         advanceStackCard(-1);
         return;
       }
 
-      // 少し動かしたけどしきい値に届かなかった場合は元の位置へ戻す
       activeCard.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
       updateStackVisuals(0);
     };
@@ -575,9 +485,8 @@ const TIER_RANK = {
     stackDeck.addEventListener("pointercancel", finishStackPointer);
   }
 
- // 3D風パックのポインター傾き演出（PCのマウス操作のみ）
   packVisualBtn.addEventListener("pointermove", (e) => {
-    if (isOpening || e.pointerType !== "mouse") return;
+    if (isOpening) return;
     const rect = packVisualBtn.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -590,7 +499,6 @@ const TIER_RANK = {
     packVisualBtn.style.setProperty("--tilt-y", "0deg");
   });
 
-  // レア度ランク（N / C < R < CH < SDR < SR < IO、★付きはベースと同ランク扱い）
   function getRarityRank(rarity = "") {
     const base = rarity.replace(/★+$/, "");
     const rankMap = {
@@ -635,7 +543,7 @@ const TIER_RANK = {
     });
   }
 
-// ==================== カード一覧＆フィルター ====================
+  // ==================== カード一覧＆フィルター ====================
   const filterKeyword = document.getElementById("filterKeyword");
   const filterSet = document.getElementById("filterSet");
   const filterClass = document.getElementById("filterClass");
@@ -647,7 +555,7 @@ const TIER_RANK = {
   const catalogGrid = document.getElementById("catalogGrid");
   const loadMoreCatalogBtn = document.getElementById("loadMoreCatalogBtn");
 
-  const CATALOG_PAGE_SIZE = 36; // 1回に表示・追加する件数
+  const CATALOG_PAGE_SIZE = 36;
   let visibleCatalogCount = CATALOG_PAGE_SIZE;
   let currentFilteredCards = [];
 
@@ -764,7 +672,6 @@ const TIER_RANK = {
     renderCatalog({ resetCount: true });
   });
 
-  // 初期描画
   renderCatalog({ resetCount: true });
 
   // ==================== カード詳細拡大モーダル ====================
@@ -819,7 +726,6 @@ const TIER_RANK = {
     }
   });
 
-  // 開封済みカードをクリックしたら拡大表示（1回目のクリックはめくる処理）
   cardGrid.addEventListener("click", (e) => {
     const slot = e.target.closest(".pack-slot");
     if (!slot || !slot.classList.contains("is-flipped")) return;
@@ -827,10 +733,7 @@ const TIER_RANK = {
     if (!Number.isNaN(idx) && currentPack[idx]) {
       openCardModal(currentPack[idx]);
     }
-    
   });
 
- // 初期表示時のパック待機状態を確実に整える
   resetToPackStandby();
-  
 });
