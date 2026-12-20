@@ -378,25 +378,21 @@ body {
 }
 
 .pack-visual.is-opening .pack-flash {
-  animation: packFlashFrame 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  animation: packFlashFrame 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
 }
 
 @keyframes packFlashFrame {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.97);
+    transform: translate3d(0, 0, 0) scale(0.98);
   }
-  28% {
-    opacity: 0.92;
+  30% {
+    opacity: 0.9;
     transform: translate3d(0, 0, 0) scale(1.03);
-  }
-  65% {
-    opacity: 0.72;
-    transform: translate3d(0, 0, 0) scale(1.05);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1.07);
+    transform: translate3d(0, 0, 0) scale(1.06);
   }
 }
 
