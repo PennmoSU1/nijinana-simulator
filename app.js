@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const views = document.querySelectorAll(".view-section");
 
  function resetToPackStandby() {
+    clearRareSpinLock();
     isOpening = false;
     pendingPack = null;
     currentPack = [];
@@ -58,6 +59,19 @@ const packStandby = document.getElementById("packStandby");
   let currentStackIndex = 0;
   let isStackAnimating = false;
   let isOpening = false;
+  let isRevealLocked = false;
+  let rareSpinTimer = null;
+
+  function clearRareSpinLock() {
+    if (rareSpinTimer) {
+      clearTimeout(rareSpinTimer);
+      rareSpinTimer = null;
+    }
+    isRevealLocked = false;
+    stackDeck?.querySelectorAll(".stack-card.is-rare-spin").forEach((el) => {
+      el.classList.remove("is-rare-spin");
+    });
+  }
   let pendingPack = null;
 
   // 色に応じた仮カード画像（SVG Data URI）を生成（PNG未配置時のフォールバック用）
@@ -159,6 +173,38 @@ const TIER_RANK = {
     return classes.join(" ");
   }
 
+  function isGoldOrRainbowCard(card) {
+    const rarity = card?.rarity || "";
+    const { tier } = getRarityTierInfo(rarity);
+    return tier === "sr" || tier === "io" || isAltArtRarity(rarity);
+  }
+
+  function triggerRareSpinLockForIndex(index, durationMs = 950) {
+    if (!stackDeck) return;
+    const cardData = currentPack[index];
+    const cardEl = stackDeck.querySelector(`.stack-card[data-index="${index}"]`);
+    if (!cardData || !cardEl || !isGoldOrRainbowCard(cardData)) return;
+
+    clearRareSpinLock();
+    isRevealLocked = true;
+    cardEl.classList.add("is-rare-spin");
+
+    const finish = () => {
+      clearRareSpinLock();
+    };
+
+    const face = cardEl.querySelector(".card-face");
+    face?.addEventListener(
+      "animationend",
+      (e) => {
+        if (e.animationName === "rareSpinOnce") finish();
+      },
+      { once: true }
+    );
+
+    rareSpinTimer = setTimeout(finish, durationMs + 250);
+  }
+
   function updateProgress() {
     openProgress.textContent = `${flippedCount} / 9 枚開封済み`;
     openAllBtn.disabled = currentPack.length === 0 || flippedCount >= 9;
@@ -238,15 +284,17 @@ const TIER_RANK = {
     updateStackVisuals(1);
 
     setTimeout(() => {
-      activeCard.remove();
-      isStackAnimating = false;
+  activeCard.remove();
+  isStackAnimating = false;
 
-      if (currentStackIndex >= currentPack.length) {
-        showResultGrid();
-      } else {
-        updateStackVisuals(0);
-      }
-    }, 320);
+  if (currentStackIndex >= currentPack.length) {
+    clearRareSpinLock();
+    showResultGrid();
+  } else {
+    updateStackVisuals(0);
+    triggerRareSpinLockForIndex(currentStackIndex);
+  }
+}, 320);
   }
 
   function buildResultGridCards(packCards) {
@@ -311,6 +359,7 @@ const TIER_RANK = {
         const fallbackSrc = createFallbackImage(card);
         cardEl.innerHTML = `
           <div class="${getCardFaceClasses(card)}">
+            <span class="rare-glint" aria-hidden="true"></span>
             <img src="${card.image}" alt="${card.name}" loading="eager" />
             <div class="card-meta-bar">
               <span class="card-name">${card.name}</span>
@@ -328,12 +377,13 @@ const TIER_RANK = {
         stackDeck.appendChild(cardEl);
       });
 
-      updateStackVisuals();
+     updateStackVisuals();
       packStackStage.classList.remove("is-hidden");
+      triggerRareSpinLockForIndex(0);
     } else {
       showResultGrid();
     }
-
+   
     updateProgress();
     isOpening = false;
   }
@@ -417,6 +467,7 @@ const TIER_RANK = {
   // 「すべてめくる」押下時は束演出をスキップして一気に9枚グリッド（リザルト）へ
   openAllBtn.addEventListener("click", () => {
     if (!currentPack.length) return;
+    clearRareSpinLock();
     isStackAnimating = false;
     currentStackIndex = currentPack.length;
     flippedCount = currentPack.length;
@@ -431,8 +482,8 @@ const TIER_RANK = {
   let isDraggingStackCard = false;
 
   if (stackDeck) {
-    stackDeck.addEventListener("pointerdown", (e) => {
-      if (isStackAnimating) return;
+   stackDeck.addEventListener("pointerdown", (e) => {
+      if (isStackAnimating || isRevealLocked) return;
       const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
       if (!activeCard) return;
 
@@ -445,7 +496,7 @@ const TIER_RANK = {
     });
 
     stackDeck.addEventListener("pointermove", (e) => {
-      if (stackStartX === null || isStackAnimating) return;
+      if (stackStartX === null || isStackAnimating || isRevealLocked) return;
       const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
       if (!activeCard) return;
 
@@ -479,7 +530,7 @@ const TIER_RANK = {
       stackDeltaX = 0;
       isDraggingStackCard = false;
 
-      if (!activeCard || isStackAnimating) return;
+      if (!activeCard || isStackAnimating || isRevealLocked) return;
       activeCard.classList.remove("is-dragging");
 
       // 75px以上動かしたらその方向へ送り出す
