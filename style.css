@@ -1269,56 +1269,133 @@ body {
   animation: srGoldPulse 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 金枠・虹枠の1回転（束めくり時のみ） */
-.stack-card.is-rare-spin {
-  pointer-events: none; /* 演出中のタップ・ドラッグを遮断 */
-}
-
-.stack-card.is-rare-spin .card-face {
+/* ===== 高レア演出：裏向き → 約1秒震え → 反転 → 光広がり ===== */
+.stack-card .rare-flip-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
-  animation: rareSpinOnce 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  -webkit-transform-style: preserve-3d;
   will-change: transform;
 }
 
-@keyframes rareSpinOnce {
-  0% {
-    transform: perspective(900px) rotateY(0deg) scale(1);
-  }
-  50% {
-    transform: perspective(900px) rotateY(180deg) scale(1.05);
-  }
-  100% {
-    transform: perspective(900px) rotateY(360deg) scale(1);
-  }
+.stack-card .rare-flip-shell .card-face,
+.stack-card .rare-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* 回転終盤のキラッ（既存の ::after と競合しにくいよう別要素か軽量オーバーレイで表現） */
-.stack-card.is-rare-spin .rare-glint {
+/* 通常時は表面がそのまま見える */
+.stack-card .rare-card-back {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  transform: rotateY(0deg);
+  display: none;
   pointer-events: none;
-  z-index: 4;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.78) 50%,
-    transparent 66%
-  );
-  transform: translate3d(-140%, 0, 0);
-  animation: rareGlintSweep 0.55s ease-out 0.35s both;
+  z-index: 6;
 }
 
-@keyframes rareGlintSweep {
+.stack-card .rare-flip-shell.is-rare-shell .card-face {
+  transform: rotateY(0deg);
+}
+
+/* 高レアの回転ロック中は、最初に裏面（0deg）を正面に置く */
+.stack-card.is-rare-spin {
+  pointer-events: none;
+}
+
+.stack-card.is-rare-spin .rare-card-back {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(155deg, #1b2238 0%, #0d111d 60%, #24193a 100%);
+  border: 2px solid rgba(255, 224, 130, 0.72);
+  box-shadow: 0 0 24px rgba(255, 212, 59, 0.28);
+}
+
+.stack-card.is-rare-spin .rare-card-back-inner {
+  text-align: center;
+  color: #fff3c4;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.stack-card.is-rare-spin .rare-back-mark {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.stack-card.is-rare-spin .rare-back-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* 高レアロック中は表面を180度裏返して待機し、反転時に0degへ戻る */
+.stack-card.is-rare-spin .card-face {
+  transform: rotateY(180deg);
+  animation: none !important;
+}
+
+.stack-card.is-rare-spin .rare-flip-shell {
+  animation: rareFlipReveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 0〜60%（約1.0秒）：裏面で小刻みに震える → 60〜82%：反転 → 82〜100%：着地 */
+@keyframes rareFlipReveal {
   0% {
-    transform: translate3d(-140%, 0, 0);
-    opacity: 0;
+    transform: perspective(900px) rotateY(0deg) translate3d(0, 0, 0) scale(1);
   }
-  25% {
-    opacity: 1;
+  12% {
+    transform: perspective(900px) rotateY(0deg) translate3d(-4px, 1px, 0) scale(1.015);
+  }
+  24% {
+    transform: perspective(900px) rotateY(0deg) translate3d(4px, -1px, 0) scale(1.02);
+  }
+  36% {
+    transform: perspective(900px) rotateY(0deg) translate3d(-5px, -1px, 0) scale(1.03);
+  }
+  48% {
+    transform: perspective(900px) rotateY(0deg) translate3d(5px, 1px, 0) scale(1.035);
+  }
+  58% {
+    transform: perspective(900px) rotateY(0deg) translate3d(-3px, 0, 0) scale(1.045);
+  }
+  82% {
+    transform: perspective(900px) rotateY(180deg) translate3d(0, 0, 0) scale(1.05);
   }
   100% {
-    transform: translate3d(140%, 0, 0);
+    transform: perspective(900px) rotateY(180deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 反転後にパッと広がる光（blurなし・opacity + scaleのみ） */
+.stack-card.is-rare-spin .rare-glint {
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 224, 130, 0.55) 38%,
+    transparent 72%
+  );
+  animation: rareBurstAfterFlip 0.55s ease-out 1.15s both;
+}
+
+@keyframes rareBurstAfterFlip {
+  0% {
     opacity: 0;
+    transform: scale(0.65);
+  }
+  35% {
+    opacity: 0.95;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
   }
 }
