@@ -223,8 +223,6 @@ body {
     height: min(300px, 76vw);
     filter: blur(28px);
     opacity: 0.65;
-    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 32%, transparent 74%);
-    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 32%, transparent 74%);
   }
 }
 
