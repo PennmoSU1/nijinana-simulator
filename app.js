@@ -193,16 +193,16 @@ const TIER_RANK = {
       clearRareSpinLock();
     };
 
-    const shell = cardEl.querySelector(".rare-flip-shell");
-    shell?.addEventListener(
+    const glint = cardEl.querySelector(".rare-glint");
+    glint?.addEventListener(
       "animationend",
       (e) => {
-        if (e.animationName === "rareFlipReveal") finish();
+        if (e.animationName === "rareShockwaveRing") finish();
       },
       { once: true }
     );
 
-    rareSpinTimer = setTimeout(finish, durationMs + 300);
+    rareSpinTimer = setTimeout(finish, 1200);
   }
 
   function updateProgress() {
