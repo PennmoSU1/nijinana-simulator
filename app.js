@@ -5,8 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
  function resetToPackStandby() {
     clearRareSpinLock();
+    dismissedStackIndices.clear();
     isOpening = false;
-    pendingPack = null;
     currentPack = [];
     flippedCount = 0;
     currentStackIndex = 0;
@@ -68,10 +68,11 @@ const packStandby = document.getElementById("packStandby");
       rareSpinTimer = null;
     }
     isRevealLocked = false;
-    stackDeck?.querySelectorAll(".stack-card.is-rare-spin").forEach((el) => {
+   stackDeck?.querySelectorAll(".stack-card.is-rare-spin").forEach((el) => {
       el.classList.remove("is-rare-spin");
     });
   }
+  const dismissedStackIndices = new Set();
   let pendingPack = null;
 
   // 色に応じた仮カード画像（SVG Data URI）を生成（PNG未配置時のフォールバック用）
@@ -269,9 +270,12 @@ const TIER_RANK = {
 
   function advanceStackCard(direction = -1) {
     if (isStackAnimating || !stackDeck) return;
+    if (dismissedStackIndices.has(currentStackIndex)) return;
+
     const activeCard = stackDeck.querySelector(`.stack-card[data-index="${currentStackIndex}"]`);
     if (!activeCard) return;
 
+    dismissedStackIndices.add(currentStackIndex);
     isStackAnimating = true;
     activeCard.classList.remove("is-dragging");
     activeCard.classList.add("is-revealed");
@@ -284,17 +288,18 @@ const TIER_RANK = {
     updateStackVisuals(1);
 
     setTimeout(() => {
-  activeCard.remove();
-  isStackAnimating = false;
+      activeCard.remove();
+      isStackAnimating = false;
 
-  if (currentStackIndex >= currentPack.length) {
-    clearRareSpinLock();
-    showResultGrid();
-  } else {
-    updateStackVisuals(0);
-    triggerRareSpinLockForIndex(currentStackIndex);
-  }
-}, 320);
+      if (currentStackIndex >= currentPack.length) {
+        dismissedStackIndices.clear();
+        clearRareSpinLock();
+        showResultGrid();
+      } else {
+        updateStackVisuals(0);
+        triggerRareSpinLockForIndex(currentStackIndex);
+      }
+    }, 320);
   }
 
   function buildResultGridCards(packCards) {
@@ -335,6 +340,7 @@ const TIER_RANK = {
   function renderNewPackCards(preDrawnPack = null) {
     currentPack = preDrawnPack || drawOnePack(CARD_DATA);
     pendingPack = null;
+    dismissedStackIndices.clear();
     flippedCount = 0;
     currentStackIndex = 0;
     isStackAnimating = false;
