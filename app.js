@@ -434,7 +434,7 @@ const TIER_RANK = {
     const packToShow = pendingPack;
     setTimeout(() => {
       renderNewPackCards(packToShow);
-    }, 640);
+    }, 820);
   }
 
   // パックのスワイプ（横なぞり）でも開封できるようにする
