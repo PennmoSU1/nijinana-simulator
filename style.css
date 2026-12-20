@@ -378,7 +378,7 @@ body {
 }
 
 .pack-visual.is-opening .pack-flash {
-  animation: packFlashFrame 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  animation: packFlashFrame 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
 }
 
 @keyframes packFlashFrame {
@@ -386,13 +386,13 @@ body {
     opacity: 0;
     transform: translate3d(0, 0, 0) scale(0.98);
   }
-  30% {
-    opacity: 0.9;
+  25% {
+    opacity: 0.88;
     transform: translate3d(0, 0, 0) scale(1.03);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1.06);
+    transform: translate3d(0, 0, 0) scale(1.08);
   }
 }
 
