@@ -362,7 +362,6 @@ const TIER_RANK = {
           <div class="rare-flip-shell ${isRare ? "is-rare-shell" : ""}">
             <div class="${getCardFaceClasses(card)}">
               <span class="rare-glint" aria-hidden="true"></span>
-              <span class="rare-star-field" aria-hidden="true"></span>
               <img src="${card.image}" alt="${card.name}" loading="eager" />
               <div class="card-meta-bar">
                 <span class="card-name">${card.name}</span>
