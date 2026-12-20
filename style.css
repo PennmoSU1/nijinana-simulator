@@ -1327,7 +1327,7 @@ body {
   opacity: 0.85;
 }
 
-/* 高レア：揺れなし・衝撃波リング＆光粒 */
+/* 高レア：揺れなし・金/虹ぼかし縁枠＋二重衝撃波＋光粒 */
 .stack-card.is-rare-spin .card-face {
   transform: none !important;
   animation: none !important;
@@ -1341,87 +1341,93 @@ body {
   overflow: visible;
 }
 
-.stack-card.is-rare-spin .rare-glint {
+/* カード背後のぼかし縁枠（SR系は金、IO／絵柄違いは虹） */
+.stack-card.is-rare-spin::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  border-radius: 16px;
+  inset: -10px;
+  border-radius: 22px;
   pointer-events: none;
-  z-index: 6;
-  opacity: 0;
+  z-index: -1;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 224, 130, 0.35) 45%,
-    transparent 72%
+    rgba(255, 224, 102, 0.75) 55%,
+    rgba(245, 159, 0, 0.35) 100%
   );
-  animation: rareShockwaveRing 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
-}
-
-/* 外側へ広がる衝撃波リング */
-.stack-card.is-rare-spin .rare-glint::before {
-  content: "";
-  position: absolute;
-  inset: 8%;
-  border-radius: 22px;
-  border: 3px solid rgba(255, 240, 175, 0.95);
-  box-shadow: 0 0 18px rgba(255, 212, 59, 0.7);
+  filter: blur(14px);
   opacity: 0;
-  animation: rareRingExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: rareHaloFade 1.45s ease-out both;
 }
 
-/* 放射状に散る光粒（軽量グラデーションドット） */
-.stack-card.is-rare-spin .rare-glint::after {
+.stack-card.is-alt-art.is-rare-spin::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 94, 126, 0.85),
+    rgba(254, 202, 87, 0.85),
+    rgba(72, 219, 251, 0.85),
+    rgba(167, 139, 250, 0.85),
+    rgba(255, 94, 126, 0.85)
+  );
+  filter: blur(16px);
+}
+
+/* 外側へ大きく広がる二重衝撃波リング */
+.stack-card.is-rare-spin::after {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: -4px;
+  border-radius: 20px;
   pointer-events: none;
+  z-index: 8;
+  border: 3px solid rgba(255, 245, 190, 0.95);
+  box-shadow:
+    0 0 22px rgba(255, 212, 59, 0.85),
+    inset 0 0 16px rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  animation: rareShockwaveOuter 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stack-card.is-alt-art.is-rare-spin::after {
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 26px rgba(120, 220, 255, 0.85),
+    0 0 38px rgba(255, 120, 190, 0.65);
+}
+
+/* 中央フラッシュ＋放射状の光粒 */
+.stack-card.is-rare-spin .rare-glint {
+  position: absolute;
+  inset: -18%;
+  border-radius: 28px;
+  pointer-events: none;
+  z-index: 7;
   opacity: 0;
   background:
-    radial-gradient(circle 4px at 50% 10%, #fffbe6 0%, transparent 100%),
-    radial-gradient(circle 3.5px at 86% 24%, #ffe066 0%, transparent 100%),
-    radial-gradient(circle 4px at 94% 55%, #ffffff 0%, transparent 100%),
-    radial-gradient(circle 3px at 78% 88%, #74c0fc 0%, transparent 100%),
-    radial-gradient(circle 4px at 22% 88%, #ff8cc6 0%, transparent 100%),
-    radial-gradient(circle 3.5px at 6% 55%, #ffe066 0%, transparent 100%),
-    radial-gradient(circle 4px at 14% 24%, #ffffff 0%, transparent 100%);
-  animation: rareSparksScatter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
-  will-change: transform, opacity;
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, transparent 55%),
+    radial-gradient(circle 5px at 50% 6%, #fffbe6 0%, transparent 100%),
+    radial-gradient(circle 4.5px at 88% 22%, #ffe066 0%, transparent 100%),
+    radial-gradient(circle 5px at 96% 55%, #ffffff 0%, transparent 100%),
+    radial-gradient(circle 4px at 80% 90%, #74c0fc 0%, transparent 100%),
+    radial-gradient(circle 5px at 20% 90%, #ff8cc6 0%, transparent 100%),
+    radial-gradient(circle 4.5px at 4% 55%, #ffe066 0%, transparent 100%),
+    radial-gradient(circle 5px at 12% 22%, #ffffff 0%, transparent 100%);
+  animation: rareSparksBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 }
 
-@keyframes rareShockwaveRing {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.92);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.16);
-  }
+@keyframes rareHaloFade {
+  0% { opacity: 0; transform: scale(0.94); }
+  25% { opacity: 0.95; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.12); }
 }
 
-@keyframes rareRingExpand {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.88);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.32);
-  }
+@keyframes rareShockwaveOuter {
+  0% { opacity: 0.95; transform: scale(0.95); }
+  65% { opacity: 0.65; transform: scale(1.24); }
+  100% { opacity: 0; transform: scale(1.42); }
 }
 
-@keyframes rareSparksScatter {
-  0% {
-    opacity: 0;
-    transform: scale(0.65);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.38);
-  }
+@keyframes rareSparksBurst {
+  0% { opacity: 0; transform: scale(0.75); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.45); }
 }
