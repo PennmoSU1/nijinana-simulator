@@ -1134,7 +1134,8 @@ body {
 .stack-card {
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: 16px;
+  overflow: hidden;
   cursor: grab;
   transform-origin: center 80%;
   transition:
@@ -1305,13 +1306,9 @@ body {
 }
 
 .stack-card.is-rare-spin .rare-card-back {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.22), transparent 55%),
-    linear-gradient(155deg, #1b2238 0%, #0d111d 60%, #24193a 100%);
-  border: 2px solid rgba(255, 224, 130, 0.72);
-  box-shadow: 0 0 24px rgba(255, 212, 59, 0.28);
+  display: none !important;
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .stack-card.is-rare-spin .rare-card-back-inner {
@@ -1334,42 +1331,25 @@ body {
   opacity: 0.85;
 }
 
-/* 高レアロック中は表面を180度裏返して待機し、反転時に0degへ戻る */
+/* 高レア：表面のまま震え＋光広がり（3D反転のズレ防止） */
 .stack-card.is-rare-spin .card-face {
-  transform: rotateY(180deg);
+  transform: none !important;
   animation: none !important;
+  border-radius: 16px;
 }
 
 .stack-card.is-rare-spin .rare-flip-shell {
-  animation: rareFlipReveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-radius: 16px;
+  overflow: hidden;
+  animation: rareShakeReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 0〜60%（約1.0秒）：裏面で小刻みに震える → 60〜82%：反転 → 82〜100%：着地 */
-@keyframes rareFlipReveal {
-  0% {
-    transform: perspective(900px) rotateY(0deg) translate3d(0, 0, 0) scale(1);
-  }
-  12% {
-    transform: perspective(900px) rotateY(0deg) translate3d(-4px, 1px, 0) scale(1.015);
-  }
-  24% {
-    transform: perspective(900px) rotateY(0deg) translate3d(4px, -1px, 0) scale(1.02);
-  }
-  36% {
-    transform: perspective(900px) rotateY(0deg) translate3d(-5px, -1px, 0) scale(1.03);
-  }
-  48% {
-    transform: perspective(900px) rotateY(0deg) translate3d(5px, 1px, 0) scale(1.035);
-  }
-  58% {
-    transform: perspective(900px) rotateY(0deg) translate3d(-3px, 0, 0) scale(1.045);
-  }
-  82% {
-    transform: perspective(900px) rotateY(180deg) translate3d(0, 0, 0) scale(1.05);
-  }
-  100% {
-    transform: perspective(900px) rotateY(180deg) translate3d(0, 0, 0) scale(1);
-  }
+@keyframes rareShakeReveal {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  20% { transform: translate3d(-4px, 0, 0) scale(1.02); }
+  40% { transform: translate3d(4px, 0, 0) scale(1.03); }
+  60% { transform: translate3d(-3px, 0, 0) scale(1.02); }
+  80% { transform: translate3d(2px, 0, 0) scale(1.01); }
 }
 
 /* 反転後にパッと広がる光（blurなし・opacity + scaleのみ） */
