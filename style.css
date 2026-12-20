@@ -185,7 +185,7 @@ body {
   gap: 8px;
 }
 
-/* TOP画面：背景7色オーロラ後光（残す要素） */
+/* TOP画面：背景7色オーロラ後光（スマホでサイズ抑制） */
 .pack-standby {
   position: relative;
   display: flex;
@@ -200,21 +200,30 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(560px, 120vw);
-  height: min(560px, 120vw);
+  width: min(520px, 92vw);
+  height: min(520px, 92vw);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(circle at 28% 35%, rgba(255, 94, 126, 0.36) 0%, transparent 62%),
-    radial-gradient(circle at 72% 30%, rgba(72, 219, 251, 0.34) 0%, transparent 62%),
-    radial-gradient(circle at 65% 72%, rgba(95, 39, 205, 0.38) 0%, transparent 64%),
-    radial-gradient(circle at 32% 70%, rgba(254, 202, 87, 0.24) 0%, transparent 60%),
-    radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.22) 0%, transparent 68%);
-  filter: blur(65px);
+    radial-gradient(circle at 28% 35%, rgba(255, 94, 126, 0.34) 0%, transparent 52%),
+    radial-gradient(circle at 72% 30%, rgba(72, 219, 251, 0.32) 0%, transparent 52%),
+    radial-gradient(circle at 65% 72%, rgba(95, 39, 205, 0.36) 0%, transparent 54%),
+    radial-gradient(circle at 32% 70%, rgba(254, 202, 87, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.20) 0%, transparent 58%);
+  filter: blur(48px);
   opacity: 0.85;
   animation: auroraBreathe 9s ease-in-out infinite alternate;
   will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .pack-standby::before {
+    width: min(320px, 78vw);
+    height: min(320px, 78vw);
+    filter: blur(36px);
+    opacity: 0.75;
+  }
 }
 
 .pack-standby:has(.pack-visual.is-opening)::before {
