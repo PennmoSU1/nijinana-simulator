@@ -310,99 +310,82 @@ body {
   font-size: 0.78rem;
 }
 
-/* ===== 封切り閃光（案1：オーロラ連動型・超大判ぼかしフラッシュ） ===== */
-.pack-standby:has(.pack-visual.is-opening)::before {
-  animation-play-state: paused;
-  opacity: 0.35;
-}
-
+/* ===== 封切り閃光（軽量・滑らか最優先：帯スウィープ＋短フェード） ===== */
 .pack-flash {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 170%;
-  max-width: 520px;
-  aspect-ratio: 1 / 1;
-  transform: translate3d(-50%, -50%, 0) scale(0.7);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(130, 190, 255, 0.30) 36%,
-    rgba(130, 190, 255, 0.06) 58%,
-    transparent 72%
+  inset: -10%;
+  border-radius: 18px;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.0) 38%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(130, 190, 255, 0.35) 58%,
+    transparent 70%
   );
-  filter: none;
-  mix-blend-mode: normal;
+  transform: translate3d(-130%, 0, 0);
   opacity: 0;
   pointer-events: none;
   z-index: 5;
   will-change: transform, opacity;
 }
 
-/* SDR入りの封切り：シアン〜パープル系 */
 .pack-visual.flash-sdr .pack-flash {
-  background: radial-gradient(
-    circle,
-    rgba(224, 242, 254, 0.95) 0%,
-    rgba(99, 179, 237, 0.62) 34%,
-    rgba(139, 92, 246, 0.42) 58%,
-    transparent 76%
-  );
-}
-
-/* 入りの封切り：ゴールド系 */
-.pack-visual.flash-sr .pack-flash {
-  background: radial-gradient(
-    circle,
-    rgba(255, 250, 214, 0.98) 0%,
-    rgba(255, 212, 59, 0.68) 36%,
-    rgba(245, 159, 0, 0.38) 60%,
-    transparent 76%
-  );
-}
-
-/* IO入りの封切り：7色レインボー系（境界を溶かした円形グラデーション） */
-.pack-visual.flash-io .pack-flash {
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 35%, transparent 72%),
-    radial-gradient(circle at 25% 30%, rgba(255, 94, 126, 0.72) 0%, transparent 60%),
-    radial-gradient(circle at 75% 30%, rgba(72, 219, 251, 0.72) 0%, transparent 60%),
-    radial-gradient(circle at 65% 75%, rgba(95, 39, 205, 0.72) 0%, transparent 62%),
-    radial-gradient(circle at 30% 72%, rgba(254, 202, 87, 0.62) 0%, transparent 60%);
-  filter: blur(56px);
-}
-
-/* 絵柄違い（CH★★ / SR★★ / IO / IO★）入り予告：さらに広く柔らかな光 */
-.pack-visual.flash-alt-art .pack-flash {
-  width: 190%;
-  max-width: 580px;
-  background: radial-gradient(
-    circle,
-    rgba(255, 250, 220, 0.78) 0%,
-    rgba(255, 120, 180, 0.28) 34%,
-    rgba(72, 219, 251, 0.22) 55%,
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(103, 232, 249, 0.45) 44%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(167, 139, 250, 0.45) 56%,
     transparent 72%
   );
 }
 
-.pack-visual.is-opening .pack-flash {
-  animation: packFlashBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+.pack-visual.flash-sr .pack-flash {
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 212, 59, 0.55) 44%,
+    rgba(255, 250, 214, 0.9) 50%,
+    rgba(245, 159, 0, 0.45) 56%,
+    transparent 72%
+  );
 }
 
-@keyframes packFlashBurst {
+.pack-visual.flash-io .pack-flash,
+.pack-visual.flash-alt-art .pack-flash {
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 94, 126, 0.48) 38%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(72, 219, 251, 0.48) 62%,
+    transparent 76%
+  );
+}
+
+.pack-visual.is-opening .pack-flash {
+  animation: packFlashSweep 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+@keyframes packFlashSweep {
   0% {
     opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(0.72);
+    transform: translate3d(-125%, 0, 0);
   }
-  22% {
-    opacity: 0.72;
-    transform: translate3d(-50%, -50%, 0) scale(1.06);
+  25% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(1.34);
+    transform: translate3d(125%, 0, 0);
   }
+}
+
+/* 開封中は背面オーロラの負荷を切る */
+.pack-standby:has(.pack-visual.is-opening)::before {
+  animation: none;
+  opacity: 0;
 }
 
 /* カード9枚がまとめて軽快に出現する演出 */
