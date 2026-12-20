@@ -219,10 +219,12 @@ body {
 
 @media (max-width: 768px) {
   .pack-standby::before {
-    width: min(320px, 78vw);
-    height: min(320px, 78vw);
-    filter: blur(36px);
-    opacity: 0.75;
+    width: min(240px, 62vw);
+    height: min(300px, 76vw);
+    filter: blur(28px);
+    opacity: 0.65;
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 32%, transparent 74%);
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 32%, transparent 74%);
   }
 }
 
