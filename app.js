@@ -524,7 +524,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const topCards = cards.filter((card) => getRarityRank(card.rarity || "") === maxRank);
     const topSummary = `${topCards.map((card) => `[${card.rarity}] ${card.name}`).join(" / ")} …`;
-    const pageUrl = window.location.href;
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set("og", "20261221");
+    const pageUrl = shareUrl.toString();
 
     return [
       "NIJISANJI 7 Colors パック開封結果",
