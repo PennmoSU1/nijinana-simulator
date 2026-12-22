@@ -603,16 +603,24 @@ body {
 }
 
 .tier-sr {
-  border: 1.5px solid #ffd43b;
-  box-shadow: 0 0 17px rgba(255, 212, 59, 0.42);
+  border: 2px solid #ffe066;
+  box-shadow:
+    0 0 14px rgba(255, 224, 102, 0.75),
+    0 0 28px rgba(255, 193, 7, 0.52),
+    0 0 46px rgba(245, 159, 0, 0.34);
+  animation: srGoldPulse 2.4s ease-in-out infinite;
 }
 
 .tier-io {
-  border: 2px solid transparent;
+  border: 2.5px solid transparent;
   background-image: linear-gradient(var(--surface-2), var(--surface-2)), var(--rainbow);
   background-origin: border-box;
   background-clip: padding-box, border-box;
-  box-shadow: 0 0 22px rgba(130, 170, 255, 0.55), 0 0 32px rgba(255, 110, 180, 0.28);
+  box-shadow:
+    0 0 16px rgba(255, 110, 180, 0.72),
+    0 0 32px rgba(72, 219, 251, 0.55),
+    0 0 52px rgba(155, 89, 182, 0.42);
+  animation: ioRainbowPulse 2.2s ease-in-out infinite;
 }
 
 .tier-sdr::after,
@@ -1077,6 +1085,81 @@ body {
 
 .stack-card.is-alt-art .card-face {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 225, 120, 0.65), 0 0 38px rgba(255, 110, 180, 0.42);
+}
+
+/* 束ステージ内の金枠・虹枠を別格に光らせる */
+.stack-card .card-face.tier-sr {
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 224, 102, 0.85),
+    0 0 38px rgba(245, 159, 0, 0.58),
+    0 0 60px rgba(255, 180, 0, 0.36);
+}
+
+.stack-card .card-face.tier-io,
+.stack-card.is-alt-art .card-face {
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 110, 180, 0.82),
+    0 0 38px rgba(72, 219, 251, 0.62),
+    0 0 62px rgba(139, 92, 246, 0.46);
+}
+
+/* めくった瞬間に外へ広がる光のリング（軽いopacity/transformのみ） */
+.stack-card .card-face.tier-sr::before,
+.stack-card .card-face.tier-io::before,
+.stack-card.is-alt-art .card-face::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: -1;
+  animation: rareShockwaveRing 1.6s ease-out infinite;
+}
+
+.stack-card .card-face.tier-sr::before {
+  border: 2px solid rgba(255, 224, 102, 0.8);
+}
+
+.stack-card .card-face.tier-io::before,
+.stack-card.is-alt-art .card-face::before {
+  border: 2px solid rgba(130, 220, 255, 0.85);
+}
+
+@keyframes srGoldPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 14px rgba(255, 224, 102, 0.62),
+      0 0 28px rgba(255, 193, 7, 0.42),
+      0 0 44px rgba(245, 159, 0, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(255, 232, 130, 0.95),
+      0 0 40px rgba(255, 193, 7, 0.68),
+      0 0 64px rgba(245, 159, 0, 0.45);
+  }
+}
+
+@keyframes ioRainbowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(255, 110, 180, 0.62),
+      0 0 32px rgba(72, 219, 251, 0.45),
+      0 0 50px rgba(155, 89, 182, 0.34);
+  }
+  50% {
+    box-shadow:
+      0 0 24px rgba(255, 110, 180, 0.92),
+      0 0 44px rgba(72, 219, 251, 0.72),
+      0 0 68px rgba(254, 202, 87, 0.48);
+  }
+}
+
+@keyframes rareShockwaveRing {
+  0% { opacity: 0.85; transform: scale(0.98); }
+  100% { opacity: 0; transform: scale(1.1); }
 }
 
 .stack-card .card-face {
