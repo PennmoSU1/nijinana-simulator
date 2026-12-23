@@ -602,7 +602,7 @@ body {
   box-shadow: 0 0 15px rgba(99, 179, 237, 0.35), 0 0 24px rgba(139, 92, 246, 0.22);
 }
 
-.tier-sr {
+.tier-sr:not(.is-alt-art) {
   border: 2px solid #ffe066;
   box-shadow:
     0 0 14px rgba(255, 224, 102, 0.75),
@@ -997,6 +997,7 @@ body {
   background-origin: border-box;
   background-clip: padding-box, border-box;
   box-shadow: 0 0 20px rgba(255, 225, 120, 0.55), 0 0 32px rgba(120, 200, 255, 0.42), 0 0 42px rgba(255, 110, 180, 0.32);
+  animation: ioRainbowPulse 2.2s ease-in-out infinite;
 }
 
 .card-face.is-alt-art::after {
@@ -1088,7 +1089,7 @@ body {
 }
 
 /* 束ステージ内の金枠・虹枠を別格に光らせる */
-.stack-card .card-face.tier-sr {
+.stack-card .card-face.tier-sr:not(.is-alt-art) {
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.5),
     0 0 18px rgba(255, 224, 102, 0.85),
